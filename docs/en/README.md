@@ -66,7 +66,7 @@ go build -trimpath \
 
 ### Install from a GitHub Release
 
-When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases), verify the checksum, extract it, and place `rpscan` on your `PATH`. If no release asset is available yet, use the source build above; do not treat an unverified third-party binary as official.
+When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0), verify the checksum, extract it, and place `rpscan` on your `PATH`. Verify the downloaded checksum before running it; do not treat an unverified third-party binary as official.
 
 ## 4. Quick start
 

@@ -67,7 +67,7 @@ go build -trimpath \
 
 ### Установка из GitHub Release
 
-Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Если release asset ещё не опубликован, используйте сборку из source; непроверенный сторонний бинарник не считается официальным.
+Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Проверьте checksum скачанного файла перед запуском; непроверенный сторонний бинарник не считается официальным.
 
 ## 4. Быстрый старт
 

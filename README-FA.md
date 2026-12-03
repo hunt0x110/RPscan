@@ -50,7 +50,7 @@ go build -trimpath -o rpscan ./cmd/rpscan
 
 ### نصب از Release
 
-وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل checksum را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases) بگیر، checksum را بررسی کن، extract کن و `rpscan` را در `PATH` بگذار. اگر هنوز asset منتشر نشده، از build سورس بالا استفاده کن؛ باینری تأییدنشده‌ی شخص ثالث را رسمی فرض نکن.
+باینری یا archive لینوکس amd64 و فایل checksum را از [Release v0.1.0](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0) بگیر، checksum را بررسی کن، extract کن و `rpscan` را در `PATH` بگذار. SHA-256 باینری منتشرشده `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1` است. باینری دانلودشده را قبل از اجرا اعتبارسنجی کن؛ باینری تأییدنشده‌ی شخص ثالث را رسمی فرض نکن.
 
 ## شروع سریع
 

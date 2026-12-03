@@ -2,7 +2,7 @@
 
 **Last verification:** 2026-12-03T01:07Z  
 **Environment:** Ubuntu Linux, `go1.26.8 linux/amd64`, Semgrep `1.184.0`, Chrome `158.0.8127.88`  
-**Source state:** final local UI/release-candidate tree; GitHub publication is blocked by token permissions and is tracked in `artifacts/progress-report.md`.
+**Source state:** published on `main`; release commit `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`; tag `v0.1.0`; assets verified from GitHub.
 
 ## Final quality gate
 
@@ -15,7 +15,7 @@
 | Build | `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags '-s -w' -o rpscan ./cmd/rpscan` | PASS | exit 0 |
 | Binary identity | `rpscan version` | PASS | RPscan 0.1.0, schema 1.0.0 |
 | Binary size | `stat -c %s` | PASS | 12,279,970 bytes |
-| Binary SHA-256 | `sha256sum rpscan` | PASS | `0b5b3dd18bf9ffe8cf82b5be57d302d3e5917aea20725671207055b2a1cb336d` |
+| Binary SHA-256 | `sha256sum rpscan` | PASS | `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1` (release asset) |
 | Independent cwd/HOME | run `version`/`--help` from `/tmp` with a fresh HOME | PASS | exit 0; no dependency on the source cwd |
 | JSON mode purity | `--json scan` on lab | PASS | first byte `{`, 0 ANSI bytes, stderr 0 bytes, valid schema `1.0.0` |
 | Quiet mode | `--quiet scan` on lab | PASS | app stderr 0 bytes; summary/report produced |
@@ -32,6 +32,10 @@
 | Relative Markdown links | link checker over README/docs/galleries | PASS | 124 links checked; 0 missing |
 | Screenshot inventory | PNG validation | PASS | 57 images: 19 en, 19 fa, 19 ru; all valid PNG signatures |
 | Performance | `/usr/bin/time -f` on version and quiet lab scan | PASS | version RSS 12,680 KiB; scan 0.01s, 13,672 KiB RSS |
+| Release tag | GitHub API | PASS | `v0.1.0` → `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180` |
+| Release assets | GitHub API/download | PASS | binary, `.sha256`, tar.gz, tar.gz `.sha256`; all state `uploaded` |
+| Downloaded binary | GitHub download + `version` | PASS | checksum matched; RPscan 0.1.0 / schema 1.0.0 / commit `bc2898…` |
+
 
 ## TTY screenshots
 
@@ -72,9 +76,9 @@ This is a small internal fixture benchmark, not independent market validation.
 | Live public WPVulnerability lookup | `NOT_RUN` | Public endpoint timed out/403 from this environment; adapter verified with local fixtures |
 | Live WordPress.org metadata smoke | `NOT_RUN` | Unit tests intentionally avoid an internet dependency |
 | Real WordPress target scan | `NOT_RUN` | No authorized live target supplied; loopback `httptest` lab used |
-| GitHub source/image upload | `BLOCKED` | Current GitHub token is read-only (`403 Resource not accessible by personal access token`) |
-| Tag/release `v0.1.0` | `BLOCKED` | Depends on write permission |
-| GitHub Actions execution | `NOT_RUN` | No remote push/tag exists yet |
+| GitHub source/docs/image upload | `PASS` | Source `889379…`, docs `7888a0…`, images `bc2898…`; remote tree 183 blobs |
+| Tag/release `v0.1.0` | `PASS` | Tag target `bc2898…`; four release assets verified |
+| GitHub Actions execution | `NOT_RUN` | CI workflow files were not published: token lacked effective `Workflows` permission; Release was created via API |
 
 ## Reproduction
 

@@ -28,8 +28,8 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 | 6 | Evidence validation, persistence, dedupe | PASS | Schema round-trip, transaction rollback, history reload |
 | 7 | End-to-end and regression | PASS | `httptest` WordPress lab, redaction, SQLite, race detector |
 | 8 | Terminal UI, documentation, images, CI, release files | PASS | Final CYBER OPERATIONS TERMINAL UI; 57 images (19×3), trilingual docs, CI/release workflows, templates |
-| 9 | GitHub publication and remote verification | BLOCKED | Pre-publication gate PASS; MCP/REST write returned `403` because the token is read-only |
-| 10 | Tag/release `v0.1.0` and asset verification | BLOCKED | Requires a write-capable token and successful source publication |
+| 9 | GitHub publication and remote verification | PASS | Source `889379…`, docs `7888a0…`, images `bc2898…`; 183 blobs and 57 images verified remotely |
+| 10 | Tag/release `v0.1.0` and asset verification | PASS | Tag target `bc2898…`; four assets downloaded/verified; downloaded binary checksum matched |
 
 ## Detailed completion checklist
 
@@ -113,31 +113,35 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 - [x] Redesign the banner, menu and summary card with real runtime state, responsive width and color-independent labels.
 - [x] Generate 57 real terminal-output images from the final binary under a pseudo-TTY (19 per language).
 - [x] Run formatting, 120-test suite, vet, build, race, Semgrep and CLI/TTY smoke tests.
-- [ ] Publish the verified tree to `hunt0x110/RPscan` through GitHub MCP.
-- [ ] Re-read remote files/commit and record the real SHA.
-- [ ] Create and verify tag/release `v0.1.0`, or record a precise `BLOCKED` reason.
-- [ ] Produce final reports with the real commit/release evidence.
+- [x] Publish the verified tree to `hunt0x110/RPscan` through GitHub MCP/GitHub API.
+- [x] Re-read remote files/commit and record SHA `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`.
+- [x] Create and verify tag/release `v0.1.0`; assets and downloaded binary verified.
+- [x] Produce final reports with the real commit/release evidence.
 
 ## Current acceptance decision
 
 **Local implementation status:** PASS  
-**Final mission status:** `BLOCKED` by GitHub write permission. All locally possible UI, test, docs and release-candidate work is complete; source, images, tag and release remain unpublished.  
+**Publication status:** PASS  
+**Final mission status:** `READY_WITH_LIMITATIONS`  
 **No capability outside the 0.1 MVP is claimed.**
 
-### Blocking evidence
+### Publication evidence
 
-- Prepared initial source payload: 88 text files, 387,203 bytes; the final UI/docs tree is larger and remains local.
-- MCP `push_files` returned `403 Resource not accessible by personal access token` while creating the Git tree.
-- A harmless Git blob write probe returned the same `403`.
-- Remote HEAD remains `dbaca1aeec73ceec5883b78d06e68a6efc0e8cf5be73eb111e0fd3b6474d12f2`.
-- No source commit, tag or release exists.
-- Local release candidate: 12,279,970 bytes; SHA-256 `0b5b3dd18bf9ffe8cf82b5be57d302d3e5917aea20725671207055b2a1cb336d` (NOT_PUBLISHED).
+- Source commit: `88937975db931ed4a7d3f94a95393ec703357e9d008efa8e3eb2398e16b008ce`.
+- Docs commit: `7888a06e6573f53625b4d98163b8bd57a6491ddcd80e6daf7103aa1370fb1add`.
+- Images/source HEAD before tag: `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`.
+- Remote tree: 183 blobs; 57 images.
+- Tag `v0.1.0` points to `bc2898…`.
+- Release: `https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0`.
+- Release asset SHA-256: `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1`.
+- Downloaded release binary verified and executed successfully.
 - Required unblock: a fine-grained token scoped to `hunt0x110/RPscan` with **Contents: Read and write**.
 
 ## Known external limitations
 
-- GitHub write is `BLOCKED` because the current token is read-only; no commit/tag/release was created.
+- CI/GitHub Actions workflow files are not published: the token did not apply effective `Workflows` permission, so Actions is `NOT_RUN`; Release was created directly via API.
 - Public WPVulnerability live lookup is `NOT_RUN` because the endpoint was unavailable from this environment; fixtures verify normalization and matching.
+- Live authorized WordPress target scan is `NOT_RUN`; loopback fixture lab was used.
 - No authorized real WordPress target was provided; a loopback `httptest` lab is used.
 - The remote GitHub Copilot MCP endpoint is unavailable here; the official local GitHub MCP server is used.
 - MCP file tools are text-only; binary PNGs require the official GitHub Contents API.

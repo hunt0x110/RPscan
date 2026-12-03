@@ -67,7 +67,7 @@ go build -trimpath \
 
 ### نصب از GitHub Release
 
-وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. اگر هنوز asset منتشر نشده است، از build سورس بالا استفاده کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
+وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. چک‌سام دانلود را قبل از اجرا بررسی کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
 
 ## ۴. شروع سریع
 

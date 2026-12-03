@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hunt0x110/RPscan/schemas/finding.v1.schema.json",
+  "title": "RPscan Finding v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "rule_id", "title", "category", "status", "severity", "confidence", "evidence_ids", "description", "first_seen_at"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "fingerprint": {"type": "string"},
+    "rule_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "status": {"enum": ["confirmed_behavior", "affected_version_match", "likely_vulnerable", "potentially_vulnerable", "inconclusive", "not_detected", "not_tested", "not_applicable", "blocked_by_control"]},
+    "severity": {"enum": ["critical", "high", "medium", "low", "info", "unknown"]},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "component_id": {"type": "string"},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "advisory_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "description": {"type": "string"},
+    "remediation": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "first_seen_at": {"type": "string", "format": "date-time"},
+    "metadata": {"type": "object", "additionalProperties": true}
+  }
+}

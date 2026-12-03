@@ -1,0 +1,95 @@
+rules:
+  - id: rpscan-php-tainted-input-to-output
+    mode: taint
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Potential user-controlled input reaches an output sink. Review the exact output context
+      and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-79"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: echo $VALUE;
+      - pattern: print($VALUE);
+
+  - id: rpscan-php-tainted-input-to-sql
+    mode: taint
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Potential user-controlled input reaches a SQL query sink. Review query construction and
+      parameterization; dynamic identifiers need separate validation. This is a candidate, not proof of SQL injection.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-89"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: $wpdb->query($QUERY)
+      - pattern: $wpdb->get_results($QUERY)
+      - pattern: $wpdb->get_var($QUERY)
+      - pattern: mysqli_query($CONNECTION, $QUERY)
+
+  - id: rpscan-php-tainted-input-to-command
+    mode: taint
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Potential user-controlled input reaches an operating-system command execution function.
+      Review data flow and avoid shell interpolation. This is a candidate, not proof of exploitation.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-78"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: system($COMMAND)
+      - pattern: exec($COMMAND)
+      - pattern: shell_exec($COMMAND)
+      - pattern: passthru($COMMAND)
+
+  - id: rpscan-php-tainted-input-to-unserialize
+    mode: taint
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Potential user-controlled input reaches unserialize(). Verify the data trust boundary,
+      permitted classes and reachable gadget behavior. This is a candidate, not proof of object injection.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-502"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: unserialize($DATA)

@@ -1,0 +1,22 @@
+version: 1
+engagement:
+  name: "authorized-staging-audit"
+  authorization_reference: "ticket-SEC-1042"
+  expires_at: "2027-01-31T23:59:59Z"
+  lab_mode: false
+targets:
+  - base_url: "https://staging.example.test/"
+    allowed_hosts:
+      - "staging.example.test"
+    allowed_path_prefixes:
+      - "/"
+    max_requests: 24
+    max_response_bytes: 2097152
+    allow_passive_scan: true
+    allow_local_audit: false
+policy:
+  allow_redirects_same_host: true
+  max_redirects: 3
+  allow_external_asset_fetch: false
+  allow_state_changing_methods: false
+  allow_private_targets: false

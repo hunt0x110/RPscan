@@ -1,0 +1,78 @@
+version: 2
+reviewed_at: "2026-12-02"
+policy:
+  never_log_credentials: true
+  provider_calls_separate_from_target_budget: true
+  no_real_network_in_unit_tests: true
+  validate_schema_against_current_official_docs_before_implementation: true
+providers:
+  wpvulnerability:
+    enabled_by_default: true
+    base_url: "https://www.wpvulnerability.net"
+    docs_url: "https://docs.wpvulnerability.com/"
+    openapi_source: "Download OpenAPI Document link on official docs"
+    authentication: "none for standard core/plugin/theme lookups; bulk update endpoints require API key"
+    token_env: null
+    role: "primary MVP advisory source"
+    cache_ttl_hours: 24
+    stale_if_error_hours: 168
+    implementation_rule: "Read server/path/request/response schemas from the downloaded official OpenAPI. Do not guess route shape. Pin schema retrieval date and SHA-256 in docs/vendor/."
+  wordpress_org_plugin_info:
+    enabled_by_default: true
+    base_url: "https://api.wordpress.org/plugins/info/1.2/"
+    docs_url: "https://developer.wordpress.org/reference/functions/plugins_api/"
+    authentication: "none"
+    role: "plugin directory metadata only; not a vulnerability database"
+    request_example: "GET ?action=plugin_information&request[slug]=<url-encoded-slug>"
+    cache_ttl_hours: 24
+  wpscan:
+    enabled_by_default: false
+    base_url: "https://wpscan.com/api/v3"
+    docs_url: "https://wpscan.com/docs/api/v3/"
+    authentication: "Authorization: Token token=<token>"
+    token_env: "WPSCAN_API_TOKEN"
+    role: "optional advisory enrichment after MVP"
+    endpoint_examples_from_docs:
+      - "GET /wordpresses/{version}"
+      - "GET /plugins/{slug}"
+      - "GET /themes/{slug}"
+      - "GET /status"
+    notes: "Plan may restrict endpoints; call status only when opted in and do not assume Enterprise endpoints are available."
+  patchstack:
+    enabled_by_default: false
+    docs_url: "https://docs.patchstack.com/api-solutions/threat-intelligence-api/overview/"
+    openapi_url: "https://docs.patchstack.com/schemas/threat-intel-extended.yaml"
+    authentication: "PSKey header"
+    token_env: "PATCHSTACK_API_KEY"
+    role: "optional advisory enrichment after explicit account activation"
+    base_url: "derive from current official OpenAPI; do not hard-code an older base URL"
+    notes: "Current documentation describes access as custom pricing/activation. Never make this provider a required dependency."
+  nvd:
+    enabled_by_default: false
+    base_url: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    docs_url: "https://nvd.nist.gov/developers/vulnerabilities"
+    authentication: "NVD API key optional depending on expected rate/usage; use env NVD_API_KEY if configured"
+    token_env: "NVD_API_KEY"
+    role: "post-MVP CVE enrichment; not primary plugin-slug identification"
+  cisa_kev:
+    enabled_by_default: false
+    feed_url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    docs_url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    authentication: "none"
+    role: "post-MVP known-exploited CVE enrichment"
+    notes: "KEV membership does not prove that the target site is vulnerable. Reconfirm current feed URL/schema before use."
+  epss:
+    enabled_by_default: false
+    base_url: "https://api.first.org/data/v1/epss"
+    docs_url: "https://www.first.org/epss/api"
+    authentication: "none"
+    role: "post-MVP CVE-level risk enrichment"
+    notes: "EPSS is not the probability that a particular site is vulnerable."
+  github_global_advisories:
+    enabled_by_default: false
+    base_url: "https://api.github.com/advisories"
+    docs_url: "https://docs.github.com/en/rest/security-advisories/global-advisories"
+    authentication: "optional for public endpoints; respect current rate limits"
+    token_env: "GITHUB_TOKEN"
+    role: "post-MVP GHSA/CVE enrichment"
+    notes: "Do not map a WordPress slug to a Composer package without evidence."

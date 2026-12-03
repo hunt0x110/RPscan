@@ -19,6 +19,9 @@ artifacts/tmp/
 scope.yaml
 scope.local.yaml
 *.scope.yaml
+jobs.yaml
+rpscan-connector-inventory.json
+*.ai.json
 
 # Secrets and environment
 .env

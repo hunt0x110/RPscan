@@ -13,6 +13,7 @@ import (
 
 	"github.com/hunt0x110/rpscan/internal/buildinfo"
 	"github.com/hunt0x110/rpscan/internal/contracts"
+	"github.com/hunt0x110/rpscan/internal/report"
 )
 
 // Store is a SQLite-backed implementation of contracts.Store.
@@ -79,7 +80,7 @@ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 ON CONFLICT(id) DO UPDATE SET status=excluded.status, finished_at=excluded.finished_at,
   requests_to_target=excluded.requests_to_target, response_bytes=excluded.response_bytes,
   summary_json=excluded.summary_json, errors_json=excluded.errors_json`,
-		scan.ID, "1.0.0", "0.1.0", string(scan.Mode), scan.Status,
+		scan.ID, report.SchemaVersion, buildinfo.Version, string(scan.Mode), scan.Status,
 		scan.Target.Origin, scan.Target.BasePath, scan.Target.LocalRootLabel,
 		scan.AuthorizationReference, scan.StartedAt.UTC().Format(time.RFC3339), finished,
 		summary.RequestsToTarget, summary.ResponseBytes, string(summaryJSON), string(errorsJSON))

@@ -149,6 +149,14 @@ func Main(ctx context.Context, args []string, in io.Reader, out, errw io.Writer,
 		return a.cmdHistory(cmdArgs)
 	case "scope":
 		return a.cmdScope(cmdArgs)
+	case "ai":
+		return a.cmdAI(cmdArgs)
+	case "connector":
+		return a.cmdConnector(cmdArgs)
+	case "jobs":
+		return a.cmdJobs(cmdArgs)
+	case "owasp":
+		return a.cmdOWASP(cmdArgs)
 	case "menu":
 		return a.cmdMenu(cmdArgs)
 	default:
@@ -203,6 +211,12 @@ func (a *app) printHelp() {
 	fmt.Fprintln(w, "  rpscan history [--id SCAN_ID]")
 	fmt.Fprintln(w, "  rpscan scope validate --scope FILE")
 	fmt.Fprintln(w, "  rpscan validate-report --input REPORT.json")
+	fmt.Fprintln(w, "  rpscan connector pair --site https://blog.example")
+	fmt.Fprintln(w, "  rpscan connector inventory --site https://blog.example")
+	fmt.Fprintln(w, "  rpscan ai status [--check]")
+	fmt.Fprintln(w, "  rpscan ai triage --input REPORT.json [--out FILE]")
+	fmt.Fprintln(w, "  rpscan jobs run --spec jobs.yaml [--once]")
+	fmt.Fprintln(w, "  rpscan owasp coverage [--json]")
 	fmt.Fprintln(w, "  rpscan version")
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, s.Bold("GLOBAL FLAGS"))
@@ -232,6 +246,14 @@ func (a *app) printHelp() {
 	fmt.Fprintln(w, "  --allow-provider-network   Enable core checksum verification (network)")
 	fmt.Fprintln(w, "  --no-semgrep               Skip static analysis even if Semgrep is installed")
 	fmt.Fprintln(w, "  --rules FILE               Use a specific Semgrep rule file")
+	fmt.Fprintln(w)
+	fmt.Fprintln(w, s.Bold("OPTIONAL MODULES"))
+	fmt.Fprintln(w, "  AI is disabled by default. `rpscan ai configure` enables a local Ollama")
+	fmt.Fprintln(w, "  model or an OpenAI-compatible API; `rpscan ai triage` adds explanations only.")
+	fmt.Fprintln(w, "  The WordPress connector plugin is optional and read-only; pairing tokens")
+	fmt.Fprintln(w, "  are stored with 0600 permissions and never appear in reports.")
+	fmt.Fprintln(w, "  `rpscan jobs run` repeats a pre-approved spec with an audit log; it cannot")
+	fmt.Fprintln(w, "  add targets or widen scope.")
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, s.Bold("EXIT CODES"))
 	fmt.Fprintln(w, "  0 success · 1 runtime error · 2 invalid configuration/scope · 3 policy violation")

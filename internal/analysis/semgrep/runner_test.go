@@ -106,3 +106,55 @@ func TestNormalizeKeepsStaticFindingsPotentialAndRelative(t *testing.T) {
 		t.Fatalf("relative path = %q", seeds[0].Source)
 	}
 }
+
+// TestScanFindsFixturesInsideTestsDirectory guards a real regression: Semgrep's
+// built-in .semgrepignore defaults skip directories named tests/ when given a
+// directory root, which would silently hide code from an audit.
+func TestScanFindsFixturesInsideTestsDirectory(t *testing.T) {
+	bin, ok := semgrep.Locate()
+	if !ok {
+		t.Skip("semgrep is not installed")
+	}
+	root, err := filepath.Abs("../../../rules/semgrep")
+	if err != nil {
+		t.Fatal(err)
+	}
+	runner := &semgrep.Runner{Binary: bin, RulesPath: filepath.Join(root, "rpscan.yml")}
+	result := runner.Scan(context.Background(), filepath.Join(root, "tests", "php-sqli.php"))
+	if result.Status != "executed" || len(result.Findings) != 1 {
+		t.Fatalf("explicit fixture file was not scanned: status=%s findings=%d", result.Status, len(result.Findings))
+	}
+}
+
+// TestScanSkipsSymlinks keeps an audit inside the requested root.
+func TestScanSkipsSymlinks(t *testing.T) {
+	bin, ok := semgrep.Locate()
+	if !ok {
+		t.Skip("semgrep is not installed")
+	}
+	root, err := filepath.Abs("../../../rules/semgrep")
+	if err != nil {
+		t.Fatal(err)
+	}
+	outside := t.TempDir()
+	target := filepath.Join(outside, "evil.php")
+	body, err := os.ReadFile(filepath.Join(root, "tests", "php-sqli.php"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(target, body, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	scanRoot := t.TempDir()
+	if err := os.Symlink(target, filepath.Join(scanRoot, "linked.php")); err != nil {
+		t.Skipf("symlinks unavailable: %v", err)
+	}
+	runner := &semgrep.Runner{Binary: bin, RulesPath: filepath.Join(root, "rpscan.yml")}
+	result := runner.Scan(context.Background(), scanRoot)
+	if result.Status != "executed" {
+		t.Fatalf("status=%s error=%s", result.Status, result.Error)
+	}
+	if len(result.Findings) != 0 {
+		t.Fatalf("symlinked file outside the root must not be scanned: %+v", result.Findings)
+	}
+}

@@ -1,95 +1,60 @@
 # RPscan test results
 
-**Last verification:** 2026-12-03T01:07Z  
-**Environment:** Ubuntu Linux, `go1.26.8 linux/amd64`, Semgrep `1.184.0`, Chrome `158.0.8127.88`  
-**Source state:** published on `main`; release commit `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`; tag `v0.1.0`; assets verified from GitHub.
+**Last verification:** 2026-12-04 (0.2.0)
+**Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
+**Source state:** 0.2.0 build; repository `hunt0x110/RPscan`
+**Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
 
-## Final quality gate
+## Final quality gate (0.2.0)
 
 | Check | Command | Status | Evidence |
 |---|---|---|---|
-| Formatting | `gofmt -l .` | PASS | empty output; exit 0 |
-| Unit/integration tests | `go test -count=1 ./...` | PASS | 25 packages; 120 test events (90 top-level tests) passed |
-| Race detector | `go test -count=1 -race ./...` | PASS | all packages; exit 0 |
-| Vet | `go vet ./...` | PASS | exit 0 |
-| Build | `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags '-s -w' -o rpscan ./cmd/rpscan` | PASS | exit 0 |
-| Binary identity | `rpscan version` | PASS | RPscan 0.1.0, schema 1.0.0 |
-| Binary size | `stat -c %s` | PASS | 12,279,970 bytes |
-| Binary SHA-256 | `sha256sum rpscan` | PASS | `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1` (release asset) |
-| Independent cwd/HOME | run `version`/`--help` from `/tmp` with a fresh HOME | PASS | exit 0; no dependency on the source cwd |
-| JSON mode purity | `--json scan` on lab | PASS | first byte `{`, 0 ANSI bytes, stderr 0 bytes, valid schema `1.0.0` |
-| Quiet mode | `--quiet scan` on lab | PASS | app stderr 0 bytes; summary/report produced |
-| No-color TTY | `--no-color menu` under pseudo-TTY | PASS | 0 ANSI bytes |
-| Controlled policy error | private loopback without opt-in | PASS | exit `3`; report status `failed` with `policy_violation` |
-| Scope example/validation | `scope --example`; `scope validate --scope` | PASS | exit 0; `VALID` |
-| Report validation | `validate-report --input report.json` | PASS | `VALID`; exit 0 |
-| Semgrep fixtures | `bash scripts/test_semgrep_rules.sh` | PASS | each of four files: `1/1: ✓ All tests passed` |
-| Schema round-trip | `go test ./internal/report` | PASS | embedded schemas equal normative copies; invalid report rejected |
-| Local Semgrep integration | `go test ./internal/orchestrator -run TestLocalAuditRunsSemgrep` | PASS | executed; candidate remains `potentially_vulnerable` with evidence and limitation |
-| Remote fixture E2E | `go test ./internal/orchestrator -run TestRunRemote` | PASS | fingerprint/inventory/provider/SQLite/redaction |
-| UI contract tests | `go test ./internal/ui` | PASS | banner wide/compact, grouped menu, summary, Unicode width |
-| Secret scan | `rg` secret patterns excluding intentional fixtures | PASS | no real credential patterns; only deliberate test literals |
-| Relative Markdown links | link checker over README/docs/galleries | PASS | 124 links checked; 0 missing |
-| Screenshot inventory | PNG validation | PASS | 57 images: 19 en, 19 fa, 19 ru; all valid PNG signatures |
-| Performance | `/usr/bin/time -f` on version and quiet lab scan | PASS | version RSS 12,680 KiB; scan 0.01s, 13,672 KiB RSS |
-| Release tag | GitHub API | PASS | `v0.1.0` → `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180` |
-| Release assets | GitHub API/download | PASS | binary, `.sha256`, tar.gz, tar.gz `.sha256`; all state `uploaded` |
-| Downloaded binary | GitHub download + `version` | PASS | checksum matched; RPscan 0.1.0 / schema 1.0.0 / commit `bc2898…` |
+| Formatting | `gofmt -l .` | PASS | empty output |
+| Vet | `go vet ./...` | PASS | empty output, exit 0 |
+| Unit/integration tests | `go test -count=1 ./...` | PASS | 29 packages, 132 top-level tests, 0 failures |
+| Race detector | `go test -count=1 -race ./...` | PASS | no data races reported |
+| Build | `go build -trimpath -o rpscan ./cmd/rpscan` | PASS | binary reports `RPscan 0.2.0`, schema `1.0.0` |
+| Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 4 fixtures, `1/1: All tests passed` each |
+| Semgrep tree scanning | `go test ./internal/analysis/semgrep/` | PASS | fixture inside `tests/` is scanned through explicit file targets; symlinks outside the root are skipped |
+| Report schema validation | `rpscan validate-report` inside CLI tests and the docs lab | PASS | reports validate against `report.v1.schema.json` |
+| Secret pattern scan | `grep -rInE 'ghp_|github_pat_|sk-|AKIA|BEGIN .*PRIVATE KEY|xox[baprs]-'` | PASS | no matches in tracked text files |
+| Local path scan | `grep -rIn '/home/amn\|/Users/'` | PASS | no matches in tracked text files |
+| WordPress plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.2.0.zip`, 11 files, 28,971 bytes uncompressed |
+| Documentation images | `python3 scripts/generate_docs_images.py` | PASS | 22 PNGs per language (66 total) captured from the 0.2.0 binary |
 
+## New in 0.2.0 — tests that cover the added modules
 
-## TTY screenshots
-
-The 19 final views per language were generated by `scripts/generate_docs_images.py` from the final binary under a pseudo-TTY (`script`). The generator captures ANSI output and converts the actual SGR stream to styled HTML before a Chrome screenshot. No terminal text is manually drawn.
-
-Galleries:
-
-- `docs/en/screenshots.md`
-- `docs/fa/screenshots.md`
-- `docs/ru/screenshots.md`
-
-Image directories:
-
-- `docs/images/en/`
-- `docs/images/fa/`
-- `docs/images/ru/`
-
-## Semgrep note
-
-Semgrep `1.184.0`/Python 3.14 crashes in its upstream `--test` implementation when a file config is combined with a directory target (`IndexError` in `relatively_eq`). The repository script invokes the same harness on each annotated fixture file and all four pass. The Go JSON harness additionally runs one directory scan, asserting exactly four positive matches, zero negative-control matches, real provenance and relative paths.
-
-## Internal fixture benchmark
-
-- Positive vulnerable fixtures: 4
-- Negative safe fixtures: 4
-- True positives: 4
-- False positives: 0
-- False negatives: 0
-- Precision: `1.0`
-- Recall: `1.0`
-
-This is a small internal fixture benchmark, not independent market validation.
-
-## Not run / limitations
-
-| Item | Status | Reason |
+| Area | Tests | What they prove |
 |---|---|---|
-| Live public WPVulnerability lookup | `NOT_RUN` | Public endpoint timed out/403 from this environment; adapter verified with local fixtures |
-| Live WordPress.org metadata smoke | `NOT_RUN` | Unit tests intentionally avoid an internet dependency |
-| Real WordPress target scan | `NOT_RUN` | No authorized live target supplied; loopback `httptest` lab used |
-| GitHub source/docs/image upload | `PASS` | Source `889379…`, docs `7888a0…`, images `bc2898…`; remote tree 187 blobs |
-| Tag/release `v0.1.0` | `PASS` | Tag target `bc2898…`; four release assets verified |
-| GitHub Actions execution | `NOT_RUN` | CI workflow files were not published: token lacked effective `Workflows` permission; Release was created via API |
+| AI configuration | `internal/ai` | missing config stays disabled; unknown modes/providers rejected; bounds enforced; config file written `0600`; Ollama requires loopback; plain HTTP refused off-loopback |
+| AI providers | `internal/ai` | OpenAI-compatible request shape, token clamping, upstream error typing, model-missing detection from `/api/tags` |
+| AI triage | `internal/ai`, `internal/cli` | notes only for existing finding IDs; status/severity/confidence never mutated; non-JSON answers retried at most once; total timeout enforced; API key redacted from prompts; static-analysis excerpts withheld unless enabled |
+| Bounded jobs | `internal/jobs`, `internal/cli` | spec validation, run budget, duration budget, cancellation, repeated-failure stop, JSONL audit trail, secret redaction in audit errors, real report written through the CLI |
+| Connector client | `internal/connector`, `internal/cli` | HTTPS required off-loopback, Bearer token sent, 401/403/429/5xx mapping, oversized response refused, pairing store `0600`, token never written into inventory output, forget removes only the local pairing |
+| Connector plugin (static) | `internal/connector/plugin_test.go` | no `eval`/shell/upload primitives, every REST route authenticated and GET-only, token stored only as HMAC, admin capability + nonce, uninstall cleanup, version metadata aligned |
+| OWASP matrix | `internal/owasp`, `internal/cli` | all ten 2025 categories present, every check has a mode, implemented checks name an engine, human-review entries state limitations, no overclaiming strings |
 
-## Reproduction
+## Explicitly `NOT_RUN`
+
+| Item | Reason | Risk |
+|---|---|---|
+| WordPress plugin installation and request behaviour in a live WordPress | No PHP runtime in the build environment; the container registry was unreachable (403), so no WordPress lab container could be started | Runtime behaviour of the connector is unverified. Only static checks and the Go client's contract are tested |
+| Live AI provider call (Ollama or hosted API) | No model was installed and no API credential was available; both provider shapes are exercised against loopback HTTP fixtures | Real-model output shape and latency are unverified; the parser and guardrails are tested |
+| Live WPVulnerability lookup | Offline fixture provider used, as in 0.1.0 | Live advisory schema drift is unverified |
+| GitHub Actions | Workflows are absent from the remote repository (HTTP 404 on `.github/workflows`) and `total_count: 0` for workflows and runs | CI does not run; local verification is the only evidence |
+
+## Reproducing this run
 
 ```bash
 gofmt -l .
-go test -count=1 ./...
 go vet ./...
-go build -trimpath -o rpscan ./cmd/rpscan
+go test -count=1 ./...
 go test -count=1 -race ./...
+go build -trimpath -o rpscan ./cmd/rpscan
+./rpscan --version
 bash scripts/test_semgrep_rules.sh
-python3 scripts/generate_docs_images.py
+bash scripts/build_wordpress_plugin.sh
+python3 scripts/generate_docs_images.py   # needs Python, `script`, Chrome
 ```
 
-No test contacts a customer site, paid provider, or destructive endpoint.
+Heavy steps (race detector, image rendering) were run once on the final tree; security-relevant tests were re-run after each change to the AI, job and connector code.

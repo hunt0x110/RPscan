@@ -23,3 +23,6 @@
 | [![مجموعه‌ی تست](../images/fa/tests.png)](../images/fa/tests.png) | **مجموعه‌ی تست**<br>خروجی واقعی تست‌های Go. |
 | [![پوشش یکپارچگی فایل](../images/fa/integrity.png)](../images/fa/integrity.png) | **پوشش یکپارچگی فایل**<br>اختلاف checksum یک مشاهده است، نه اثبات malware. |
 | [![نسخه و راهنما](../images/fa/cli.png)](../images/fa/cli.png) | **نسخه و راهنما**<br>هویت Build بدون شبکه و راهنمای کامل CLI. |
+| [![هوش مصنوعی به‌صورت پیش‌فرض خاموش](../images/fa/ai.png)](../images/fa/ai.png) | **هوش مصنوعی به‌صورت پیش‌فرض خاموش**<br>بدون provider و بدون کلید؛ مسیر AI اختیاری و قابل بازگشت است. |
+| [![پوشش OWASP Top 10:2025](../images/fa/owasp.png)](../images/fa/owasp.png) | **پوشش OWASP Top 10:2025**<br>بررسی‌های پیاده‌شده، جزئی و نیازمند بازبینی انسانی همراه شکاف‌های صریح. |
+| [![جفت‌سازی افزونهٔ وردپرس](../images/fa/connector.png)](../images/fa/connector.png) | **جفت‌سازی افزونهٔ وردپرس**<br>انبار محلی جفت‌سازی؛ توکن فقط به‌صورت fingerprint کوتاه نمایش داده می‌شود. |

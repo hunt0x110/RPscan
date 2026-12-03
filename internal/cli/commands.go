@@ -11,8 +11,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hunt0x110/rpscan/internal/ai"
 	"github.com/hunt0x110/rpscan/internal/analysis/semgrep"
 	"github.com/hunt0x110/rpscan/internal/buildinfo"
+	"github.com/hunt0x110/rpscan/internal/connector"
 	"github.com/hunt0x110/rpscan/internal/contracts"
 	"github.com/hunt0x110/rpscan/internal/netx"
 	"github.com/hunt0x110/rpscan/internal/orchestrator"
@@ -276,16 +278,31 @@ func (a *app) cmdMenu(args []string) int {
 			a.selected(labels.Integrity, "INTEGRITY")
 			a.menuLocalAudit(scanner, &labels, true)
 		case "5":
+			a.selected(labels.Connector, "CONNECTOR")
+			a.menuConnector(scanner, &labels)
+		case "6":
+			a.selected(labels.AIAssistant, "AI")
+			a.menuAITriage(scanner, &labels)
+		case "7":
+			a.selected(labels.AIConfig, "AI")
+			a.menuAIConfig(scanner, &labels)
+		case "8":
+			a.selected(labels.Jobs, "AUTOMATION")
+			a.menuJobs(scanner, &labels)
+		case "9":
+			a.selected(labels.OWASP, "COVERAGE")
+			_ = a.cmdOWASP([]string{"coverage"})
+		case "10":
 			a.selected(labels.Sources, "INTEL")
 			_ = a.cmdSources([]string{"status"})
-		case "6":
+		case "11":
 			a.selected(labels.Scope, "SCOPE")
 			path := a.prompt(scanner, labels.PromptScope, "scope.yaml")
 			_ = a.cmdScope([]string{"validate", "--scope", path})
-		case "7":
+		case "12":
 			a.selected(labels.History, "HISTORY")
 			_ = a.cmdHistory([]string{})
-		case "8":
+		case "13":
 			a.selected(labels.HelpLang, "SYSTEM")
 			lang := a.prompt(scanner, "Language / زبان / Язык [en|fa|ru] ("+string(a.lang)+"): ", string(a.lang))
 			a.lang = ui.NormalizeLang(lang)
@@ -321,14 +338,19 @@ func (a *app) menuInfo(labels ui.Labels) ui.MenuInfo {
 				{Key: "4", Label: labels.Integrity, Description: labels.IntegrityDesc, Tag: "INTEGRITY"},
 			}},
 			{Title: labels.IntelSection, Options: []ui.MenuOption{
-				{Key: "5", Label: labels.Sources, Description: labels.SourcesDesc, Tag: "INTEL"},
-				{Key: "6", Label: labels.Scope, Description: labels.ScopeDesc, Tag: "SCOPE"},
+				{Key: "5", Label: labels.Connector, Description: labels.ConnectorDesc, Tag: "CONNECTOR"},
+				{Key: "6", Label: labels.AIAssistant, Description: labels.AIDesc, Tag: "AI"},
+				{Key: "7", Label: labels.AIConfig, Description: labels.AIConfigDesc, Tag: "AI"},
+				{Key: "8", Label: labels.Jobs, Description: labels.JobsDesc, Tag: "AUTOMATION"},
+				{Key: "9", Label: labels.OWASP, Description: labels.OWASPDesc, Tag: "COVERAGE"},
+				{Key: "10", Label: labels.Sources, Description: labels.SourcesDesc, Tag: "INTEL"},
+				{Key: "11", Label: labels.Scope, Description: labels.ScopeDesc, Tag: "SCOPE"},
 			}},
 			{Title: labels.ArchiveSection, Options: []ui.MenuOption{
-				{Key: "7", Label: labels.History, Description: labels.HistoryDesc, Tag: "HISTORY"},
+				{Key: "12", Label: labels.History, Description: labels.HistoryDesc, Tag: "HISTORY"},
 			}},
 			{Title: labels.SystemSection, Options: []ui.MenuOption{
-				{Key: "8", Label: labels.HelpLang, Description: labels.HelpDesc, Tag: "SYSTEM"},
+				{Key: "13", Label: labels.HelpLang, Description: labels.HelpDesc, Tag: "SYSTEM"},
 				{Key: "q", Label: labels.Exit, Description: "", Tag: "SIGN OFF"},
 			}},
 		},
@@ -420,4 +442,76 @@ func (a *app) menuScopeStatus(labels ui.Labels) string {
 		return labels.ScopeInvalid
 	}
 	return labels.ScopeReady
+}
+
+// menuConnector pairs a site (printing the token once) or pulls its read-only
+// inventory when a pairing already exists.
+func (a *app) menuConnector(scanner *bufio.Scanner, labels *ui.Labels) {
+	site := a.prompt(scanner, labels.PromptSite, "")
+	if site == "" {
+		fmt.Fprintln(a.out, a.style.Orange("[!] "+labels.Invalid))
+		return
+	}
+	store, err := connector.LoadStore(connector.StorePath(a.env))
+	if err == nil {
+		if normalized, nerr := connector.NormalizeSite(site); nerr == nil {
+			if _, ferr := store.Find(normalized); ferr == nil {
+				_ = a.cmdConnector([]string{"inventory", "--site", normalized})
+				return
+			}
+		}
+	}
+	_ = a.cmdConnector([]string{"pair", "--site", site})
+}
+
+// menuAITriage annotates an existing report into a new file so the original
+// evidence file is never overwritten by model output.
+func (a *app) menuAITriage(scanner *bufio.Scanner, labels *ui.Labels) {
+	reportPath := a.prompt(scanner, labels.PromptReport, "rpscan-report.json")
+	if reportPath == "" {
+		fmt.Fprintln(a.out, a.style.Orange("[!] "+labels.Invalid))
+		return
+	}
+	out := strings.TrimSuffix(reportPath, ".json") + ".ai.json"
+	_ = a.cmdAI([]string{"triage", "--input", reportPath, "--out", out})
+}
+
+// menuAIConfig walks the operator through the three AI modes.
+func (a *app) menuAIConfig(scanner *bufio.Scanner, labels *ui.Labels) {
+	cfg, err := ai.Load(ai.ConfigPath(a.env))
+	if err != nil {
+		a.errorf("%v\n", err)
+		return
+	}
+	fmt.Fprintf(a.out, "%s mode=%s provider=%s model=%s\n", a.style.Dim("current:"), cfg.Mode, cfg.Provider, cfg.Model)
+	mode := a.prompt(scanner, labels.PromptMode, string(cfg.Mode))
+	if mode == "" {
+		return
+	}
+	if strings.EqualFold(mode, string(ai.ModeDisabled)) {
+		_ = a.cmdAIConfigure([]string{"--mode", string(ai.ModeDisabled)})
+		return
+	}
+	provider := a.prompt(scanner, "Provider [ollama-local|openai-compatible]: ", cfg.Provider)
+	if provider == string(ai.ProviderNone) || provider == "" {
+		fmt.Fprintln(a.out, a.style.Orange("[!] a provider is required for assisted mode"))
+		return
+	}
+	model := a.prompt(scanner, "Model name: ", cfg.Model)
+	baseURL := a.prompt(scanner, "Base URL: ", cfg.BaseURL)
+	args := []string{"--mode", mode, "--provider", provider, "--model", model, "--base-url", baseURL}
+	if keyFile := a.prompt(scanner, "API key file (empty for a local model): ", ""); keyFile != "" {
+		args = append(args, "--api-key-file", keyFile)
+	}
+	_ = a.cmdAIConfigure(args)
+}
+
+// menuJobs starts a bounded job from a spec file.
+func (a *app) menuJobs(scanner *bufio.Scanner, labels *ui.Labels) {
+	spec := a.prompt(scanner, labels.PromptSpec, "jobs.yaml")
+	if spec == "" {
+		fmt.Fprintln(a.out, a.style.Orange("[!] "+labels.Invalid))
+		return
+	}
+	_ = a.cmdJobs([]string{"run", "--spec", spec})
 }

@@ -67,7 +67,7 @@ go build -trimpath \
 
 ### Установка из GitHub Release
 
-Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Проверьте checksum скачанного файла перед запуском; непроверенный сторонний бинарник не считается официальным.
+Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Проверьте checksum скачанного файла перед запуском; непроверенный сторонний бинарник не считается официальным.
 
 ## 4. Быстрый старт
 
@@ -213,7 +213,7 @@ Semgrep-правила покрывают четыре семейства кан
 
 Язык: `--lang en|fa|ru` или `RPSCAN_LANG`. `RPSCAN_NO_MENU=1` отключает автоматический запуск меню.
 
-[Открыть галерею из 19 реальных скриншотов](screenshots.md).
+[Открыть галерею из 22 реальных скриншотов](screenshots.md).
 
 ## 8. Справочник Scope
 
@@ -363,7 +363,7 @@ go test -race ./...
 
 Все четыре Semgrep rules имеют positive/negative fixtures. Запускайте `bash scripts/test_semgrep_rules.sh`: скрипт вызывает Semgrep test harness для каждого fixture отдельно, поскольку Semgrep 1.184.0/Python 3.14 падает в upstream при комбинации file config + directory target. Go harness также запускает все четыре fixture напрямую. Реальные результаты, команды и exit codes записаны в `docs/test-results.md`.
 
-Финальный интерфейс и все 19 снимков перечислены в [галерее скриншотов](screenshots.md). Все изображения получены запуском финального бинарника под pseudo-TTY на локальном lab; текст вывода не рисовался вручную.
+Финальный интерфейс и все 22 снимка перечислены в [галерее скриншотов](screenshots.md). Все изображения получены запуском финального бинарника под pseudo-TTY на локальном lab; текст вывода не рисовался вручную.
 
 ## 16. Участие в разработке
 
@@ -372,3 +372,59 @@ go test -race ./...
 ## 17. Ответственное использование и раскрытие
 
 Используйте RPscan только с авторизацией. Соблюдайте правила программы, rate limits, privacy и disclosure timeline. Об уязвимостях самого RPscan сообщайте через GitHub Security Advisories; см. `SECURITY.md`.
+
+## 18. Версия 0.2.0 — AI, коннектор и ограниченные задачи
+
+Пассивный скан, локальный аудит, Semgrep и сопоставление advisory не изменились. 0.2.0 добавляет три **опциональных** модуля. Все они выключены по умолчанию и не нужны для обычного сканирования.
+
+### 18.1 AI-помощник (выключен по умолчанию)
+
+```bash
+./rpscan ai status
+./rpscan ai configure --mode assisted --provider ollama-local --model qwen2.5:7b
+./rpscan ai status --check
+./rpscan ai triage --input report.json --out report.ai.json
+```
+
+- Текст помощника сохраняется в блоке `ai_assistance`. Поля `status`, `severity` и `confidence` копируются из сканера и не могут быть изменены моделью.
+- В prompt попадают только metadata скана, поля находок и отредактированные по длине фрагменты evidence. Фрагменты кода статического анализа не отправляются без `--allow-source-code`.
+- `max_requests`, `max_input_bytes`, `timeout_seconds` и `max_output_tokens` проверяются по жёстким лимитам при загрузке конфигурации.
+- Локальная модель Ollama не создаёт внешнего трафика. RPscan никогда не скачивает модель: если её нет, выводится понятное сообщение, а ручной путь остаётся доступным.
+- Удалённые endpoint обязаны использовать HTTPS, кроме loopback. API-ключ читается из указанного файла, а не из конфигурации или аргумента командной строки.
+
+### 18.2 Плагин-коннектор WordPress (опционально, read-only)
+
+Плагин в `wordpress-plugin/rpscan-connector` предоставляет `ping`, `inventory` и `checks` через три аутентифицированных `GET`-маршрута.
+
+```bash
+bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip
+./rpscan connector pair --site https://your-authorized-site.example
+./rpscan connector inventory --site https://your-authorized-site.example
+./rpscan connector forget --site https://your-authorized-site.example
+```
+
+Токен печатается один раз, локально хранится с правами `0600`, а в WordPress — только как HMAC с ключом сайта. Запросы требуют HTTPS, ограничены 60 в минуту на клиента и аудируются. В плагине нет маршрута записи, shell и доступа к файлам.
+
+Инвентарь коннектора — это evidence от самого сайта, а не замена анализа исходников: для статического анализа запустите `rpscan audit-local --path` на копии кода.
+
+### 18.3 Ограниченные автономные задачи (опционально)
+
+```bash
+cp jobs.example.yaml jobs.yaml && $EDITOR jobs.yaml
+./rpscan jobs run --spec jobs.yaml
+```
+
+Spec объявляет одну цель, один scope-файл, интервал, `max_runs` и `max_duration_seconds`. RPscan заново проверяет scope на каждом запуске, останавливается по любому бюджету и после двух подряд ошибок, а каждое действие пишет в JSONL audit log (`RPSCAN_AUDIT_LOG`, по умолчанию `~/.local/state/rpscan/audit.jsonl`). Задача не может добавить цели или расширить scope; автономный режим не означает неограниченные полномочия.
+
+### 18.4 Покрытие OWASP Top 10:2025
+
+```bash
+./rpscan owasp coverage
+./rpscan owasp coverage --category A05 --json
+```
+
+Матрица помечает каждую проверку как `implemented`, `partial`, `human_review_required` или `not_implemented`, указывает режим, rule IDs и то, чего проверка не видит. Ни одна категория не объявляется полностью покрытой.
+
+### 18.5 Статус проверки релиза
+
+Локальная проверка зафиксирована в [`../test-results.md`](../test-results.md). Два пункта явно `NOT_RUN`: плагин-коннектор не устанавливался в живой WordPress, и ни один живой AI-provider не вызывался (использовались loopback fixtures и статические проверки). GitHub Actions для репозитория не включён: у токена публикации нет отдельного разрешения *Workflows*.

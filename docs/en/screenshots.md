@@ -23,3 +23,6 @@ Every image was captured from the final binary under a pseudo-TTY against the lo
 | [![Verification suite](../images/en/tests.png)](../images/en/tests.png) | **Verification suite**<br>Actual Go test output from the repository. |
 | [![File integrity coverage](../images/en/integrity.png)](../images/en/integrity.png) | **File integrity coverage**<br>Checksum differences are observations, not malware proof. |
 | [![Version and help](../images/en/cli.png)](../images/en/cli.png) | **Version and help**<br>Network-free build identity plus the complete CLI help. |
+| [![AI disabled by default](../images/en/ai.png)](../images/en/ai.png) | **AI disabled by default**<br>No provider, no key: the assisted path stays opt-in and reversible. |
+| [![OWASP Top 10:2025 coverage](../images/en/owasp.png)](../images/en/owasp.png) | **OWASP Top 10:2025 coverage**<br>Implemented, partial and human-review checks for one category, with explicit gaps. |
+| [![WordPress connector pairings](../images/en/connector.png)](../images/en/connector.png) | **WordPress connector pairings**<br>Local pairing store; tokens appear only as short fingerprints. |

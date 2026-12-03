@@ -47,6 +47,22 @@ type Labels struct {
 	HelpDesc        string
 	Exit            string
 
+	Connector     string
+	ConnectorDesc string
+	AIAssistant   string
+	AIDesc        string
+	AIConfig      string
+	AIConfigDesc  string
+	Jobs          string
+	JobsDesc      string
+	OWASP         string
+	OWASPDesc     string
+
+	PromptSite   string
+	PromptReport string
+	PromptSpec   string
+	PromptMode   string
+
 	Warning string
 	Hint    string
 
@@ -73,8 +89,16 @@ var labels = map[Lang]Labels{
 		History: "Scan history", HistoryDesc: "Stored SQLite scan summaries and report reload.",
 		HelpLang: "Help & language", HelpDesc: "CLI reference, safety model and interface language.",
 		Exit: "Exit", Warning: "AUTHORIZED TARGETS ONLY · PASSIVE GET/HEAD · NOT_DETECTED != SAFE",
-		Hint: "[h] help · [1-8] select · [q] exit", ScopeNotLoaded: "not loaded",
+		Hint: "[h] help · [1-13] select · [q] exit", ScopeNotLoaded: "not loaded",
 		ScopeReady: "scope.yaml · READY", ScopeInvalid: "scope.yaml · INVALID", HelpTitle: "HELP / LANGUAGE",
+
+		Connector: "WordPress connector", ConnectorDesc: "Read-only plugin inventory · pairing token · HTTPS only.",
+		AIAssistant: "AI triage", AIDesc: "Annotate an existing report · status fields never change.",
+		AIConfig: "AI provider setup", AIConfigDesc: "Disabled by default · local Ollama or compatible API.",
+		Jobs: "Automated jobs", JobsDesc: "Bounded repeats inside a pre-approved spec · audit log.",
+		OWASP: "OWASP coverage", OWASPDesc: "Documented Top 10:2025 matrix with explicit gaps.",
+		PromptSite: "Site URL (https://): ", PromptReport: "Report JSON [rpscan-report.json]: ",
+		PromptSpec: "Job spec [jobs.yaml]: ", PromptMode: "AI mode [disabled|assisted|bounded]: ",
 	},
 	LangFA: {
 		MenuTitle: "کنسول عملیات", Choose: "انتخاب › ",
@@ -92,8 +116,16 @@ var labels = map[Lang]Labels{
 		History: "تاریخچه‌ی اسکن", HistoryDesc: "خلاصه‌های SQLite و بازیابی گزارش ذخیره‌شده",
 		HelpLang: "راهنما و زبان", HelpDesc: "مرجع CLI، مدل ایمنی و زبان رابط",
 		Exit: "خروج", Warning: "فقط اهداف مجاز · فقط GET/HEAD · NOT_DETECTED به‌معنی امن‌بودن نیست",
-		Hint: "[h] راهنما · [1-8] انتخاب · [q] خروج", ScopeNotLoaded: "بارگذاری نشده",
+		Hint: "[h] راهنما · [1-13] انتخاب · [q] خروج", ScopeNotLoaded: "بارگذاری نشده",
 		ScopeReady: "scope.yaml · READY", ScopeInvalid: "scope.yaml · INVALID", HelpTitle: "راهنما / زبان",
+
+		Connector: "اتصال به وردپرس", ConnectorDesc: "افزونهٔ فقط‌خواندنی · توکن جفت‌سازی · فقط HTTPS",
+		AIAssistant: "تحلیل با هوش مصنوعی", AIDesc: "توضیح یافته‌های گزارش موجود · تغییر وضعیت ممنوع",
+		AIConfig: "تنظیم ارائه‌دهندهٔ AI", AIConfigDesc: "پیش‌فرض خاموش · Ollama محلی یا API سازگار",
+		Jobs: "وظایف خودکار", JobsDesc: "تکرار محدود در Scope از پیش تأییدشده · ثبت Audit",
+		OWASP: "پوشش OWASP", OWASPDesc: "ماتریس مستند Top 10:2025 همراه با شکاف‌های صریح",
+		PromptSite: "نشانی سایت (https://): ", PromptReport: "گزارش JSON [rpscan-report.json]: ",
+		PromptSpec: "فایل مشخصات کار [jobs.yaml]: ", PromptMode: "حالت AI [disabled|assisted|bounded]: ",
 	},
 	LangRU: {
 		MenuTitle: "КОНСОЛЬ ОПЕРАЦИЙ", Choose: "Выбор › ",
@@ -111,8 +143,16 @@ var labels = map[Lang]Labels{
 		History: "История сканов", HistoryDesc: "Сохранённые SQLite-сводки и загрузка отчёта",
 		HelpLang: "Справка и язык", HelpDesc: "CLI reference, модель безопасности и язык интерфейса",
 		Exit: "Выход", Warning: "ТОЛЬКО АВТОРИЗОВАННЫЕ ЦЕЛИ · GET/HEAD · NOT_DETECTED != SAFE",
-		Hint: "[h] справка · [1-8] выбор · [q] выход", ScopeNotLoaded: "не загружен",
+		Hint: "[h] справка · [1-13] выбор · [q] выход", ScopeNotLoaded: "не загружен",
 		ScopeReady: "scope.yaml · READY", ScopeInvalid: "scope.yaml · INVALID", HelpTitle: "СПРАВКА / ЯЗЫК",
+
+		Connector: "Коннектор WordPress", ConnectorDesc: "Read-only инвентарь · pairing token · только HTTPS",
+		AIAssistant: "AI-триаж", AIDesc: "Пояснения к готовому отчёту · статусы не меняются",
+		AIConfig: "Настройка AI", AIConfigDesc: "По умолчанию выключено · локальный Ollama или API",
+		Jobs: "Автоматические задачи", JobsDesc: "Ограниченные повторы по заранее одобренному spec · audit log",
+		OWASP: "Покрытие OWASP", OWASPDesc: "Документированная матрица Top 10:2025 с явными пробелами",
+		PromptSite: "URL сайта (https://): ", PromptReport: "JSON отчёта [rpscan-report.json]: ",
+		PromptSpec: "Файл задачи [jobs.yaml]: ", PromptMode: "Режим AI [disabled|assisted|bounded]: ",
 	},
 }
 

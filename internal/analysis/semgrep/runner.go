@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 )
@@ -179,37 +180,154 @@ func (r *Runner) Scan(ctx context.Context, root string) Result {
 	}
 	cctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
+	targets, err := scanTargets(root)
+	if err != nil {
+		return Result{Available: true, Version: version, Status: "failed", Error: err.Error(), RulesHash: rulesHash}
+	}
+	if len(targets) == 0 {
+		return Result{Available: true, Version: version, Status: "executed", RulesHash: rulesHash}
+	}
+	var findings []Finding
+	for _, chunk := range chunk(targets, semgrepBatchSize) {
+		batch, runErr := runSemgrep(cctx, bin, rules, chunk)
+		if cctx.Err() == context.DeadlineExceeded {
+			return Result{Available: true, Version: version, Status: "failed", Error: "semgrep timed out", RulesHash: rulesHash}
+		}
+		if runErr != nil {
+			return Result{Available: true, Version: version, Status: "failed", Error: runErr.Error(), RulesHash: rulesHash}
+		}
+		findings = append(findings, batch...)
+	}
+	return Result{Available: true, Version: version, Status: "executed", Findings: dedupe(findings), RulesHash: rulesHash}
+}
+
+// semgrepBatchSize bounds the number of explicit paths passed to one Semgrep
+// invocation. Explicit paths are used because Semgrep's built-in
+// .semgrepignore defaults skip directories named tests/ when scanning a tree,
+// which silently hides real code from an audit.
+const semgrepBatchSize = 400
+
+// maxScannedFiles is a hard ceiling so one audit cannot walk an unbounded tree.
+const maxScannedFiles = 20000
+
+func runSemgrep(ctx context.Context, bin, rules string, targets []string) ([]Finding, error) {
 	args := []string{
 		"--json",
 		"--quiet",
 		"--metrics=off",
 		"--disable-version-check",
 		"--config", rules,
+		"--no-git-ignore",
 	}
-	args = append(args, "--no-git-ignore")
-	args = append(args, root)
-	cmd := exec.CommandContext(cctx, bin, args...)
+	args = append(args, targets...)
+	cmd := exec.CommandContext(ctx, bin, args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
 	runErr := cmd.Run()
-	if cctx.Err() == context.DeadlineExceeded {
-		return Result{Available: true, Version: version, Status: "failed", Error: "semgrep timed out", RulesHash: rulesHash}
-	}
 	// Semgrep exits 1 when it reports findings; that is not an execution error.
 	if runErr != nil {
 		var exitErr *exec.ExitError
 		if !errors.As(runErr, &exitErr) || exitErr.ExitCode() > 1 {
-			return Result{Available: true, Version: version, Status: "failed",
-				Error: firstLine(stderr.String()), RulesHash: rulesHash}
+			return nil, errors.New(firstLine(stderr.String()))
 		}
 	}
 	findings, err := parse(stdout.Bytes())
 	if err != nil {
-		return Result{Available: true, Version: version, Status: "failed",
-			Error: "cannot parse semgrep output: " + err.Error(), RulesHash: rulesHash}
+		return nil, fmt.Errorf("cannot parse semgrep output: %w", err)
 	}
-	return Result{Available: true, Version: version, Status: "executed", Findings: findings, RulesHash: rulesHash}
+	return findings, nil
+}
+
+// scanTargets expands a directory into explicit, regular files with a PHP
+// extension. Symlinks are skipped so an audit cannot be pointed outside the
+// requested root.
+func scanTargets(root string) ([]string, error) {
+	info, err := os.Lstat(root)
+	if err != nil {
+		return nil, fmt.Errorf("scan target not accessible: %w", err)
+	}
+	if info.Mode().IsRegular() {
+		return []string{root}, nil
+	}
+	if !info.IsDir() {
+		return nil, errors.New("scan target must be a regular file or a directory")
+	}
+	var files []string
+	err = filepath.Walk(root, func(path string, fi os.FileInfo, walkErr error) error {
+		if walkErr != nil {
+			return nil // unreadable subdirectories are skipped, not fatal
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			if fi.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if fi.IsDir() {
+			return nil
+		}
+		if !fi.Mode().IsRegular() {
+			return nil
+		}
+		if !isPHPFile(path) {
+			return nil
+		}
+		files = append(files, path)
+		if len(files) >= maxScannedFiles {
+			return filepath.SkipAll
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	sort.Strings(files)
+	return files, nil
+}
+
+func isPHPFile(path string) bool {
+	switch strings.ToLower(filepath.Ext(path)) {
+	case ".php", ".phtml", ".php5", ".php7", ".php8", ".inc":
+		return true
+	}
+	return false
+}
+
+func chunk(items []string, size int) [][]string {
+	var out [][]string
+	for len(items) > 0 {
+		n := size
+		if len(items) < n {
+			n = len(items)
+		}
+		out = append(out, items[:n])
+		items = items[n:]
+	}
+	return out
+}
+
+func dedupe(in []Finding) []Finding {
+	seen := map[string]bool{}
+	out := make([]Finding, 0, len(in))
+	for _, f := range in {
+		key := fmt.Sprintf("%s|%s|%d", f.RuleID, f.Path, f.StartLine)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		out = append(out, f)
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Path != out[j].Path {
+			return out[i].Path < out[j].Path
+		}
+		if out[i].StartLine != out[j].StartLine {
+			return out[i].StartLine < out[j].StartLine
+		}
+		return out[i].RuleID < out[j].RuleID
+	})
+	return out
 }
 
 type rawOutput struct {

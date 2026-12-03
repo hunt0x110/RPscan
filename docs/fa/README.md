@@ -67,7 +67,7 @@ go build -trimpath \
 
 ### نصب از GitHub Release
 
-وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. چک‌سام دانلود را قبل از اجرا بررسی کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
+وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. چک‌سام دانلود را قبل از اجرا بررسی کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
 
 ## ۴. شروع سریع
 
@@ -215,7 +215,7 @@ GET, HEAD
 
 برای تغییر زبان از `--lang en|fa|ru` یا `RPSCAN_LANG` استفاده کن. `RPSCAN_NO_MENU=1` از باز شدن خودکار منو جلوگیری می‌کند.
 
-[گالری کامل ۱۹ تصویر فارسی از اجرای واقعی](screenshots.md).
+[گالری کامل ۲۲ تصویر فارسی از اجرای واقعی](screenshots.md).
 
 ## ۸. مرجع Scope
 
@@ -365,7 +365,7 @@ go test -race ./...
 
 هر چهار rule Semgrep fixture مثبت و منفی دارند. `bash scripts/test_semgrep_rules.sh` را اجرا کن؛ اسکریپت harness تست Semgrep را روی هر fixture جداگانه اجرا می‌کند، چون Semgrep 1.184.0/Python 3.14 در ترکیب config فایل با target دایرکتوری crash داخلی دارد. Harness مستقیم JSON در Go نیز هر چهار fixture را واقعاً اجرا می‌کند. نتایج واقعی، فرمان‌ها و exit codeها در `docs/test-results.md` ثبت شده‌اند.
 
-رابط نهایی و ۱۹ نمای ثبت‌شده در [گالری تصاویر فارسی](screenshots.md) فهرست شده‌اند. همه‌ی تصاویر با اجرای باینری نهایی زیر pseudo-TTY روی lab محلی تولید شده‌اند؛ هیچ متن خروجی دستی روی تصویر ساخته نشده است.
+رابط نهایی و ۲۲ نمای ثبت‌شده در [گالری تصاویر فارسی](screenshots.md) فهرست شده‌اند. همه‌ی تصاویر با اجرای باینری نهایی زیر pseudo-TTY روی lab محلی تولید شده‌اند؛ هیچ متن خروجی دستی روی تصویر ساخته نشده است.
 
 ## ۱۶. مشارکت
 
@@ -374,3 +374,59 @@ go test -race ./...
 ## ۱۷. استفاده مسئولانه و افشا
 
 RPscan را فقط با مجوز اجرا کن. قواعد برنامه، rate limit، حریم خصوصی و timeline افشا را رعایت کن. آسیب‌پذیری خود RPscan را از طریق GitHub Security Advisories گزارش کن؛ `SECURITY.md` را ببین.
+
+## ۱۸. نسخهٔ 0.2.0 — هوش مصنوعی، افزونهٔ اتصال و وظایف محدود
+
+رفتار اسکن منفعل، ممیزی محلی، Semgrep و تطبیق advisory که در بخش‌های بالا توضیح داده شد تغییر نکرده است. نسخهٔ 0.2.0 سه ماژول **اختیاری** اضافه می‌کند. هر سه به‌صورت پیش‌فرض خاموش‌اند و هیچ‌کدام برای اسکن معمولی لازم نیستند.
+
+### ۱۸.۱ کمک هوش مصنوعی (پیش‌فرض خاموش)
+
+```bash
+./rpscan ai status
+./rpscan ai configure --mode assisted --provider ollama-local --model qwen2.5:7b
+./rpscan ai status --check
+./rpscan ai triage --input report.json --out report.ai.json
+```
+
+- متن دستیار در بلوک `ai_assistance` گزارش ذخیره می‌شود. مقدار `status`، `severity` و `confidence` هر یافته از اسکنر کپی می‌شود و مدل نمی‌تواند آن را تغییر دهد.
+- Prompt فقط شامل metadata اسکن، فیلدهای یافته و قطعه‌شواهد redact‌شده است. قطعه‌کد تحلیل ایستا بدون `--allow-source-code` ارسال نمی‌شود.
+- مقدار `max_requests`، `max_input_bytes`، `timeout_seconds` و `max_output_tokens` هنگام بارگذاری config با سقف‌های سخت بررسی می‌شود.
+- مدل محلی Ollama ترافیک بیرونی تولید نمی‌کند. RPscan هیچ مدلی دانلود نمی‌کند؛ اگر مدل نصب نباشد پیام روشن می‌دهد و مسیر دستی دست‌نخورده می‌ماند.
+- Endpointهای راه دور باید HTTPS باشند، مگر آدرس loopback. کلید API از فایلی خوانده می‌شود که خودت مشخص می‌کنی، نه از config و نه از آرگومان خط فرمان.
+
+### ۱۸.۲ افزونهٔ اتصال وردپرس (اختیاری، فقط‌خواندنی)
+
+افزونهٔ `wordpress-plugin/rpscan-connector` سه مسیر `ping`، `inventory` و `checks` را با احراز هویت و فقط `GET` ارائه می‌دهد.
+
+```bash
+bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip
+./rpscan connector pair --site https://your-authorized-site.example
+./rpscan connector inventory --site https://your-authorized-site.example
+./rpscan connector forget --site https://your-authorized-site.example
+```
+
+توکن جفت‌سازی یک‌بار چاپ می‌شود، محلی با مجوز `0600` و در وردپرس فقط به‌صورت HMAC کلیددار ذخیره می‌شود. درخواست‌ها HTTPS می‌خواهند، حداکثر ۶۰ درخواست در دقیقه برای هر کلاینت دارند و Audit می‌شوند. افزونه مسیر نوشتن، shell یا دسترسی به فایل ندارد.
+
+inventory افزونه شاهدِ خودِ سایت است، جایگزین تحلیل سورس نیست: برای تحلیل ایستا باید `rpscan audit-local --path` را روی نسخه‌ای از کد اجرا کنی.
+
+### ۱۸.۳ وظایف خودکار محدود (اختیاری)
+
+```bash
+cp jobs.example.yaml jobs.yaml && $EDITOR jobs.yaml
+./rpscan jobs run --spec jobs.yaml
+```
+
+Spec یک هدف، یک فایل scope، بازه، `max_runs` و `max_duration_seconds` را اعلام می‌کند. RPscan در هر اجرا scope را دوباره اعتبارسنجی می‌کند، با رسیدن به هر سقف متوقف می‌شود، پس از دو خطای پیاپی می‌ایستد و هر اقدام را در Audit Log با فرمت JSONL ثبت می‌کند (`RPSCAN_AUDIT_LOG`، پیش‌فرض `~/.local/state/rpscan/audit.jsonl`). Job نمی‌تواند هدف اضافه کند یا scope را گسترش دهد؛ حالت خودکار به‌معنی اختیار نامحدود نیست.
+
+### ۱۸.۴ پوشش OWASP Top 10:2025
+
+```bash
+./rpscan owasp coverage
+./rpscan owasp coverage --category A05 --json
+```
+
+ماتریس هر بررسی را با یکی از وضعیت‌های `implemented`، `partial`، `human_review_required` یا `not_implemented` همراه حالت اجرا، rule IDها و آنچه نمی‌بیند فهرست می‌کند. هیچ دسته‌ای کاملاً پوشش‌داده‌شده اعلام نمی‌شود.
+
+### ۱۸.۵ وضعیت تأیید این نسخه
+
+تأیید محلی در [`../test-results.md`](../test-results.md) ثبت شده است. دو مورد صریحاً `NOT_RUN` است: افزونهٔ اتصال در یک وردپرس زنده نصب نشده و هیچ provider زندهٔ AI فراخوانی نشده است (هر دو با fixture محلی یا بررسی ایستا آزموده شده‌اند). GitHub Actions برای این مخزن فعال نیست چون توکن انتشار مجوز *Workflows* ندارد.

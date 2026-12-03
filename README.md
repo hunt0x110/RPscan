@@ -2,281 +2,166 @@
 
 **Know Your Attack Surface. Validate Your Findings.**
 
-RPscan is an evidence-first **WordPress security scanner and vulnerability assessment tool** for **authorized penetration testing, security assessments, and bug bounty work**. It combines passive WordPress discovery, component inventory, known-vulnerability matching, PHP static analysis, and bounded local file-integrity checks in one Go CLI.
+RPscan is an evidence-first WordPress security scanner for **authorized** penetration testing, bug bounty work and lab audits. It performs bounded passive reconnaissance, audits a local installation, matches observed versions against vulnerability advisories and produces JSON reports where every finding is tied to evidence and an honest status.
 
-> RPscan does not exploit targets. Its default mode is passive, read-only, scope-restricted, and non-destructive. Finding nothing is not proof that a site is secure.
+It does not exploit targets, and it does not pretend that a version match is proof of a vulnerability.
 
-- Version: **0.1.0**
-- Binary: `rpscan`
-- Report schema: `1.0.0`
-- License: MIT
-- Repository: <https://github.com/hunt0x110/RPscan>
+![RPscan operations console](docs/images/en/menu.png)
 
-## What is implemented
+---
 
-- **Remote passive scan** with `GET`/`HEAD` only.
-- Scope authorization with expiry, host, path, port, redirect, DNS, private-IP, request, byte, timeout, and concurrency controls.
-- WordPress fingerprinting and observed component inventory.
-- Plugin/theme slugs only from asset paths actually present in the response.
-- WPVulnerability advisory provider with OpenAPI-validated normalization, version ranges, provenance, and 24-hour fresh / 7-day stale cache.
-- WordPress.org Plugin Information API as **metadata only**, never as a vulnerability source.
-- Local WordPress audit: core/plugin/theme metadata, optional Semgrep analysis for four PHP weakness families, optional core checksum comparison.
-- Versioned JSON reports validated against an embedded JSON Schema.
-- Atomic SQLite persistence and history reload.
-- English, Persian, and Russian documentation.
-- No paid API key is required for the base path.
+## What it does
 
-## What is not claimed
+| Capability | How it works | Default |
+|---|---|---|
+| Passive remote scan | Bounded `GET`/`HEAD` requests inside a declared scope file | on |
+| Local WordPress audit | Reads core/plugin/theme metadata and core checksums | on |
+| PHP static analysis | Optional Semgrep rules for taint-shaped data flow (candidates only) | on if Semgrep is installed |
+| Advisory matching | Version ranges from WPVulnerability, cached locally | on (`--offline` disables) |
+| Evidence + JSON report | Versioned schema with evidence IDs, confidence and limitations | on |
+| SQLite history | Local scan history and report reload | on |
+| WordPress connector | Optional read-only plugin for inventory and config checks | off |
+| AI triage | Optional explanations for existing findings | **off** |
+| Bounded jobs | Repeat a pre-approved spec with an audit log | **off** |
 
-- RPscan is not an exploitation framework, fuzzer, brute-forcer, or payload generator.
-- A version match is **not** proof of exploitability.
-- A Semgrep rule hit is a **candidate** for manual review, not a confirmed vulnerability.
-- HTML/SARIF reports, authenticated scanning, and safe-active testing are outside the 0.1 MVP.
-- WordPress.org directory metadata does not prove the version installed on a target.
-- A checksum difference can be a custom patch or partial update; it is not malware proof.
+## What it reports and what it does not
 
-## Requirements
+Findings carry one of these statuses: `confirmed_behavior`, `affected_version_match`, `likely_vulnerable`, `potentially_vulnerable`, `inconclusive`, `not_detected`, `not_tested`, `not_applicable`, `blocked_by_control`.
 
-- Go **1.26.8** or a compatible newer Go toolchain
-- Linux, macOS, or another platform supported by Go
-- Semgrep is **optional** and is never installed automatically
+- A **version match** means the observed version falls inside an advisory range. It is exposure evidence, not exploitability proof.
+- A **Semgrep candidate** means request-shaped data may reach a sink. It needs human confirmation.
+- `NOT_DETECTED` is not a statement of safety. Coverage and limitations are printed with every run.
 
-No Docker, database server, Git runtime, or paid service is required to run RPscan.
-
-## Build
-
-```bash
-go build -trimpath -o rpscan ./cmd/rpscan
-./rpscan version
-```
-
-Optional release build metadata:
-
-```bash
-go build -trimpath \
-  -ldflags "-s -w -X github.com/hunt0x110/rpscan/internal/buildinfo.Commit=<commit>" \
-  -o rpscan ./cmd/rpscan
-```
-
-### Install from a release
-
-Download the `linux_amd64` binary or archive and its `.sha256` checksum from [RPscan v0.1.0](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0), verify it, extract it, and put `rpscan` on your `PATH`. The published binary SHA-256 is `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1`. Verify the downloaded asset before running it; do not treat an unverified third-party binary as official.
+RPscan 0.2.0 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
 
 ## Quick start
 
-### 1. Create and review an authorization scope
+```bash
+# 1. Build (Go 1.26+)
+git clone https://github.com/hunt0x110/RPscan.git && cd RPscan
+go build -trimpath -o rpscan ./cmd/rpscan
+
+# 2. Create a scope file that names your authorization
+cp scope.example.yaml scope.yaml && $EDITOR scope.yaml
+
+# 3. Passive remote scan
+./rpscan scan --url https://your-authorized-site.example \
+  --scope scope.yaml --out report.json
+
+# 4. Or audit a local installation
+./rpscan audit-local --path /var/www/html --out local-report.json
+
+# 5. Validate the report against the published schema
+./rpscan validate-report --input report.json
+```
+
+No API key is required for any of the above. The interactive console (`./rpscan` in a TTY) exposes the same operations with a keyboard-driven menu.
+
+## Optional: AI assistance
+
+AI is **disabled by default** and never needed for manual scanning.
 
 ```bash
-./rpscan scope --example > scope.yaml
+# Local model through Ollama (no outbound traffic, no key)
+ollama pull qwen2.5:7b
+./rpscan ai configure --mode assisted --provider ollama-local --model qwen2.5:7b
+./rpscan ai status --check
+
+# Remote OpenAI-compatible API (key stays in a file, never in the config)
+./rpscan ai configure --mode assisted --provider openai-compatible \
+  --base-url https://api.example.com/v1 --model your-model \
+  --api-key-file ~/.config/rpscan/api.key
+
+# Annotate an existing report (writes a new file)
+./rpscan ai triage --input report.json --out report.ai.json
 ```
 
-Edit `scope.yaml`. Use a real authorization reference for the engagement, a real expiry, and only targets you are explicitly authorized to assess. `scope --example` prints the built-in example; it does not grant authorization.
+Rules the implementation enforces:
 
-Validate it before scanning:
+- **Additive only.** AI text lands in `ai_assistance`. Finding status, severity and confidence keep their scanner values; the model cannot upgrade a candidate to a confirmed vulnerability.
+- **Bounded context.** Only scan metadata, finding fields and redacted, length-capped evidence excerpts are sent. Static-analysis code excerpts stay on the machine unless you pass `--allow-source-code`.
+- **Bounded cost.** Request count, input bytes, timeout and output tokens are capped in code and rejected at load time if they exceed hard limits.
+- **Fail-visible.** A disabled, unreachable or misconfigured provider produces a clear message and leaves the manual path untouched.
+
+## Optional: WordPress connector plugin
+
+The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin that exposes three read-only, authenticated routes: `ping`, `inventory` and `checks`.
 
 ```bash
-./rpscan scope validate --scope scope.yaml
+./rpscan connector pair --site https://your-authorized-site.example
+# paste the printed token into Settings → RPscan Connector, then
+./rpscan connector inventory --site https://your-authorized-site.example
 ```
 
-### 2. Run a passive remote scan
+- Tokens are printed once by the CLI, stored locally with `0600` permissions, and stored in WordPress only as a keyed HMAC.
+- Remote sites must use HTTPS. Plain HTTP is allowed only for loopback lab hosts with an explicit opt-in.
+- Every request is authenticated, rate-limited and audited. Routes are `GET`-only; the plugin contains no file editing, shell command, PHP evaluation or upload path.
+- The plugin reports metadata WordPress already knows. Code analysis still happens locally with `rpscan audit-local`.
+
+See [`wordpress-plugin/README.md`](wordpress-plugin/README.md) for installation and revocation steps.
+
+## Optional: bounded jobs
 
 ```bash
-./rpscan scan \
-  --url https://staging.example.test/ \
-  --scope scope.yaml \
-  --out rpscan-report.json
+cp jobs.example.yaml jobs.yaml && $EDITOR jobs.yaml
+./rpscan jobs run --spec jobs.yaml
 ```
 
-Useful options:
+A job repeats only what its spec declares: one target, one scope file, an interval, a run budget and a total duration. Scope is re-validated in code before every run, so editing `scope.yaml` later cannot silently widen a running job. Every action is appended to a JSONL audit log (`~/.local/state/rpscan/audit.jsonl` by default). Two consecutive failures stop the job.
 
-```text
---offline                  skip advisory provider network calls
---max-requests N           lower the scope request cap
---max-response-bytes N     lower the scope byte cap
---timeout 10s              per-request timeout
---total-timeout 120s       whole-scan timeout
---concurrency 4            parallel target requests (1..8)
---db PATH                  SQLite history path; "none" disables it
---allow-private-targets    lab targets only, with both scope opt-ins
+## OWASP Top 10:2025
+
+`./rpscan owasp coverage [--json]` prints the documented matrix: what is implemented, what is partial, what requires human review and what is not covered at all.
+
+```
+$ ./rpscan owasp coverage --category A03
+A03 Software Supply Chain Failures
+  implemented   Core, plugin and theme inventory
+  implemented   Advisory matching (WPVulnerability)
+  partial       WordPress.org metadata freshness
+  not covered   SBOM generation · build provenance · Composer/npm dependencies
 ```
 
-A private target is accepted only when **all** of these are true:
-
-1. `engagement.lab_mode: true`
-2. `policy.allow_private_targets: true`
-3. `--allow-private-targets` is passed
-
-### 3. Audit a local WordPress tree
-
-```bash
-./rpscan audit-local --path /path/to/wordpress --out rpscan-local-report.json
-```
-
-Local analysis never follows symlinks outside the supplied root. Core checksum verification is opt-in because it uses the network:
-
-```bash
-./rpscan audit-local \
-  --path /path/to/wordpress \
-  --allow-provider-network \
-  --out rpscan-local-report.json
-```
-
-Skip Semgrep explicitly:
-
-```bash
-./rpscan audit-local --path /path/to/wordpress --no-semgrep --db none
-```
-
-Use an explicit rule file:
-
-```bash
-./rpscan audit-local --path /path/to/wordpress --rules ./rules/semgrep/rpscan.yml
-```
-
-### 4. Validate a report
-
-```bash
-./rpscan validate-report --input rpscan-report.json
-```
-
-### 5. Inspect stored history
-
-```bash
-./rpscan history
-./rpscan history --id <scan-id>
-```
-
-The default database is `~/.local/share/rpscan/rpscan.db` (or `$XDG_DATA_HOME/rpscan/rpscan.db`). Set `RPSCAN_DB` or pass `--db`. Use `--db none` to disable persistence.
-
-## Menu
-
-Run `rpscan` in an interactive terminal, or explicitly:
-
-```bash
-rpscan menu
-```
-
-The menu invokes the same real command paths as the CLI. It does not expose placeholder actions. Supported languages: English, Persian, Russian (`--lang en|fa|ru`, `RPSCAN_LANG`).
-
-The interface uses a framed **Cyber Operations Terminal** identity: a responsive RPscan wordmark, live OS/schema/scope/source state, grouped operations with explicit tags, safety-boundary warnings, and a final summary card with real requests, duration, components, findings, evidence links and limitations. Narrow terminals switch to a compact banner; redirected output and `--json` never receive the interactive banner.
-
-![RPscan cyber operations console](docs/images/en/menu.png)
-
-## Commands
-
-```text
-rpscan version
-rpscan scan --url URL --scope FILE [flags]
-rpscan audit-local --path DIR [flags]
-rpscan sources status [--check]
-rpscan scope validate --scope FILE
-rpscan scope --example
-rpscan validate-report --input REPORT.json
-rpscan history [--db FILE] [--id SCAN_ID]
-rpscan menu
-```
-
-Exit codes:
-
-| Code | Meaning |
-|---:|---|
-| `0` | Completed with required engines executed |
-| `1` | Runtime/cancellation failure |
-| `2` | Invalid configuration, scope, or CLI input |
-| `3` | Scope/policy violation |
-| `4` | Invalid/unwritable report or persistence failure |
-| `5` | Partial run, for example an unavailable optional engine or provider |
-
-## Reports and status semantics
-
-Reports are JSON `schema_version: 1.0.0` and are validated before being written. Reports are created with mode `0600` by default.
-
-Evidence kinds:
-
-- `http_observation`
-- `component_observation`
-- `provider_advisory`
-- `static_analysis`
-- `local_file_hash`
-- `configuration_check`
-
-Finding statuses separate observation, version exposure, and proof:
-
-- `affected_version_match`: observed version falls inside a provider range; exploitability is not proven.
-- `potentially_vulnerable`: static-analysis candidate or low-confidence indicator.
-- `inconclusive`: missing/unsupported evidence or range semantics.
-- `blocked_by_control`: WAF/access response limited coverage.
-- `not_detected`: the check ran; this is not a security guarantee.
-- `confirmed_behavior`: reserved for independently validated behavior; RPscan 0.1 does not claim it from passive/static data.
-
-Every reported finding must have evidence. Secrets, cookies, authorization headers, API keys, nonces, and email addresses are scrubbed before evidence or metadata persistence.
-
-## Data sources
-
-| Source | Role | Required key |
-|---|---|---|
-| [WPVulnerability](https://docs.wpvulnerability.com/) | Primary advisory source | No |
-| [WordPress.org Plugin Information API](https://developer.wordpress.org/reference/functions/plugins_api/) | Plugin directory metadata only | No |
-| Semgrep CLI | Optional local static analysis | No |
-| WPScan / Patchstack / NVD | Not enabled in 0.1 | — |
-
-The WPVulnerability OpenAPI snapshot used for implementation is stored in `docs/vendor/`. Provider failures, 403/503 responses, malformed payloads, and timeouts are provider errors — never “no vulnerabilities”.
-
-## Testing
-
-```bash
-gofmt -l .
-go test ./...
-go vet ./...
-go build ./...
-go test -race ./...
-```
-
-Semgrep rule fixtures:
-
-```bash
-semgrep --version
-bash scripts/test_semgrep_rules.sh
-```
-
-The script runs the Semgrep test harness on each annotated fixture file. Semgrep 1.184.0/Python 3.14 has an upstream crash when a file config is combined with a directory target; the per-file invocation avoids that path bug without changing the rules. The repository also verifies all four positive and negative fixtures through a direct JSON harness in `internal/analysis/semgrep/runner_test.go`.
-
-Test evidence is recorded in [`docs/test-results.md`](docs/test-results.md); progress is recorded in [`artifacts/progress-report.md`](artifacts/progress-report.md).
+No category is claimed as fully covered, and no check claims to detect "all OWASP Top 10" issues.
 
 ## Documentation
 
-- [English guide](docs/en/README.md)
-- [راهنمای فارسی](docs/fa/README.md)
-- [Руководство на русском](docs/ru/README.md)
-- [English screenshot gallery](docs/en/screenshots.md)
-- [گالری تصاویر فارسی](docs/fa/screenshots.md)
-- [Галерея скриншотов](docs/ru/screenshots.md)
-- [Architecture and contracts (FA)](ARCHITECTURE-FA.md)
-- [MVP specification (FA)](MVP-SPEC-FA.md)
-- [Test matrix (FA)](TEST-MATRIX-FA.md)
-- [Data sources](docs/data-sources.md)
+- English: [`docs/en/README.md`](docs/en/README.md)
+- فارسی: [`docs/fa/README.md`](docs/fa/README.md)
+- Русский: [`docs/ru/README.md`](docs/ru/README.md)
+- Screenshot galleries: [`docs/en/screenshots.md`](docs/en/screenshots.md), [`docs/fa/screenshots.md`](docs/fa/screenshots.md), [`docs/ru/screenshots.md`](docs/ru/screenshots.md)
+- Architecture: [`ARCHITECTURE-FA.md`](ARCHITECTURE-FA.md) · ADRs: [`adr/`](adr/)
+- Data sources: [`docs/data-sources.md`](docs/data-sources.md)
 
-All 19 final views per language were generated from the executed binary under a pseudo-TTY with color/progress output enabled. They are automated terminal-output renders, not mocked desktop screenshots:
+## Release
 
-- [English screenshot gallery](docs/en/screenshots.md)
-- [گالری تصاویر فارسی](docs/fa/screenshots.md)
-- [Галерея скриншотов](docs/ru/screenshots.md)
-- [English images](docs/images/en/)
-- [Persian images](docs/images/fa/)
-- [Russian images](docs/images/ru/)
+- Current release: [`v0.2.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0)
+- Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
+- Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+GitHub Actions is **not enabled** for this repository: the publishing token did not carry the separate *Workflows* permission. Builds and tests in this project are executed locally and their real output is recorded in [`docs/test-results.md`](docs/test-results.md).
+
+## Limitations
+
+- A passive scan sees only what an unauthenticated visitor sees.
+- Provider coverage is incomplete; live advisory lookups are not exercised in offline test runs.
+- Semgrep rules cover four taint patterns, not the whole injection space.
+- The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
+- AI output is machine-generated prose. It is never treated as a finding.
 
 ## Responsible use
 
-Run RPscan only against systems you own or are explicitly authorized to test. A scope file is an internal authorization reference, not a substitute for written permission. Respect program rules, rate limits, privacy, and disclosure requirements. Do not use the tool for unsolicited internet-wide scanning, exploitation, credential attacks, or destructive testing.
+Use RPscan only against systems you own or are explicitly authorized to test. The scope file records an authorization reference and an expiry; scans refuse to start without them. Do not point the scanner at third-party sites.
 
-## Security
+## Contact
 
-Please report vulnerabilities in RPscan privately through GitHub Security Advisories. See [`SECURITY.md`](SECURITY.md). Do not include real target data or secrets in a public issue.
+- GitHub: [@hunt0x110](https://github.com/hunt0x110)
+- LinkedIn: [rezhunting](https://www.linkedin.com/in/rezhunting)
+- X: [@rezhunting](https://x.com/rezhunting)
+- Security reports: see [`SECURITY.md`](SECURITY.md)
 
-## License and credits
-
-MIT — see [`LICENSE`](LICENSE). Copyright Rez Hunting (`hunt0x110`).
-
-- GitHub: <https://github.com/hunt0x110>
-- LinkedIn: <https://www.linkedin.com/in/rezhunting>
-- X: <https://x.com/rezhunting>
+License: MIT.

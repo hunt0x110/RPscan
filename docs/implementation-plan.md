@@ -146,3 +146,18 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 - The remote GitHub Copilot MCP endpoint is unavailable here; the official local GitHub MCP server is used.
 - MCP file tools are text-only; binary PNGs require the official GitHub Contents API.
 - GitHub MCP 2.3.0 has no release-creation tool; release creation requires REST API permission.
+
+## 0.2.0 addendum (implemented)
+
+| Module | Package | Status |
+|---|---|---|
+| AI provider interface (API + local Ollama) | `internal/ai` | Implemented, disabled by default |
+| AI triage (additive annotations) | `internal/ai`, `internal/cli/ai.go` | Implemented |
+| Bounded autonomous jobs + audit log | `internal/jobs`, `internal/cli/jobs.go` | Implemented |
+| WordPress connector client | `internal/connector` | Implemented |
+| WordPress connector plugin | `wordpress-plugin/rpscan-connector` | Implemented; runtime WordPress test `NOT_RUN` |
+| OWASP Top 10:2025 coverage matrix | `internal/owasp`, `internal/cli/owasp.go` | Implemented as documentation + CLI surface |
+| Reporting | `contracts.Report.AIAssistance` (optional) | Implemented, schema-validated |
+| Task scheduler | `internal/jobs.Runner` | Implemented with hard budgets |
+
+Not implemented in 0.2.0 and not advertised: authenticated WordPress scanning, exploit verification, SBOM generation, hosted dashboards, SARIF/HTML output.

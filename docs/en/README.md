@@ -66,7 +66,7 @@ go build -trimpath \
 
 ### Install from a GitHub Release
 
-When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0), verify the checksum, extract it, and place `rpscan` on your `PATH`. Verify the downloaded checksum before running it; do not treat an unverified third-party binary as official.
+When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0), verify the checksum, extract it, and place `rpscan` on your `PATH`. Verify the downloaded checksum before running it; do not treat an unverified third-party binary as official.
 
 ## 4. Quick start
 
@@ -214,7 +214,7 @@ The console uses a framed Cyber Operations Terminal identity, live OS/schema/sco
 
 Use `--lang en|fa|ru` or `RPSCAN_LANG` to change menu language. `RPSCAN_NO_MENU=1` prevents automatic menu launch in a TTY.
 
-[Open all 19 English screenshots from real runs](screenshots.md).
+[Open all 22 English screenshots from real runs](screenshots.md).
 
 ## 8. Scope reference
 
@@ -366,7 +366,7 @@ go test -race ./...
 
 Semgrep fixtures are positive/negative for all four rules. Run `bash scripts/test_semgrep_rules.sh`; the script invokes the Semgrep test harness per fixture because Semgrep 1.184.0/Python 3.14 has an upstream crash when a file config is combined with a directory target. The Go harness also executes all four fixtures directly. Real test results, commands and exit codes are recorded in `docs/test-results.md`.
 
-The final interface and all 19 captured views are listed in the [English screenshot gallery](screenshots.md). Every image was produced by executing the final binary under a pseudo-TTY against the loopback fixture lab; no output text was manually drawn.
+The final interface and all 22 captured views are listed in the [English screenshot gallery](screenshots.md). Every image was produced by executing the final binary under a pseudo-TTY against the loopback fixture lab; no output text was manually drawn.
 
 ## 16. Contributing
 
@@ -375,3 +375,59 @@ Read `CONTRIBUTING.md`. Add a failing test first for behavior changes. Keep unit
 ## 17. Responsible use and disclosure
 
 Use RPscan only with authorization. Follow the target program's rules, rate limits, privacy requirements, and disclosure timeline. Report RPscan vulnerabilities privately through GitHub Security Advisories; see `SECURITY.md`.
+
+## 18. Version 0.2.0 — AI, connector and bounded jobs
+
+The passive scanning, local audit, Semgrep and advisory behaviour described above is unchanged. 0.2.0 adds three **optional** modules. All of them are off by default; nothing below is required for a normal scan.
+
+### 18.1 AI assistance (disabled by default)
+
+```bash
+./rpscan ai status
+./rpscan ai configure --mode assisted --provider ollama-local --model qwen2.5:7b
+./rpscan ai status --check
+./rpscan ai triage --input report.json --out report.ai.json
+```
+
+- Assistant text is stored in the report's `ai_assistance` block. Finding `status`, `severity` and `confidence` are copied from the scanner and cannot be changed by the model.
+- The prompt contains scan metadata, finding fields and redacted evidence excerpts. Static-analysis code excerpts are withheld unless `--allow-source-code` was passed to `ai configure`.
+- `max_requests`, `max_input_bytes`, `timeout_seconds` and `max_output_tokens` are validated against hard limits when the configuration is loaded.
+- A local Ollama model produces no outbound traffic. RPscan never downloads a model; if the configured model is missing it says so and leaves the manual path untouched.
+- Remote endpoints must use HTTPS unless they are loopback addresses. The API key is read from a file you name, never from the configuration or a command-line argument.
+
+### 18.2 WordPress connector plugin (optional, read-only)
+
+The plugin in `wordpress-plugin/rpscan-connector` exposes `ping`, `inventory` and `checks` over three authenticated `GET` routes.
+
+```bash
+bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip
+./rpscan connector pair --site https://your-authorized-site.example
+./rpscan connector inventory --site https://your-authorized-site.example
+./rpscan connector forget --site https://your-authorized-site.example
+```
+
+Pairing prints the token once. It is stored locally with `0600` permissions and in WordPress only as a keyed HMAC. Requests require HTTPS, are rate-limited to 60 per minute per client and are audited. The plugin has no write route, no shell and no file access.
+
+A connector inventory is evidence from the site, not a substitute for source analysis: run `rpscan audit-local --path` against a copy of the code for static analysis.
+
+### 18.3 Bounded autonomous jobs (optional)
+
+```bash
+cp jobs.example.yaml jobs.yaml && $EDITOR jobs.yaml
+./rpscan jobs run --spec jobs.yaml
+```
+
+The spec declares one target, one scope file, an interval, `max_runs` and `max_duration_seconds`. RPscan re-validates the scope on every run, stops at either budget, stops after two consecutive failures, and writes each action to a JSONL audit log (`RPSCAN_AUDIT_LOG`, default `~/.local/state/rpscan/audit.jsonl`). A job cannot add targets or widen scope, and autonomous mode never means unlimited authority.
+
+### 18.4 OWASP Top 10:2025 coverage
+
+```bash
+./rpscan owasp coverage
+./rpscan owasp coverage --category A05 --json
+```
+
+The matrix lists every check as `implemented`, `partial`, `human_review_required` or `not_implemented`, with the mode it runs in, the rule IDs behind it and what it cannot see. No category is claimed as fully covered.
+
+### 18.5 Verification status for this release
+
+Local verification is recorded in [`../test-results.md`](../test-results.md). Two items are explicitly `NOT_RUN`: the connector plugin was not installed into a live WordPress instance, and no live AI provider was called (both were exercised with loopback fixtures or static checks). GitHub Actions remains disabled for this repository because the publishing token lacks the *Workflows* permission.

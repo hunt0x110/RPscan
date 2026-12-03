@@ -23,3 +23,6 @@
 | [![Набор проверок](../images/ru/tests.png)](../images/ru/tests.png) | **Набор проверок**<br>Реальный вывод Go-тестов. |
 | [![Покрытие целостности файлов](../images/ru/integrity.png)](../images/ru/integrity.png) | **Покрытие целостности файлов**<br>Различие checksum — наблюдение, не доказательство malware. |
 | [![Версия и справка](../images/ru/cli.png)](../images/ru/cli.png) | **Версия и справка**<br>Сборка без сети и полная справка CLI. |
+| [![AI выключен по умолчанию](../images/ru/ai.png)](../images/ru/ai.png) | **AI выключен по умолчанию**<br>Без провайдера и ключа: assisted-режим включается только вручную. |
+| [![Покрытие OWASP Top 10:2025](../images/ru/owasp.png)](../images/ru/owasp.png) | **Покрытие OWASP Top 10:2025**<br>Реализованные, частичные и требующие ревью проверки с явными пробелами. |
+| [![Пары WordPress-коннектора](../images/ru/connector.png)](../images/ru/connector.png) | **Пары WordPress-коннектора**<br>Локальное хранилище; токены видны только короткими fingerprint. |

@@ -233,6 +233,101 @@
         },
         "additionalProperties": false
       }
+    },
+    "ai_assistance": {
+      "type": "object",
+      "description": "Optional AI annotations. Additive only: finding status, severity and confidence are owned by the scanner.",
+      "required": [
+        "provider",
+        "mode",
+        "generated_at",
+        "requests",
+        "data_shared",
+        "findings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "assisted",
+            "bounded"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_shared": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "finding_id",
+              "explanation"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "finding_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "impact": {
+                "type": "string"
+              },
+              "suggested_next_steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "remediation": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "priority": {
+                "enum": [
+                  "info",
+                  "low",
+                  "medium",
+                  "high",
+                  "critical",
+                  "unknown"
+                ]
+              },
+              "confidence_note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

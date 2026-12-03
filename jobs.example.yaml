@@ -1,0 +1,32 @@
+# Bounded autonomous job spec for RPscan 0.2.0.
+#
+# A job may repeat only what this file declares. RPscan re-validates the scope
+# file before every run, stops after max_runs or max_duration_seconds, and stops
+# after two consecutive failures. Every action is appended to the audit log.
+#
+# Copy to jobs.yaml, which is git-ignored, and keep it inside your authorization.
+
+job_id: nightly-lab
+mode: remote-passive            # remote-passive | local-audit
+url: https://your-authorized-site.example/
+scope: scope.yaml
+interval_seconds: 300           # 30 .. 86400
+max_runs: 3                     # 1 .. 50
+max_duration_seconds: 1800      # >= interval_seconds, <= 28800
+report_dir: artifacts/jobs
+ai_triage: false                # requires an enabled AI configuration
+authorized_by: "your-name"      # named authority for the job
+authorization_reference: "engagement-ticket-or-contract-id"
+
+# Local audit variant (comment out the remote fields above):
+#
+# job_id: nightly-local
+# mode: local-audit
+# local_path: /var/www/html
+# interval_seconds: 300
+# max_runs: 2
+# max_duration_seconds: 900
+# report_dir: artifacts/jobs
+# ai_triage: false
+# authorized_by: "your-name"
+# authorization_reference: "engagement-ticket-or-contract-id"

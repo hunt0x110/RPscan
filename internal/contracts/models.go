@@ -189,6 +189,33 @@ type Report struct {
 	Evidence      []Evidence       `json:"evidence"`
 	Findings      []Finding        `json:"findings"`
 	Errors        []RunError       `json:"errors"`
+	// AIAssistance is optional and strictly additive. It records what an
+	// operator-enabled AI provider said; it never changes finding status,
+	// severity or confidence.
+	AIAssistance *AIAssistance `json:"ai_assistance,omitempty"`
+}
+
+// AIAssistance records optional AI annotations attached to a report.
+type AIAssistance struct {
+	Provider    string          `json:"provider"`
+	Model       string          `json:"model,omitempty"`
+	Mode        string          `json:"mode"`
+	GeneratedAt time.Time       `json:"generated_at"`
+	Requests    int             `json:"requests"`
+	DataShared  []string        `json:"data_shared"`
+	Limitations []string        `json:"limitations,omitempty"`
+	Findings    []AIFindingNote `json:"findings"`
+}
+
+// AIFindingNote is advisory prose for one existing finding.
+type AIFindingNote struct {
+	FindingID          string   `json:"finding_id"`
+	Explanation        string   `json:"explanation"`
+	Impact             string   `json:"impact,omitempty"`
+	SuggestedNextSteps []string `json:"suggested_next_steps,omitempty"`
+	Remediation        []string `json:"remediation,omitempty"`
+	Priority           string   `json:"priority,omitempty"`
+	ConfidenceNote     string   `json:"confidence_note,omitempty"`
 }
 
 type RunError struct {

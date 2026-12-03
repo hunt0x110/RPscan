@@ -2,6 +2,39 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- **Optional AI assistance** (`internal/ai`): OpenAI-compatible and local Ollama providers behind one interface, disabled by default, hard request/byte/timeout/token caps, redacted and length-capped prompt context, and a strict parser that only accepts notes for findings that already exist.
+- `ai_assistance` block in reports. AI text is additive: finding status, severity and confidence keep their scanner values, and the field is schema-validated.
+- `rpscan ai status|configure|triage` commands and an in-menu AI triage/provider-setup flow.
+- **WordPress Connector plugin** (`wordpress-plugin/rpscan-connector`): authenticated, rate-limited, audited, GET-only routes for `ping`, `inventory` and `checks`; keyed-HMAC token storage; HTTPS enforcement with loopback-only lab opt-in.
+- `rpscan connector pair|inventory|list|forget` client with a `0600` pairing store and token fingerprints.
+- **Bounded autonomous jobs** (`internal/jobs`): declarative spec, per-run scope re-validation, run/duration budgets, repeated-failure stop, append-only JSONL audit log, and `rpscan jobs run`.
+- **OWASP Top 10:2025 coverage matrix** (`internal/owasp`) with implemented/partial/human-review/not-implemented checks, per-check limitations, explicit gaps and `rpscan owasp coverage [--json]`.
+- Screenshots for AI status, OWASP coverage and connector pairings in all three documentation languages.
+
+### Changed
+
+- Menu reorganised to 13 real operations (connector, AI triage, AI setup, jobs, OWASP) in English, Persian and Russian.
+- `README.md` and `README-FA.md` rewritten around what the tool actually does, with optional modules and limitations stated explicitly.
+- The plugin/theme inventory now reports the real tool version in SQLite history instead of a hardcoded `0.1.0`.
+
+### Security
+
+- AI is unreachable unless a configuration file enables it; provider construction and triage both refuse to run while disabled.
+- Static-analysis code excerpts are withheld from AI prompts unless `--allow-source-code` is set.
+- Connector tokens are printed once, stored locally with `0600`, and stored in WordPress only as `hash_hmac` output; admin actions require `manage_options` plus nonces.
+- Jobs cannot add targets or widen scope: every run re-validates the scope file and the spec's limits in code.
+
+### Known limitations
+
+- No WordPress runtime was available in the build environment: the connector plugin passes static security checks, but installation and request behaviour are recorded as `NOT_RUN`.
+- Ollama and remote AI providers are exercised with loopback fixtures in tests, not against a live model.
+- Semgrep coverage is still the four bundled candidate rules; no category is claimed as fully covered under OWASP Top 10:2025.
+- A version match remains exposure evidence, not exploitability proof.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

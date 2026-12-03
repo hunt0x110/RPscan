@@ -1,5 +1,9 @@
 # Итоговый отчёт RPscan 0.1.0
 
+> **Обновление (0.2.0):** этот файл описывает релиз 0.1.0 и сохранён как история аудита.
+> Текущий отчёт: [`artifacts/final-report-0.2.0-en.md`](../../artifacts/final-report-0.2.0-en.md).
+
+
 **Дата:** 2026-12-03 UTC  
 **Итоговый статус:** `READY_WITH_LIMITATIONS`  
 **Repository:** <https://github.com/hunt0x110/RPscan>  

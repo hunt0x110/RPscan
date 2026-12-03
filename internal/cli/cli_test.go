@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hunt0x110/rpscan/internal/buildinfo"
 	"github.com/hunt0x110/rpscan/internal/cli"
 )
 
@@ -21,7 +22,7 @@ func TestVersionNeedsNoNetworkAndPrintsProduct(t *testing.T) {
 	if code != cli.ExitOK {
 		t.Fatalf("exit = %d, want %d; stderr=%q", code, cli.ExitOK, stderr)
 	}
-	for _, want := range []string{"RPscan", "0.1.0", "report schema"} {
+	for _, want := range []string{"RPscan", buildinfo.Version, "report schema"} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("version output missing %q:\n%s", want, stdout)
 		}

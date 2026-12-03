@@ -34,6 +34,7 @@ NAMES = [
     "menu", "help", "version", "sources", "scope", "fingerprint", "inventory",
     "quick-scan", "advisories", "local-audit", "local-analysis", "finding",
     "findings", "report", "history", "error", "tests", "integrity", "cli",
+    "ai", "owasp", "connector",
 ]
 
 CAPTIONS = {
@@ -58,6 +59,9 @@ CAPTIONS = {
         "tests": ("Verification suite", "Actual Go test output from the repository."),
         "integrity": ("File integrity coverage", "Checksum differences are observations, not malware proof."),
         "cli": ("Version and help", "Network-free build identity plus the complete CLI help."),
+        "ai": ("AI disabled by default", "No provider, no key: the assisted path stays opt-in and reversible."),
+        "owasp": ("OWASP Top 10:2025 coverage", "Implemented, partial and human-review checks for one category, with explicit gaps."),
+        "connector": ("WordPress connector pairings", "Local pairing store; tokens appear only as short fingerprints."),
     },
     "fa": {
         "label": "رندر ترمینال RPscan",
@@ -80,6 +84,9 @@ CAPTIONS = {
         "tests": ("مجموعه‌ی تست", "خروجی واقعی تست‌های Go."),
         "integrity": ("پوشش یکپارچگی فایل", "اختلاف checksum یک مشاهده است، نه اثبات malware."),
         "cli": ("نسخه و راهنما", "هویت Build بدون شبکه و راهنمای کامل CLI."),
+        "ai": ("هوش مصنوعی به‌صورت پیش‌فرض خاموش", "بدون provider و بدون کلید؛ مسیر AI اختیاری و قابل بازگشت است."),
+        "owasp": ("پوشش OWASP Top 10:2025", "بررسی‌های پیاده‌شده، جزئی و نیازمند بازبینی انسانی همراه شکاف‌های صریح."),
+        "connector": ("جفت‌سازی افزونهٔ وردپرس", "انبار محلی جفت‌سازی؛ توکن فقط به‌صورت fingerprint کوتاه نمایش داده می‌شود."),
     },
     "ru": {
         "label": "Рендер терминала RPscan",
@@ -102,6 +109,9 @@ CAPTIONS = {
         "tests": ("Набор проверок", "Реальный вывод Go-тестов."),
         "integrity": ("Покрытие целостности файлов", "Различие checksum — наблюдение, не доказательство malware."),
         "cli": ("Версия и справка", "Сборка без сети и полная справка CLI."),
+        "ai": ("AI выключен по умолчанию", "Без провайдера и ключа: assisted-режим включается только вручную."),
+        "owasp": ("Покрытие OWASP Top 10:2025", "Реализованные, частичные и требующие ревью проверки с явными пробелами."),
+        "connector": ("Пары WordPress-коннектора", "Локальное хранилище; токены видны только короткими fingerprint."),
     },
 }
 
@@ -389,7 +399,7 @@ def render(title: str, subtitle: str, output: str, lang: str, name: str) -> None
   </div>
   <div class="window">
     <div class="bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      <span>rpscan · fixture lab</span><span class="brand">RPscan v0.1.0</span></div>
+      <span>rpscan · fixture lab</span><span class="brand">RPscan v0.2.0</span></div>
     <pre>{ansi_html(output)}</pre>
   </div>
 </body></html>"""
@@ -452,6 +462,23 @@ def main() -> None:
             "--db", "none", "--no-semgrep", "--allow-provider-network",
         ], check=False)
         outputs["integrity"] = extract_integrity(LAB / "integrity.json")
+        saved_ai = os.environ.get("RPSCAN_AI_CONFIG")
+        saved_connector = os.environ.get("RPSCAN_CONNECTOR_STORE")
+        os.environ["RPSCAN_AI_CONFIG"] = str(LAB / "ai.json")
+        os.environ["RPSCAN_CONNECTOR_STORE"] = str(LAB / "connectors.json")
+        try:
+            outputs["ai"] = run_tty([str(BIN), "ai", "status"], cwd=ROOT)
+            outputs["connector"] = run_tty([str(BIN), "connector", "list"], cwd=ROOT)
+        finally:
+            if saved_ai is None:
+                os.environ.pop("RPSCAN_AI_CONFIG", None)
+            else:
+                os.environ["RPSCAN_AI_CONFIG"] = saved_ai
+            if saved_connector is None:
+                os.environ.pop("RPSCAN_CONNECTOR_STORE", None)
+            else:
+                os.environ["RPSCAN_CONNECTOR_STORE"] = saved_connector
+        outputs["owasp"] = run_tty([str(BIN), "owasp", "coverage", "--category", "A03"], cwd=ROOT)
 
         for lang in ("en", "fa", "ru"):
             outputs["menu"] = run_tty([str(BIN), "--lang", lang, "menu"], cwd=ROOT, input_text="q\n", check=False)

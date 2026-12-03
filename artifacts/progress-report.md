@@ -50,3 +50,23 @@ Overall: `READY_WITH_LIMITATIONS`
 ## Final state
 
 `READY_WITH_LIMITATIONS` — product, source/docs/images, Tag, Release and verified binary are delivered; CI workflow publication and live-environment tests are explicitly documented limitations.
+
+---
+
+## 0.2.0 — release progress (2026-12-04)
+
+| Step | State | Evidence |
+|---|---|---|
+| Remote audit of 0.1.0 | done | `artifacts/audit-0.1.0-remote.md`: tag/commit/assets/checksums re-verified; workflows confirmed absent |
+| Description/topics check | partial | Description present; topic expansion rejected with HTTP 403 (token lacks admin scope) |
+| AI module (optional) | implemented, tested | `internal/ai`, 12 tests; disabled by default |
+| Connector client + plugin | client tested, plugin static-checked | `internal/connector`, `wordpress-plugin/rpscan-connector`; runtime WordPress `NOT_RUN` |
+| Bounded jobs + audit log | implemented, tested | `internal/jobs`, CLI test writes a real report and audit trail |
+| OWASP Top 10:2025 matrix | implemented | `internal/owasp`, `docs/OWASP-COVERAGE.md` |
+| Docs EN/FA/RU | updated | New 0.2.0 sections; 22 screenshots per language regenerated from the release binary |
+| Local verification | PASS | gofmt, vet, tests (29 packages / 132 tests), race, Semgrep 4/4, secret and path scans clean |
+| Push of release commit | done | `23a5a78…` on `main`; workflows excluded (missing `workflow` scope) |
+| Release `v0.2.0` | done, verified | 7 assets uploaded; re-downloaded; `sha256sum -c` OK; binary reports the release commit |
+| CI / Actions | NOT_RUN | Token cannot push workflow files; remote workflow count is 0 |
+
+Remaining open items: live WordPress plugin installation, live AI provider call, CI enablement, repository topic expansion.

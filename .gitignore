@@ -1,0 +1,45 @@
+# Binaries and build output
+/rpscan
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Generated reports and local history
+rpscan-report*.json
+rpscan-local-report*.json
+*.db
+*.db-shm
+*.db-wal
+artifacts/*.log
+artifacts/tmp/
+
+# Local scope/authorization material
+scope.yaml
+scope.local.yaml
+*.scope.yaml
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.token
+*.pem
+*.key
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Semgrep caches
+.semgrep/
+
+# Local documentation build/lab
+/docs/.build/
+
+# Python cache files
+__pycache__/
+*.py[cod]

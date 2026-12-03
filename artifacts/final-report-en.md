@@ -63,9 +63,10 @@ Environment: Ubuntu Linux, Go `1.26.8`, Semgrep `1.184.0`.
 
 - Source commit: `88937975db931ed4a7d3f94a95393ec703357e9d008efa8e3eb2398e16b008ce`
 - Docs commit: `7888a06e6573f53625b4d98163b8bd57a6491ddcd80e6daf7103aa1370fb1add`
+- Final docs commit: `67e510108c9c7979ad9cec6a575ef812f083f0994d4ace52949406548b4d8e78`
 - Images/source HEAD before tag: `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`
 - Tag `v0.1.0` points to `bc2898…`.
-- Remote tree: 183 blobs, including 57 images.
+- Remote tree: 187 blobs, including 57 images.
 - README, code, gallery indexes and menu image matched local content byte-for-byte.
 
 Documentation:

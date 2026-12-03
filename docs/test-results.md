@@ -76,7 +76,7 @@ This is a small internal fixture benchmark, not independent market validation.
 | Live public WPVulnerability lookup | `NOT_RUN` | Public endpoint timed out/403 from this environment; adapter verified with local fixtures |
 | Live WordPress.org metadata smoke | `NOT_RUN` | Unit tests intentionally avoid an internet dependency |
 | Real WordPress target scan | `NOT_RUN` | No authorized live target supplied; loopback `httptest` lab used |
-| GitHub source/docs/image upload | `PASS` | Source `889379…`, docs `7888a0…`, images `bc2898…`; remote tree 183 blobs |
+| GitHub source/docs/image upload | `PASS` | Source `889379…`, docs `7888a0…`, images `bc2898…`; remote tree 187 blobs |
 | Tag/release `v0.1.0` | `PASS` | Tag target `bc2898…`; four release assets verified |
 | GitHub Actions execution | `NOT_RUN` | CI workflow files were not published: token lacked effective `Workflows` permission; Release was created via API |
 

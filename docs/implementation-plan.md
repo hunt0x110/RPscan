@@ -28,7 +28,7 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 | 6 | Evidence validation, persistence, dedupe | PASS | Schema round-trip, transaction rollback, history reload |
 | 7 | End-to-end and regression | PASS | `httptest` WordPress lab, redaction, SQLite, race detector |
 | 8 | Terminal UI, documentation, images, CI, release files | PASS | Final CYBER OPERATIONS TERMINAL UI; 57 images (19×3), trilingual docs, CI/release workflows, templates |
-| 9 | GitHub publication and remote verification | PASS | Source `889379…`, docs `7888a0…`, images `bc2898…`; 183 blobs and 57 images verified remotely |
+| 9 | GitHub publication and remote verification | PASS | Source `889379…`, docs `7888a0…`, images `bc2898…`; 187 blobs and 57 images verified remotely |
 | 10 | Tag/release `v0.1.0` and asset verification | PASS | Tag target `bc2898…`; four assets downloaded/verified; downloaded binary checksum matched |
 
 ## Detailed completion checklist
@@ -130,7 +130,7 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 - Source commit: `88937975db931ed4a7d3f94a95393ec703357e9d008efa8e3eb2398e16b008ce`.
 - Docs commit: `7888a06e6573f53625b4d98163b8bd57a6491ddcd80e6daf7103aa1370fb1add`.
 - Images/source HEAD before tag: `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`.
-- Remote tree: 183 blobs; 57 images.
+- Remote tree: 187 blobs; 57 images.
 - Tag `v0.1.0` points to `bc2898…`.
 - Release: `https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0`.
 - Release asset SHA-256: `ff2be9d4ef36edcb1c96d8063b7f3d0e5d35eea3b675b7df6805fa77965805e1`.

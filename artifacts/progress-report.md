@@ -9,6 +9,7 @@ Overall: `READY_WITH_LIMITATIONS`
 - Repository: `https://github.com/hunt0x110/RPscan`
 - Source commit: `88937975db931ed4a7d3f94a95393ec703357e9d008efa8e3eb2398e16b008ce`
 - Docs commit: `7888a06e6573f53625b4d98163b8bd57a6491ddcd80e6daf7103aa1370fb1add`
+- Final docs commit: `67e510108c9c7979ad9cec6a575ef812f083f0994d4ace52949406548b4d8e78`
 - Images/source HEAD before tag: `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`
 - Tag: `v0.1.0` at `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`
 - Release: `https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0`
@@ -32,7 +33,7 @@ Overall: `READY_WITH_LIMITATIONS`
 
 ## Workspace/remote verification
 
-- Remote tree: 183 blobs.
+- Remote tree: 187 blobs.
 - Remote image count: 57.
 - Remote README, `go.mod`, `cmd/rpscan/main.go`, gallery index and `menu.png` matched local.
 - No secret or local database/report was published.

@@ -64,9 +64,10 @@ archive ef9578b3de3253c370511aaa5f1b14dbb61580173dca6071311552a5aab696a3
 
 - source commit: `88937975db931ed4a7d3f94a95393ec703357e9d008efa8e3eb2398e16b008ce`
 - docs commit: `7888a06e6573f53625b4d98163b8bd57a6491ddcd80e6daf7103aa1370fb1add`
+- commit مستندات نهایی: `67e510108c9c7979ad9cec6a575ef812f083f0994d4ace52949406548b4d8e78`
 - images/commit نهایی قبل از Tag: `bc289820158fb06f3eab1dfb220f6713f88247b82cf826ce5887020b14891180`
 - Tag `v0.1.0` به commit `bc2898…` اشاره می‌کند.
-- درخت Remote: ۱۸۳ فایل، شامل ۵۷ تصویر.
+- درخت Remote: ۱۸۷ فایل، شامل ۵۷ تصویر.
 - README، کد، gالری‌ها و تصویر منو با نسخهٔ محلی مقایسه و برابر بودند.
 
 ## ۶. مستندات و تصاویر

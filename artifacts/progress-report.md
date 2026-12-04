@@ -70,3 +70,16 @@ Overall: `READY_WITH_LIMITATIONS`
 | CI / Actions | NOT_RUN | Token cannot push workflow files; remote workflow count is 0 |
 
 Remaining open items: live WordPress plugin installation, live AI provider call, CI enablement, repository topic expansion.
+
+## Gap closure re-check (2026-12-05)
+
+| Item | Result |
+|---|---|
+| WordPress runtime | `NOT_RUN` — no PHP, no WordPress, registry 403; two paths attempted, stopped |
+| AI live provider | `NOT_RUN` — no Ollama/model/credential; released binary verified fail-closed + guardrails against a loopback provider |
+| WPVulnerability live | `NOT_RUN` — `context deadline exceeded`; direct request timed out at 30s |
+| `main` vs `v0.2.0` | 1 commit ahead, documentation only (3 files), no code changed after release |
+| CI | Blocked: `workflow` scope missing; `release.yml` also stale for 0.2.0 assets |
+| Repo description/topics | Blocked: 403, needs `Administration: Read and write` |
+
+Details: `artifacts/gap-closure-0.2.0.md`.

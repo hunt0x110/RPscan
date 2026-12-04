@@ -112,3 +112,17 @@ The workflows were therefore excluded from the release commit (kept locally, lis
 ## 8. Final status
 
 `RELEASED_WITH_LIMITATIONS` — the release exists, its assets are verifiable, and the new modules are implemented and tested to the extent stated. The WordPress runtime test, live AI calls and CI remain open items, and repository topics cannot be expanded with the current token.
+
+## 9. Gap closure re-check (2026-12-05)
+
+Evidence: [`gap-closure-0.2.0.md`](gap-closure-0.2.0.md). No new version or asset was produced.
+
+| Gap | Result | Remaining dependency |
+|---|---|---|
+| Live WordPress connector | `NOT_RUN` — no PHP runtime, no WordPress install, no reachable container registry (Docker Hub 403) | PHP ≥ 7.4 + WordPress ≥ 5.8 runtime |
+| Live AI provider | `NOT_RUN` — no Ollama, no local model, no authorized credential. Loopback end-to-end run with the released binary confirmed fail-closed behaviour and immutability of status/severity/confidence | A local model or an authorized API credential |
+| Live WPVulnerability | `NOT_RUN` — `context deadline exceeded` via the scanner and a 30s timeout via curl; egress blocked. Two attempts, then stopped | Network path to `www.wpvulnerability.net` |
+| CI | Still absent; `main` is 1 docs-only commit ahead of `v0.2.0` (3 files, no code). Workflow push needs **Workflows: Read and write** | `workflow` grant; `release.yml` also needs the plugin ZIP + `SHA256SUMS` before enabling |
+| Description/topics/homepage | Still pre-0.2.0; `PATCH /repos` and `PUT /topics` return 403 | **Administration: Read and write** on the token |
+
+Minor observation, not fixed: `ai configure` stores a policy-violating endpoint (remote plain HTTP, or non-loopback `ollama-local`), but provider construction refuses it before any request and `ai triage` exits 2 without writing output.

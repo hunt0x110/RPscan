@@ -152,6 +152,7 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - Semgrep rules cover four taint patterns, not the whole injection space.
 - The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
 - AI output is machine-generated prose. It is never treated as a finding.
+- No live AI provider and no live WordPress installation were exercised in the release environment: both paths are covered by loopback fixtures and static checks only, and are recorded as `NOT_RUN` in [`docs/test-results.md`](docs/test-results.md).
 
 ## Responsible use
 

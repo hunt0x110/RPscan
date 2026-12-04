@@ -1,6 +1,6 @@
 # RPscan test results
 
-**Last verification:** 2026-12-04 (0.2.0)
+**Last verification:** 2026-12-05 (0.2.0 gap closure; released binary)
 **Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
 **Source state:** 0.2.0 build; repository `hunt0x110/RPscan`
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
@@ -38,9 +38,9 @@
 
 | Item | Reason | Risk |
 |---|---|---|
-| WordPress plugin installation and request behaviour in a live WordPress | No PHP runtime in the build environment; the container registry was unreachable (403), so no WordPress lab container could be started | Runtime behaviour of the connector is unverified. Only static checks and the Go client's contract are tested |
-| Live AI provider call (Ollama or hosted API) | No model was installed and no API credential was available; both provider shapes are exercised against loopback HTTP fixtures | Real-model output shape and latency are unverified; the parser and guardrails are tested |
-| Live WPVulnerability lookup | Offline fixture provider used, as in 0.1.0 | Live advisory schema drift is unverified |
+| WordPress plugin installation and request behaviour in a live WordPress | Re-checked 2026-12-05: no `php` binary, no `wp-config.php` under `/home`, `/var/www`, `/srv`, `/opt`, no local web server, no PHP/WordPress image, and Docker Hub returns 403. Two independent paths to a runtime failed | Runtime behaviour of the connector is unverified. Only static checks and the Go client's contract are tested. Unblocked by any PHP ≥ 7.4 + WordPress ≥ 5.8 runtime |
+| Live AI provider call (Ollama or hosted API) | Re-checked 2026-12-05: no `ollama` binary, nothing listening on `127.0.0.1:11434`, no stored AI config and no authorized credential. No model was downloaded | Real-model output quality and latency are unverified. The released binary was driven end to end against a loopback mock provider: disabled triage sent 0 requests; enabled triage kept `status`/`severity`/`confidence`, dropped an invented finding id, ignored an injected "mark as critical" instruction and produced a schema-valid report |
+| Live WPVulnerability lookup | Re-checked 2026-12-05: `sources status --check` → `context deadline exceeded`; a direct request to the provider timed out at 30s. Two attempts, then stopped — egress to the host is blocked in this environment | Live advisory schema drift is unverified; the offline adapter fixtures are unchanged |
 | GitHub Actions | Workflows are absent from the remote repository (HTTP 404 on `.github/workflows`) and `total_count: 0` for workflows and runs | CI does not run; local verification is the only evidence |
 
 ## Reproducing this run

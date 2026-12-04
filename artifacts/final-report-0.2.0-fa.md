@@ -112,3 +112,17 @@ refusing to allow a Personal Access Token to create or update workflow
 ## ۸. وضعیت نهایی
 
 `RELEASED_WITH_LIMITATIONS` — نسخه منتشر شده، فایل‌های آن قابل تأیید است و ماژول‌های جدید تا همان حدی که گفته شد پیاده و تست شده‌اند. تست runtime وردپرس، فراخوانی زندهٔ AI و CI باز مانده‌اند و گسترش Topics با توکن فعلی ممکن نیست.
+
+## ۹. بازبینی بستن شکاف‌ها (۲۰۲۶-۱۲-۰۵)
+
+شواهد: [`gap-closure-0.2.0.md`](gap-closure-0.2.0.md). نسخه یا فایل جدیدی تولید نشد.
+
+| شکاف | نتیجه | وابستگی باقی‌مانده |
+|---|---|---|
+| اتصال زندهٔ افزونهٔ وردپرس | `NOT_RUN` — نه PHP نصب است، نه وردپرس، و نه registry قابل دسترس (Docker Hub پاسخ 403) | runtime با PHP ≥ 7.4 و WordPress ≥ 5.8 |
+| Provider زندهٔ AI | `NOT_RUN` — Ollama، مدل محلی و credential مجاز در دسترس نیست. اجرای end-to-end با باینری منتشرشده روی provider loopback نشان داد مسیر خاموش هیچ درخواستی نمی‌فرستد و وضعیت/شدت/اطمینان یافته‌ها تغییر نمی‌کند | مدل محلی یا credential مجاز API |
+| WPVulnerability زنده | `NOT_RUN` — از طریق اسکنر `context deadline exceeded` و از طریق curl تایم‌اوت ۳۰ ثانیه؛ egress بسته است. دو تلاش و سپس توقف | مسیر شبکه به `www.wpvulnerability.net` |
+| CI | هنوز وجود ندارد؛ `main` فقط یک کامیت مستنداتی جلوتر از `v0.2.0` است (۳ فایل، بدون تغییر کد). انتشار workflow نیاز به مجوز **Workflows: Read and write** دارد | مجوز `workflow`؛ `release.yml` هم باید ZIP افزونه و `SHA256SUMS` را اضافه کند |
+| Description/Topics/Homepage | همچنان مربوط به 0.1.0 است؛ `PATCH /repos` و `PUT /topics` پاسخ 403 می‌دهند | مجوز **Administration: Read and write** روی توکن |
+
+نکتهٔ جزئی و اصلاح‌نشده: `ai configure` یک endpoint مغایر سیاست را ذخیره می‌کند (HTTP سادهٔ راه دور یا `ollama-local` غیر loopback)، اما ساخت provider پیش از هر درخواست آن را رد می‌کند و `ai triage` با کد ۲ و بدون نوشتن خروجی متوقف می‌شود.

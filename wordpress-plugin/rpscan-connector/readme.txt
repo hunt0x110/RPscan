@@ -4,7 +4,7 @@ Tags: security, read-only, inventory, audit
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -57,6 +57,9 @@ Settings → RPscan Connector → Revoke pairing. Then remove the local pairing 
 `rpscan connector forget --site https://your-site.example`.
 
 == Changelog ==
+
+= 0.2.1 =
+* REST user-enumeration check now dispatches in-process instead of calling the site over HTTP.
 
 = 0.2.0 =
 * Initial public release: authenticated read-only inventory and checks.

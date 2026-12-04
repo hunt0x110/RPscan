@@ -130,11 +130,11 @@ func TestAdminActionsUseCapabilityAndNonce(t *testing.T) {
 func TestPluginMetadataMatchesRelease(t *testing.T) {
 	files := readAll(t, pluginDir(t))
 	main := files["rpscan-connector.php"]
-	if !strings.Contains(main, "Version:           0.2.0") {
-		t.Fatalf("plugin header version must be 0.2.0")
+	if !strings.Contains(main, "Version:           0.2.1") {
+		t.Fatalf("plugin header version must be 0.2.1")
 	}
-	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.2.0' );") {
-		t.Fatalf("plugin constant version must be 0.2.0")
+	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.2.1' );") {
+		t.Fatalf("plugin constant version must be 0.2.1")
 	}
 	if !strings.Contains(main, "defined( 'ABSPATH' ) || exit;") {
 		t.Fatalf("plugin must block direct access")
@@ -143,8 +143,8 @@ func TestPluginMetadataMatchesRelease(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readme.txt missing: %v", err)
 	}
-	if !strings.Contains(string(readme), "Stable tag: 0.2.0") {
-		t.Fatalf("readme stable tag must be 0.2.0")
+	if !strings.Contains(string(readme), "Stable tag: 0.2.1") {
+		t.Fatalf("readme stable tag must be 0.2.1")
 	}
 	uninstall := files["uninstall.php"]
 	for _, option := range []string{"rpscan_connector_token_hash", "rpscan_connector_audit", "rpscan_connector_allow_insecure_local"} {
@@ -167,5 +167,25 @@ func TestHTTPSPolicyIsEnforcedInCode(t *testing.T) {
 	}
 	if !strings.Contains(rest, "RPscan_Audit::record") {
 		t.Fatalf("connector requests must be audited")
+	}
+}
+
+// TestChecksAvoidNestedHTTPCalls guards a real regression found in the lab: the
+// REST user-enumeration check used wp_remote_get() against the site's own URL,
+// which deadlocks a single-threaded PHP server and fails behind hosts that block
+// loopback traffic, always yielding "unknown". Checks must stay in-process.
+func TestChecksAvoidNestedHTTPCalls(t *testing.T) {
+	files := readAll(t, pluginDir(t))
+	checks := files["includes/class-rpscan-checks.php"]
+	for _, forbidden := range []string{"wp_remote_get(", "wp_remote_post(", "wp_remote_request("} {
+		if strings.Contains(checks, forbidden) {
+			t.Fatalf("connector checks must not call %s against the site itself", forbidden)
+		}
+	}
+	if !strings.Contains(checks, "rest_do_request(") {
+		t.Fatalf("REST user enumeration should use in-process rest_do_request()")
+	}
+	if !strings.Contains(checks, "new WP_REST_Request(") {
+		t.Fatalf("in-process dispatch should build a WP_REST_Request")
 	}
 }

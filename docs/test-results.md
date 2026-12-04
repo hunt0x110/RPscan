@@ -1,6 +1,6 @@
 # RPscan test results
 
-**Last verification:** 2026-12-05 (0.2.0 gap closure; released binary)
+**Last verification:** 2026-12-05 (0.2.1 security lab; real WordPress 7.1.5)
 **Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
 **Source state:** 0.2.0 build; repository `hunt0x110/RPscan`
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
@@ -15,6 +15,7 @@
 | Race detector | `go test -count=1 -race ./...` | PASS | no data races reported |
 | Build | `go build -trimpath -o rpscan ./cmd/rpscan` | PASS | binary reports `RPscan 0.2.0`, schema `1.0.0` |
 | Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 4 fixtures, `1/1: All tests passed` each |
+| Security lab (0.2.1) | `bash tests/security-lab/run-lab.sh` + `python3 summarize.py` | PASS | Real WordPress 7.1.5: direct scan 3 info findings / 0 flaws; static 5 of 6 flaws, 0 safe-fixture false positives |
 | Semgrep tree scanning | `go test ./internal/analysis/semgrep/` | PASS | fixture inside `tests/` is scanned through explicit file targets; symlinks outside the root are skipped |
 | Report schema validation | `rpscan validate-report` inside CLI tests and the docs lab | PASS | reports validate against `report.v1.schema.json` |
 | Secret pattern scan | `grep -rInE 'ghp_|github_pat_|sk-|AKIA|BEGIN .*PRIVATE KEY|xox[baprs]-'` | PASS | no matches in tracked text files |
@@ -38,7 +39,7 @@
 
 | Item | Reason | Risk |
 |---|---|---|
-| WordPress plugin installation and request behaviour in a live WordPress | Re-checked 2026-12-05: no `php` binary, no `wp-config.php` under `/home`, `/var/www`, `/srv`, `/opt`, no local web server, no PHP/WordPress image, and Docker Hub returns 403. Two independent paths to a runtime failed | Runtime behaviour of the connector is unverified. Only static checks and the Go client's contract are tested. Unblocked by any PHP ≥ 7.4 + WordPress ≥ 5.8 runtime |
+| WordPress plugin installation in a live WordPress | **Resolved on 2026-12-05**: PHP 8.5.4 from Ubuntu packages (no root) plus WordPress 7.1.5 with the SQLite drop-in. Plugin 0.2.1 activated, paired and exercised over real REST: inventory, checks, 401/404 negatives, revocation, rotation, rate limit (40 × 429 in a 70-request burst) and audit all behaved as designed | Still `NOT_RUN`: Multisite, uploads, authentication/session handling and HTTPS (the lab is loopback HTTP) |
 | Live AI provider call (Ollama or hosted API) | Re-checked 2026-12-05: no `ollama` binary, nothing listening on `127.0.0.1:11434`, no stored AI config and no authorized credential. No model was downloaded | Real-model output quality and latency are unverified. The released binary was driven end to end against a loopback mock provider: disabled triage sent 0 requests; enabled triage kept `status`/`severity`/`confidence`, dropped an invented finding id, ignored an injected "mark as critical" instruction and produced a schema-valid report |
 | Live WPVulnerability lookup | Re-checked 2026-12-05: `sources status --check` → `context deadline exceeded`; a direct request to the provider timed out at 30s. Two attempts, then stopped — egress to the host is blocked in this environment | Live advisory schema drift is unverified; the offline adapter fixtures are unchanged |
 | GitHub Actions | Workflows are absent from the remote repository (HTTP 404 on `.github/workflows`) and `total_count: 0` for workflows and runs | CI does not run; local verification is the only evidence |

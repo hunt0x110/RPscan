@@ -1,6 +1,6 @@
 # RPscan Connector (WordPress plugin)
 
-A read-only evidence connector for the RPscan CLI. Version **0.2.0**.
+A read-only evidence connector for the RPscan CLI. Version **0.2.1**.
 
 The plugin registers three authenticated `GET` routes under `rpscan/v1`:
 
@@ -18,7 +18,7 @@ anything or change settings. Static analysis stays in the local Go scanner.
 ```bash
 # Build the installable ZIP (no build tooling required)
 bash scripts/build_wordpress_plugin.sh
-# dist/rpscan-connector-0.2.0.zip
+# dist/rpscan-connector-0.2.1.zip
 ```
 
 Then in WordPress: **Plugins → Add New → Upload Plugin** and activate.

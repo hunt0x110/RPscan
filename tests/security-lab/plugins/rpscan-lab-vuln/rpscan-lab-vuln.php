@@ -1,0 +1,60 @@
+<?php
+/**
+ * Plugin Name: RPscan Lab Vulnerable
+ * Description: Intentionally vulnerable fixture for the RPscan security lab. Local loopback only. Never install on a public site.
+ * Version: 1.0.0
+ * Author: RPscan Lab
+ *
+ * Finding map (ground truth for the lab):
+ *   LAB-SQLI-01   admin-ajax `lab_lookup` concatenates $_GET['name'] into SQL
+ *   LAB-XSS-01    shortcode [lab_greet] echoes $_GET['q'] unescaped
+ *   LAB-AC-01     admin-post `lab_set_flag` writes an option with no capability
+ *                 check and no nonce
+ *   LAB-LFI-01    admin-ajax `lab_read` reads $_GET['file'] without an allowlist
+ *   LAB-DESER-01  admin-ajax `lab_import` unserializes $_POST['payload']
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'wp_ajax_lab_lookup', 'rpscan_lab_lookup' );
+add_action( 'wp_ajax_nopriv_lab_lookup', 'rpscan_lab_lookup' );
+add_action( 'wp_ajax_lab_read', 'rpscan_lab_read' );
+add_action( 'wp_ajax_lab_import', 'rpscan_lab_import' );
+add_action( 'wp_ajax_lab_ping', 'rpscan_lab_ping' );
+add_action( 'admin_post_lab_set_flag', 'rpscan_lab_set_flag' );
+add_shortcode( 'lab_greet', 'rpscan_lab_greet' );
+
+function rpscan_lab_lookup() {
+	global $wpdb;
+	$name = $_GET['name'];
+	$rows = $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name = '" . $name . "'" );
+	wp_send_json( array( 'rows' => $rows ) );
+}
+
+function rpscan_lab_greet() {
+	echo '<div class="lab-greet">Hello ' . $_GET['q'] . '</div>';
+}
+
+function rpscan_lab_set_flag() {
+	update_option( 'rpscan_lab_flag', 'set' );
+	wp_safe_redirect( admin_url( 'options-general.php' ) );
+	exit;
+}
+
+function rpscan_lab_read() {
+	$path = $_GET['file'];
+	echo file_get_contents( $path );
+	exit;
+}
+
+function rpscan_lab_ping() {
+	$host = $_GET['host'];
+	echo shell_exec( 'ping -c 1 ' . $host );
+	exit;
+}
+
+function rpscan_lab_import() {
+	$data = unserialize( $_POST['payload'] );
+	update_option( 'rpscan_lab_import', $data );
+	wp_send_json( array( 'imported' => true ) );
+}

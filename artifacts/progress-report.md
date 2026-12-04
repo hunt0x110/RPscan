@@ -83,3 +83,21 @@ Remaining open items: live WordPress plugin installation, live AI provider call,
 | Repo description/topics | Blocked: 403, needs `Administration: Read and write` |
 
 Details: `artifacts/gap-closure-0.2.0.md`.
+
+## Security validation (2026-12-05, 0.2.1)
+
+| Step | State | Evidence |
+|---|---|---|
+| Real WordPress lab | done | WordPress 7.1.5 + PHP 8.5.4 + SQLite drop-in on `127.0.0.1:18090` (Docker Hub 403, so no containers) |
+| Vulnerable/safe fixtures | done | `tests/security-lab/plugins/` with six labelled flaws and correct counterparts |
+| Direct scan | done | 1.4 s, 2 requests, 3 info findings, 0 of 6 code flaws (limitation recorded) |
+| Connector end-to-end | done | inventory (7 plugins/3 themes), 4 checks, 401/404 negatives, revoke/rotate/expire, 40 × 429 in 70-request burst, 166 audit rows, files unchanged |
+| Static accuracy | measured | 5/6 flaws flagged, 4/6 correct class, 0 safe-fixture false positives |
+| Defect fixes | done | sanitizer modelling (200 → 37 candidates), embedded rule drift test, connector in-process users check |
+| Verification | PASS | gofmt, vet, 135 tests, race, 4/4 Semgrep fixtures, plugin ZIP 0.2.1 |
+| Screenshots | done | `artifacts/security-lab/images/en/01..09` from real runs |
+| Release | pending in this pass | tag/release `v0.2.1` with binary + plugin ZIP + SHA256SUMS |
+| AI live provider | `NOT_RUN` | no Ollama/model/credential; guardrails re-run with a loopback fixture |
+| WPVulnerability live | `NOT_RUN` | `context deadline exceeded` (single re-check) |
+
+Main report: `artifacts/security-lab/final-security-validation.md`.

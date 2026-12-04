@@ -21,6 +21,27 @@ rules:
     pattern-sinks:
       - pattern: echo $VALUE;
       - pattern: print($VALUE);
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: esc_html(...)
+          - pattern: esc_attr(...)
+          - pattern: esc_url(...)
+          - pattern: esc_js(...)
+          - pattern: esc_textarea(...)
+          - pattern: wp_kses(...)
+          - pattern: wp_kses_post(...)
+          - pattern: wp_strip_all_tags(...)
+          - pattern: sanitize_text_field(...)
+          - pattern: sanitize_textarea_field(...)
+          - pattern: sanitize_key(...)
+          - pattern: sanitize_email(...)
+          - pattern: sanitize_title(...)
+          - pattern: intval(...)
+          - pattern: absint(...)
+          - pattern: (int) $VALUE
+          - pattern: (float) $VALUE
+          - pattern: floatval(...)
+          - pattern: wp_parse_id_list(...)
 
   - id: rpscan-php-tainted-input-to-sql
     mode: taint
@@ -46,6 +67,12 @@ rules:
       - pattern: $wpdb->get_results($QUERY)
       - pattern: $wpdb->get_var($QUERY)
       - pattern: mysqli_query($CONNECTION, $QUERY)
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: $wpdb->prepare(...)
+          - pattern: esc_sql(...)
+          - pattern: intval(...)
+          - pattern: absint(...)
 
   - id: rpscan-php-tainted-input-to-command
     mode: taint
@@ -71,6 +98,11 @@ rules:
       - pattern: exec($COMMAND)
       - pattern: shell_exec($COMMAND)
       - pattern: passthru($COMMAND)
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: escapeshellarg(...)
+          - pattern: escapeshellcmd(...)
+          - pattern: intval(...)
 
   - id: rpscan-php-tainted-input-to-unserialize
     mode: taint

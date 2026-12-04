@@ -32,7 +32,7 @@ Findings carry one of these statuses: `confirmed_behavior`, `affected_version_ma
 - A **Semgrep candidate** means request-shaped data may reach a sink. It needs human confirmation.
 - `NOT_DETECTED` is not a statement of safety. Coverage and limitations are printed with every run.
 
-RPscan 0.2.0 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
+RPscan 0.2.1 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
 
 ## Quick start
 
@@ -129,13 +129,14 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 - English: [`docs/en/README.md`](docs/en/README.md)
 - فارسی: [`docs/fa/README.md`](docs/fa/README.md)
 - Русский: [`docs/ru/README.md`](docs/ru/README.md)
+- Security lab: [`tests/security-lab/`](tests/security-lab/README.md) · [`validation report`](artifacts/security-lab/final-security-validation.md)
 - Screenshot galleries: [`docs/en/screenshots.md`](docs/en/screenshots.md), [`docs/fa/screenshots.md`](docs/fa/screenshots.md), [`docs/ru/screenshots.md`](docs/ru/screenshots.md)
 - Architecture: [`ARCHITECTURE-FA.md`](ARCHITECTURE-FA.md) · ADRs: [`adr/`](adr/)
 - Data sources: [`docs/data-sources.md`](docs/data-sources.md)
 
 ## Release
 
-- Current release: [`v0.2.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0)
+- Current release: [`v0.2.1`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1)
 - Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 
@@ -152,6 +153,8 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - Semgrep rules cover four taint patterns, not the whole injection space.
 - The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
 - AI output is machine-generated prose. It is never treated as a finding.
+- Static candidates are taint over-approximations: on a clean WordPress 7.1.5 tree the 0.2.1 rules produced 31 unverified candidates, and the bundled rules cover four patterns only. Path traversal and access-control logic are not detected by rules.
+- A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
 - No live AI provider and no live WordPress installation were exercised in the release environment: both paths are covered by loopback fixtures and static checks only, and are recorded as `NOT_RUN` in [`docs/test-results.md`](docs/test-results.md).
 
 ## Responsible use

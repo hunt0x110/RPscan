@@ -399,7 +399,7 @@ def render(title: str, subtitle: str, output: str, lang: str, name: str) -> None
   </div>
   <div class="window">
     <div class="bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      <span>rpscan · fixture lab</span><span class="brand">RPscan v0.2.0</span></div>
+      <span>rpscan · fixture lab</span><span class="brand">RPscan v0.2.1</span></div>
     <pre>{ansi_html(output)}</pre>
   </div>
 </body></html>"""

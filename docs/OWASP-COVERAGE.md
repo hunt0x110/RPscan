@@ -1,6 +1,6 @@
 # OWASP Top 10:2025 coverage
 
-Generated from `rpscan owasp coverage --json` on the 0.2.0 build. The matrix is the source of truth: the CLI prints the same data.
+Generated from `rpscan owasp coverage --json` on the 0.2.1 build. The matrix is the source of truth: the CLI prints the same data.
 
 Status values: `implemented` (runs and produces evidence), `partial` (real check, observable subset only), `human_review_required` (no automated check exists), `not_implemented`.
 

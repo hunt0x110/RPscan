@@ -2,6 +2,20 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.2.1] - 2026-12-05
+
+### Fixed
+
+- Semgrep rules now model WordPress sanitizers. `$wpdb->prepare()`, `esc_html()`/`esc_attr()`/`esc_url()`/`esc_js()`/`wp_kses*`, `sanitize_*`, `intval()`/`absint()`, integer casts, `esc_sql()`, `escapeshellarg()`/`escapeshellcmd()` and `wp_parse_id_list()` stop taint flow. On a real WordPress 7.1.5 tree this reduced static candidates from 200 to 37 (81.5%) and removed both false positives on the deliberately safe lab plugin, while the vulnerable fixture is still detected.
+- The embedded rule bundle (`internal/analysis/semgrep/assets/rpscan.yml`) had silently drifted from the documented/tested copy in `rules/semgrep/rpscan.yml`; they are identical again and a test now fails if they diverge.
+- RPscan Connector: the REST user-enumeration check called the site's own URL with `wp_remote_get()`. On a single-threaded PHP server this deadlocks until the 5s timeout, and behind loopback-blocking hosts it always reported `unknown`. It now dispatches `/wp/v2/users` in-process with `rest_do_request()` and reports the real permission decision.
+
+### Added
+
+- `tests/security-lab/`: reproducible WordPress lab fixtures (one vulnerable plugin with SQLi, XSS, path traversal, command injection and unsafe deserialization; one safe counterpart; one metadata-less plugin) and a measured run against a real WordPress 7.1.5 / PHP 8.5 instance.
+- Rule regression tests for sanitizer handling and lab fixtures, plus a drift test for the embedded bundle.
+- Plugin invariant test that forbids nested HTTP calls from connector checks.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added

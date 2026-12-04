@@ -32,7 +32,7 @@ class RPscan_Checks {
 			'limitations'  => array(
 				'These are configuration observations, not vulnerability confirmations.',
 				'A passing check does not prove the site is safe; other layers were not examined.',
-				'REST user enumeration is probed over the loopback connection and may be blocked by hosting rules.',
+				'REST user enumeration is evaluated by an in-process anonymous dispatch of /wp/v2/users; server-level rules outside WordPress are not visible.',
 			),
 		);
 	}
@@ -103,33 +103,32 @@ class RPscan_Checks {
 			'title'       => 'REST user enumeration',
 			'remediation' => 'Restrict /wp-json/wp/v2/users for anonymous users if author enumeration is not required.',
 		);
-		$url      = add_query_arg( 'per_page', '1', home_url( '/wp-json/wp/v2/users' ) );
-		$response = wp_remote_get(
-			$url,
-			array(
-				'timeout'     => 5,
-				'redirection' => 0,
-				'headers'     => array( 'Accept' => 'application/json' ),
-			)
-		);
+		// Dispatch the route in-process instead of calling the site over HTTP.
+		// A nested HTTP request to the same host deadlocks single-threaded
+		// setups (PHP development server, single PHP-FPM worker) and fails
+		// behind hosts that block loopback traffic, which would report
+		// "unknown" instead of the real permission decision.
+		$request = new WP_REST_Request( 'GET', '/wp/v2/users' );
+		$request->set_param( 'per_page', 1 );
+		$response = rest_do_request( $request );
 		if ( is_wp_error( $response ) ) {
 			return array_merge(
 				$base,
 				array(
 					'status'     => 'unknown',
-					'evidence'   => 'loopback probe failed: ' . sanitize_text_field( $response->get_error_message() ),
+					'evidence'   => 'in-process REST dispatch failed: ' . sanitize_text_field( $response->get_error_message() ),
 					'confidence' => 'low',
 				)
 			);
 		}
-		$code = (int) wp_remote_retrieve_response_code( $response );
-		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		$code = (int) $response->get_status();
+		$body = $response->get_data();
 		if ( 200 === $code && is_array( $body ) && ! empty( $body ) ) {
 			return array_merge(
 				$base,
 				array(
 					'status'     => 'warn',
-					'evidence'   => 'anonymous GET /wp-json/wp/v2/users returned 200 with user records',
+					'evidence'   => 'anonymous in-process GET /wp/v2/users returned 200 with user records',
 					'confidence' => 'high',
 				)
 			);
@@ -139,7 +138,7 @@ class RPscan_Checks {
 				$base,
 				array(
 					'status'     => 'pass',
-					'evidence'   => 'anonymous GET /wp-json/wp/v2/users returned HTTP ' . $code,
+					'evidence'   => 'anonymous in-process GET /wp/v2/users returned HTTP ' . $code,
 					'confidence' => 'high',
 				)
 			);
@@ -148,9 +147,9 @@ class RPscan_Checks {
 			$base,
 			array(
 				'status'     => 'unknown',
-				'evidence'   => 'unexpected HTTP ' . $code . ' from the users route',
+				'evidence'   => 'unexpected HTTP ' . $code . ' from the in-process users route',
 				'confidence' => 'low',
-			)
+			),
 		);
 	}
 }

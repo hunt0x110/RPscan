@@ -1,0 +1,20 @@
+version: 1
+engagement:
+  name: "rpscan-security-lab"
+  authorization_reference: "local-loopback-lab-only"
+  expires_at: "2099-01-01T00:00:00Z"
+  lab_mode: true
+targets:
+  - base_url: "http://127.0.0.1:18090/"
+    allowed_hosts: ["127.0.0.1"]
+    allowed_path_prefixes: ["/"]
+    max_requests: 40
+    max_response_bytes: 2097152
+    allow_passive_scan: true
+    allow_local_audit: true
+policy:
+  allow_redirects_same_host: true
+  max_redirects: 3
+  allow_external_asset_fetch: false
+  allow_state_changing_methods: false
+  allow_private_targets: true

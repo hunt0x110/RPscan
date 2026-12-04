@@ -1,0 +1,29 @@
+== direct scan ==
+requests=2 components=2 findings=3
+  component wordpress_core   version=7.1.5      confidence=high
+  component theme            version=-          confidence=unknown
+  finding   rpscan-config-missing-security-headers (info/high)
+  finding   rpscan-config-version-disclosure (info/high)
+  finding   rpscan-rest-api-public (info/high)
+
+== connector inventory ==
+plugin=0.2.1 wordpress=7.1.5 php=8.5.4
+plugins=7 themes=3
+  check rpscan-wp-debug-enabled          pass
+  check rpscan-wp-file-edit              warn
+  check rpscan-wp-xmlrpc                 warn
+  check rpscan-wp-rest-users             warn
+
+== static analysis ==
+findings total=37
+  rpscan-php-tainted-input-to-command      1
+  rpscan-php-tainted-input-to-output       33
+  rpscan-php-tainted-input-to-sql          2
+  rpscan-php-tainted-input-to-unserialize  1
+vulnerable fixture findings=6 safe fixture findings=0
+  vuln rpscan-php-tainted-input-to-command      rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-sql          rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-unserialize  rpscan-lab-vuln

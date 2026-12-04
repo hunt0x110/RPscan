@@ -1,0 +1,4 @@
+# Runtime lab state: PHP build, WordPress source, database, salts, pairing tokens.
+runtime/
+results/*.db
+results/connectors.json

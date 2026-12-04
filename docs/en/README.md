@@ -431,3 +431,19 @@ The matrix lists every check as `implemented`, `partial`, `human_review_required
 ### 18.5 Verification status for this release
 
 Local verification is recorded in [`../test-results.md`](../test-results.md). Two items are explicitly `NOT_RUN`: the connector plugin was not installed into a live WordPress instance, and no live AI provider was called (both were exercised with loopback fixtures or static checks). GitHub Actions remains disabled for this repository because the publishing token lacks the *Workflows* permission.
+
+## 19. Security lab (0.2.1)
+
+A real, loopback-only WordPress 7.1.5 lab (PHP 8.5, SQLite drop-in) is included in
+[`tests/security-lab/`](../../tests/security-lab/README.md), together with a vulnerable plugin
+fixture, its safe counterpart and the measured results. Full evidence:
+[`artifacts/security-lab/final-security-validation.md`](../../artifacts/security-lab/final-security-validation.md).
+
+Measured on that lab:
+
+- direct scanning detected the WordPress version, the public REST index and missing headers, but **none** of the six injected code flaws;
+- the connector returned the full plugin/theme inventory and four configuration checks, with working pairing, revocation, rate limiting and audit;
+- static analysis flagged 5 of 6 flaws (4 with the correct class; the file read is reported as an output sink and the missing capability check is not covered) and produced **zero** findings on the safe counterpart;
+- modelling WordPress sanitizers cut candidates on a clean WordPress tree from 200 to 37, and removed both false positives on the safe plugin.
+
+The lab also found three real defects, fixed in 0.2.1: missing sanitizer modelling in the rules, a drifted embedded rule bundle, and a connector check that called the site over HTTP and always reported `unknown`.

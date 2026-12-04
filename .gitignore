@@ -46,3 +46,6 @@ rpscan-connector-inventory.json
 # Python cache files
 __pycache__/
 *.py[cod]
+
+# Security-lab render intermediates
+artifacts/security-lab/.build/

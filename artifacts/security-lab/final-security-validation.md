@@ -498,6 +498,14 @@ Protocol (`tests/security-lab/scripts/cdp-screenshot.mjs`), not fabricated:
 | `03-chrome-safe-wordpress.png` | safe twin sanitizes the same input — plain text |
 | `04-rest-users-exposed.png` | anonymous `/wp-json/wp/v2/users` returns user records |
 | `05-public-readme.png` | public `readme.html` advertises the version |
+| `06-direct-scan-results.png` | Path A findings — rendered from the real `docker-direct-scan.json` |
+| `07-local-code-audit.png` | Path B — 6/6 planted flaws, 0 safe-FP, rendered from real JSON |
+| `09-connector-scan-results.png` | Path C inventory + checks, rendered from real JSON |
+| `14-final-comparison.png` | per-path detection matrix + metrics, rendered from real results |
+
+Screenshots 01–05 are live Chrome tab captures (CDP); 06/07/09/14 are the real
+captured JSON rendered to HTML and screenshotted in the same Chrome, because no
+terminal emulator is installed in this environment. No data was fabricated.
 
 ### Paths on the Docker lab
 

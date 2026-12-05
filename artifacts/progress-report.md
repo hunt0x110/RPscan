@@ -190,3 +190,5 @@ Security: the tokens were pasted in chat and must be revoked/rotated by the oper
 Vulnerable/safe proof: two pages created in WP; vulnerable shortcode echoes `<b>RPSCAN_XSS_MARKER</b>` (renders bold), safe counterpart sanitizes it (plain text). Both captured in Chrome.
 
 First remaining action: AI provider test once the operator supplies a key securely (or confirm not needed); otherwise push the new lab/docs commit.
+
+Screenshots (visible Chrome, real): `artifacts/security-lab/screenshots/01..07,09,14`. 01–05 are live tab captures; 06/07/09/14 render the real captured JSON (no terminal emulator available). AI handoff: operator must place a key securely (e.g. `read -s` into a 600 file) — see final message; AI stays BLOCKED until then.

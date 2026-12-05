@@ -164,7 +164,10 @@ Release status: **BLOCKED** — changes are committed locally at `07e1fb4` (work
 | WPVulnerability | NOT_RUN | `unreachable` via `sources status --check`; scans ran `--offline` |
 | Release `v0.3.0` | BLOCKED | no GitHub credential (`GITHUB_TOKEN`/`GH_TOKEN` unset, `gh` absent, push auth fails) |
 
-First remaining action: publish `v0.3.0` once a credentialed operator is available; local work is complete and tested.
+First remaining action: none for release; local work and the `v0.3.0` release are complete.
 
-Release handoff (BLOCKED): latest local commit `9d7541b`; remote `main` is still `de0992f`, latest remote tag `v0.2.2`. A fine-grained PAT was supplied and is valid for user `hunt0x110` with repo role `admin`, but the token is **read-only**: `git push` returns 403 and the Git Data API rejects blob creation with `Resource not accessible by personal access token` (`x-accepted-github-permissions: metadata=read`). Two targeted attempts failed for the same cause, so the loop stopped. Required fix: edit the token at github.com/settings/personal-access-tokens → Repository access `hunt0x110/RPscan` → Repository permissions → **Contents: Read and write** (add **Workflows: Read and write** if pushing `.github/workflows`), then retry. The token was pasted in chat and must be rotated after use. To publish afterwards:
-`git push origin main && git tag -a v0.3.0 -m "RPscan 0.3.0" && git push origin v0.3.0` and create the release with `rpscan_0.3.0_linux_amd64` + `SHA256SUMS`.
+Release (DONE, verified): a classic PAT with `repo`/`workflow` scope enabled the push. `main` is at `31376a7`; tag `v0.3.0` (tag object `f3004dc`) points to `31376a7`; release <https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0> has 7 assets. After upload, the assets were downloaded again and `sha256sum -c SHA256SUMS` returned OK for all three, and the downloaded binary runs (`RPscan 0.3.0`, commit `31376a7`, 28 OWASP checks). Asset SHA-256: binary `d055e796…`, tar.gz `ceff8f94…`, connector `e191c6f0…`. Repo topics were expanded to 14 (wordpress-security-scanner, php-static-analysis, vulnerability-scanner, owasp, semgrep, bugbounty, …); description kept.
+
+Earlier read-only token attempts (kept as history): fine-grained PATs were valid but lacked `contents=write` (`git push` 403, Git Data API 403); a classic `repo` token resolved it.
+
+Security: the tokens were pasted in chat and must be revoked/rotated by the operator.

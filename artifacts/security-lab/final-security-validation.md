@@ -444,3 +444,29 @@ so it did not add noise. OWASP matrix now has 28 checks (A01 partial 3 → 4).
 
 No new screenshots were captured this session. The existing `images/en/01..09`
 from the earlier real runs remain; no fabricated images were added.
+
+## 15. Release verification (v0.3.0)
+
+`v0.3.0` was published from the exact tested commit and re-downloaded to prove it.
+
+| Item | Value |
+|---|---|
+| Commit | `31376a7` (`main`) |
+| Tag | `v0.3.0` → commit `31376a7` |
+| Release | <https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0> |
+| Binary | `rpscan_0.3.0_linux_amd64`, 12,718,242 bytes, SHA-256 `d055e79614d7acb818954798c7b65b2ffddbb59128944194511ea558d2e4e013` |
+| Archive | `rpscan_0.3.0_linux_amd64.tar.gz`, SHA-256 `ceff8f944c1fbaf13cc349f7fb63fbebb846eba1406721323e04dfb6bfbfe9a2` |
+| Connector | `rpscan-connector-0.2.1.zip`, SHA-256 `e191c6f08b0c17733219af4d83064d671392bc0ee9be6f7ccbef4c24c5aa5f4b` |
+
+Post-upload verification: the three hashed assets were downloaded again from the
+release URL and `sha256sum -c SHA256SUMS` returned `OK` for each. The downloaded
+binary reports `RPscan 0.3.0` with commit `31376a7` and `owasp coverage --json`
+lists 28 checks (12 implemented, 12 partial, 3 human, 1 not implemented), matching
+`docs/OWASP-COVERAGE.md`.
+
+Repo topics were expanded to 14 security/WordPress/PHP terms; description unchanged.
+
+Release blocker history: two fine-grained PATs were valid but read-only
+(`contents=write` denied: `git push` 403, Git Data API 403). A classic `repo`
+token enabled the push and API release. Tokens were pasted in chat and must be
+revoked/rotated by the operator.

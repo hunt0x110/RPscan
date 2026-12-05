@@ -165,3 +165,6 @@ Release status: **BLOCKED** — changes are committed locally at `07e1fb4` (work
 | Release `v0.3.0` | BLOCKED | no GitHub credential (`GITHUB_TOKEN`/`GH_TOKEN` unset, `gh` absent, push auth fails) |
 
 First remaining action: publish `v0.3.0` once a credentialed operator is available; local work is complete and tested.
+
+Release handoff (BLOCKED): latest local commit `3ed0801`; remote `main` is still `de0992f`, latest remote tag `v0.2.2`. No GitHub credential exists in this environment (`GITHUB_TOKEN`/`GH_TOKEN` unset, `gh` absent, `git push` fails authentication). Firefox was opened at the GitHub token page so the operator can create a `repo,workflow` token locally; no login was performed and no token was received. To publish, set `GITHUB_TOKEN` (or `gh auth login`), then:
+`git push origin main && git tag -a v0.3.0 -m "RPscan 0.3.0" && git push origin v0.3.0` and create the release with the built `rpscan_0.3.0_linux_amd64` + `SHA256SUMS`.

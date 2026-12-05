@@ -2,7 +2,7 @@
 
 **Last verification:** 2026-12-05 (0.3.0 remote checks, ZIP audit, sanitizer precision; real WordPress 7.1.5)
 **Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
-**Source state:** 0.2.0 build; repository `hunt0x110/RPscan`
+**Source state:** 0.3.0 source; repository `hunt0x110/RPscan` (per-version evidence below)
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
 
 ## Final quality gate (0.2.0)
@@ -21,6 +21,7 @@
 | ZIP auditing | `go test ./internal/archive/ ./internal/cli/` | PASS | traversal/symlink/size rejection; bundle metadata detected from archive |
 | Semgrep tree scanning | `go test ./internal/analysis/semgrep/` | PASS | fixture inside `tests/` is scanned through explicit file targets; symlinks outside the root are skipped |
 | Report schema validation | `rpscan validate-report` inside CLI tests and the docs lab | PASS | reports validate against `report.v1.schema.json` |
+| Report comparison | `go test ./internal/report/ ./internal/cli/` | PASS | fingerprint diff: same report → 0 new / 0 resolved / 36 persistent; 0.2.2→0.3.0 → 1 new / 9 resolved / 35 persistent; duplicates collapse; no-fingerprint fallback |
 | Secret pattern scan | `grep -rInE 'ghp_|github_pat_|sk-|AKIA|BEGIN .*PRIVATE KEY|xox[baprs]-'` | PASS | no matches in tracked text files |
 | Local path scan | `grep -rIn '/home/amn\|/Users/'` | PASS | no matches in tracked text files |
 | WordPress plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.2.0.zip`, 11 files, 28,971 bytes uncompressed |

@@ -304,7 +304,7 @@ Added canonical WordPress sanitizers to the output rule: `wp_json_encode`, `sani
 | 0.2.2 | 44 | 38 | 6/6 | 0 |
 | **0.3.0** | **36** | **30** | **6/6** | **0** |
 
-The 30 remaining core candidates are unchanged in kind: 24 output, 1 SQL, 5 path-traversal hits in WordPress core/admin code. They stay candidates for human triage.
+The 30 remaining core candidates are unchanged in kind: 23 output, 1 SQL, 6 path-traversal hits in WordPress core/admin code (re-derived from `tests/security-lab/results/local-audit.json`: 6 vulnerable-fixture findings + 0 safe-fixture findings were subtracted from 36 total). They stay candidates for human triage.
 
 ### Remote scan coverage (measured on the real lab)
 
@@ -344,4 +344,23 @@ The connector plugin is unchanged at 0.2.1 and was re-exercised on a fresh WordP
 
 ### Not changed
 
-AI remains `NOT_RUN` (no provider/credential). WPVulnerability remains unreachable (`context deadline exceeded`). Nonce-only static gaps remain undetected. No report history diff command exists yet; two reports can be compared by `finding.id`/fingerprint by hand.
+AI remains `NOT_RUN` (no provider/credential). WPVulnerability remains unreachable (`context deadline exceeded`). Nonce-only static gaps remain undetected.
+
+### Report comparison (added for 0.3.0)
+
+`rpscan compare --base BASE.json --current CURRENT.json` diffs two reports by finding
+fingerprint (falling back to `rule_id` + `location` when no fingerprint exists) and
+classifies each identity as `new`, `resolved` or `persistent`. Duplicate findings inside
+one report collapse to a single identity, so a re-run never re-registers an unchanged
+finding as new. Measured on the committed lab artifacts:
+
+| Comparison | base findings | current findings | new | resolved | persistent |
+|---|---|---|---|---|---|
+| `local-audit.json` vs itself | 36 | 36 | 0 | 0 | 36 |
+| `local-audit-0.2.2.json` → `local-audit.json` | 44 | 36 | 1 | 9 | 35 |
+
+The second row shows the 0.2.2 → 0.3.0 sanitizer change as nine candidates resolved and
+one re-keyed candidate; the tool reports the deltas instead of re-counting everything as
+new. Unit coverage: `internal/report/compare_test.go` (identical, new/resolved, duplicate
+collapse, no-fingerprint fallback, moved finding) and `internal/cli/cli_test.go`
+(`TestCompareClassifiesNewResolvedAndPersistent`, `TestCompareRequiresBothReports`).

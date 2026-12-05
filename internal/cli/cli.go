@@ -147,6 +147,8 @@ func Main(ctx context.Context, args []string, in io.Reader, out, errw io.Writer,
 		return a.cmdValidateReport(cmdArgs)
 	case "history":
 		return a.cmdHistory(cmdArgs)
+	case "compare":
+		return a.cmdCompare(cmdArgs)
 	case "scope":
 		return a.cmdScope(cmdArgs)
 	case "ai":
@@ -210,6 +212,7 @@ func (a *app) printHelp() {
 	fmt.Fprintln(w, "  rpscan audit-local --zip BUNDLE.zip [flags]")
 	fmt.Fprintln(w, "  rpscan sources status [--check]")
 	fmt.Fprintln(w, "  rpscan history [--id SCAN_ID]")
+	fmt.Fprintln(w, "  rpscan compare --base BASE.json --current CURRENT.json [--json]")
 	fmt.Fprintln(w, "  rpscan scope validate --scope FILE")
 	fmt.Fprintln(w, "  rpscan validate-report --input REPORT.json")
 	fmt.Fprintln(w, "  rpscan connector pair --site https://blog.example")

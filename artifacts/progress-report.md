@@ -128,3 +128,19 @@ Main report: `artifacts/security-lab/final-security-validation.md`.
 | AI | NOT_RUN | no provider/credential |
 | WPVulnerability | NOT_RUN | unreachable |
 
+### Verification pass (resumed session)
+
+| Step | State | Evidence |
+|---|---|---|
+| Full suite | PASS | `go test -count=1 ./...` all packages ok; `-race` ok; `go vet` clean; `gofmt -l .` empty |
+| Semgrep fixtures | PASS | `scripts/test_semgrep_rules.sh` 6/6 annotated files |
+| Plugin build | PASS | `rpscan-connector-0.2.1.zip` (sha `a579f98e…`) |
+| Binary build + run | PASS | `/tmp/rpscan-final` reports `0.3.0`; on `tests/security-lab/plugins` it returns 6 findings (one per injected flaw) and 0 on the safe plugin |
+| Report consistency | fixed | §13.1 core breakdown corrected to `23 output, 1 SQL, 6 path` (was 24/1/5); re-derived from `local-audit.json` (36 total − 6 vuln − 0 safe = 30 core) |
+| OWASP matrix | PASS | `owasp coverage --json` summary matches `docs/OWASP-COVERAGE.md`: 12 implemented / 11 partial / 3 human / 1 not implemented |
+| Report compare | added | `rpscan compare --base --current [--json]`; real diff 0.2.2→0.3.0 = 1 new / 9 resolved / 35 persistent; same-report = 0/0/36 |
+| Regression tests | PASS | `internal/report/compare_test.go` + 2 CLI compare tests |
+| Live WordPress lab | NOT_RUN | lab server down and PHP binary absent this session; earlier 0.2.1/0.3.0 runs already recorded in `final-security-validation.md`; not re-provisioned to avoid repeat setup |
+
+First remaining action: release `v0.3.0` from the tested commit (or record `BLOCKED` if no push/release credential).
+

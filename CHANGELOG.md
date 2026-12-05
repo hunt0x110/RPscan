@@ -8,6 +8,7 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
 
 - Remote passive exposure checks, only on targets that already look like WordPress: anonymous REST user enumeration (`/wp-json/wp/v2/users`), public `readme.html` (with advertised version), reachable `xmlrpc.php`, and a publicly readable `wp-content/debug.log`. Response bodies are never copied into evidence.
 - `audit-local --zip BUNDLE.zip`: audits a plugin/theme/site archive without installing it. Extraction rejects absolute paths, `..` traversal, symlinks, special files, more than 20,000 files, files over 64 MiB and archives over 512 MiB. A bundle that is not a full WordPress tree is reported as a plugin/theme component with its header metadata.
+- `compare --base BASE.json --current CURRENT.json`: diffs two reports by finding fingerprint (rule+location fallback) into new, resolved and persistent findings, so a re-run never re-reports an unchanged finding as new. `--json` emits the comparison for CI.
 - OWASP Top 10:2025 matrix entries for the four new remote checks (27 checks total).
 
 ### Changed

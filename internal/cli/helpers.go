@@ -258,6 +258,81 @@ func (a *app) cmdHistory(args []string) int {
 	return ExitOK
 }
 
+func (a *app) cmdCompare(args []string) int {
+	fs := flag.NewFlagSet("compare", flag.ContinueOnError)
+	fs.SetOutput(a.errw)
+	basePath := fs.String("base", "", "baseline report JSON")
+	currentPath := fs.String("current", "", "current report JSON")
+	if err := fs.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return ExitOK
+		}
+		return ExitConfig
+	}
+	if *basePath == "" || *currentPath == "" {
+		fmt.Fprintln(a.errw, "--base and --current are required")
+		return ExitConfig
+	}
+	base, err := loadReportFile(*basePath)
+	if err != nil {
+		fmt.Fprintf(a.errw, "cannot read base report %s: %v\n", *basePath, err)
+		return ExitReport
+	}
+	current, err := loadReportFile(*currentPath)
+	if err != nil {
+		fmt.Fprintf(a.errw, "cannot read current report %s: %v\n", *currentPath, err)
+		return ExitReport
+	}
+	cmp := report.CompareReports(base, current)
+	if a.json {
+		a.printJSON(cmp)
+		return ExitOK
+	}
+	a.printComparison(cmp, *basePath, *currentPath)
+	return ExitOK
+}
+
+// loadReportFile decodes a stored or saved JSON report.
+func loadReportFile(path string) (contracts.Report, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return contracts.Report{}, err
+	}
+	var rep contracts.Report
+	if err := json.Unmarshal(data, &rep); err != nil {
+		return contracts.Report{}, fmt.Errorf("invalid report JSON: %w", err)
+	}
+	return rep, nil
+}
+
+func (a *app) printComparison(cmp report.Comparison, basePath, currentPath string) {
+	fmt.Fprintf(a.out, "%s  base=%s  current=%s\n",
+		a.style.Bold("COMPARISON"), filepath.Base(basePath), filepath.Base(currentPath))
+	fmt.Fprintf(a.out, "  %s %d    %s %d    %s %d\n",
+		a.style.Green("NEW"), cmp.NewCount,
+		a.style.Green("RESOLVED"), cmp.ResolvedCount,
+		a.style.Dim("PERSISTENT"), cmp.PersistentCount)
+	a.printCompareRows("NEW FINDINGS", cmp.New)
+	a.printCompareRows("RESOLVED FINDINGS", cmp.Resolved)
+	fmt.Fprintln(a.out)
+	fmt.Fprintln(a.out, a.style.Dim("Identity is the finding fingerprint (rule+location fallback), so an unchanged finding is never reported as new."))
+}
+
+func (a *app) printCompareRows(title string, refs []report.CompareRef) {
+	if len(refs) == 0 {
+		return
+	}
+	fmt.Fprintln(a.out)
+	fmt.Fprintln(a.out, a.style.Bold(title))
+	rows := make([][]string, 0, len(refs))
+	for _, r := range refs {
+		rows = append(rows, []string{
+			strings.ToUpper(r.Severity), r.RuleID, ui.Truncate(r.Location, 60), r.Status,
+		})
+	}
+	ui.Table(a.out, []string{"SEV", "RULE", "LOCATION", "STATUS"}, rows)
+}
+
 func (a *app) exitForReport(rep contracts.Report) int {
 	switch rep.Scan.Status {
 	case contracts.ScanPartial:

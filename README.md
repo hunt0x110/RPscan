@@ -54,6 +54,9 @@ cp scope.example.yaml scope.yaml && $EDITOR scope.yaml
 
 # 5. Validate the report against the published schema
 ./rpscan validate-report --input report.json
+
+# 6. Compare two reports: what is new, resolved or still present
+./rpscan compare --base report-before.json --current report-after.json
 ```
 
 No API key is required for any of the above. The interactive console (`./rpscan` in a TTY) exposes the same operations with a keyboard-driven menu.

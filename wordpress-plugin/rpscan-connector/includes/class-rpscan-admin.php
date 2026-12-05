@@ -78,8 +78,12 @@ class RPscan_Admin {
 			wp_die( esc_html__( 'You are not allowed to run a scan.', 'rpscan-connector' ), 403 );
 		}
 		check_admin_referer( 'rpscan_scan' );
-		$mode = isset( $_POST['rpscan_mode'] ) ? sanitize_key( wp_unslash( $_POST['rpscan_mode'] ) ) : 'full';
-		if ( 'retry' === $mode ) {
+		$mode  = isset( $_POST['rpscan_mode'] ) ? sanitize_key( wp_unslash( $_POST['rpscan_mode'] ) ) : 'full';
+		$state = RPscan_Scanner::progress();
+		if ( isset( $state['status'] ) && 'running' === $state['status'] ) {
+			// Resume the run that is already in flight instead of starting a second one.
+			RPscan_Audit::record( 'admin', 'scan_resumed', (string) $state['done'] . '/' . (string) $state['total'] );
+		} elseif ( 'retry' === $mode ) {
 			RPscan_Scanner::start( 'full', RPscan_Scanner::failed_ids() );
 		} else {
 			RPscan_Scanner::start( 'quick' === $mode ? 'quick' : 'full' );
@@ -374,25 +378,35 @@ class RPscan_Admin {
 					return r.json();
 				});
 			}
+			// Resume-safe stepping: a running scan lives in a WordPress option, so a
+			// reload, a lost tab or a dropped request only needs to keep stepping.
+			function stepLoop() {
+				var tick = function () {
+					call('step').then(function (next) {
+						paint(next);
+						if (next.status === 'running') { setTimeout(tick, 120); return; }
+						setBusy(false);
+						stage.textContent += ' — reloading results…';
+						setTimeout(function () { window.location.href = cfg.dash; }, 900);
+					}).catch(function (e) {
+						stage.textContent = 'Scan stopped: ' + e.message + ' — reload to resume';
+						setBusy(false);
+					});
+				};
+				setTimeout(tick, 60);
+			}
 			function run(mode) {
 				if (busy) { return; }
 				setBusy(true);
 				call('start', mode).then(function (p) {
 					paint(p);
-					if (p.status === 'busy') { stage.textContent = 'Another scan is already running.'; setBusy(false); return; }
-					var tick = function () {
-						call('step').then(function (next) {
-							paint(next);
-							if (next.status === 'running') { setTimeout(tick, 120); return; }
-							setBusy(false);
-							stage.textContent += ' — reloading results…';
-							setTimeout(function () { window.location.href = cfg.dash; }, 900);
-						}).catch(function (e) {
-							stage.textContent = 'Scan stopped: ' + e.message;
-							setBusy(false);
-						});
-					};
-					setTimeout(tick, 60);
+					if (p.status === 'busy') {
+						// Another tab (or a reload) owns the run: resume it instead of starting a second one.
+						stage.textContent = 'Resuming the scan that is already running…';
+						stepLoop();
+						return;
+					}
+					stepLoop();
 				}).catch(function (e) {
 					stage.textContent = 'Could not start the scan: ' + e.message;
 					setBusy(false);
@@ -428,7 +442,10 @@ class RPscan_Admin {
 				if (window.localStorage.getItem('rpscan-theme') === 'dark') { applyTheme(true); }
 			} catch (e) {}
 
-			call('status').then(function (p) { if (p.status === 'running') { paint(p); run('full'); } }).catch(function () {});
+			// On page load, adopt a scan that is still running (reload / interrupted tab).
+			call('status').then(function (p) {
+				if (p.status === 'running') { setBusy(true); paint(p); stepLoop(); }
+			}).catch(function () {});
 		});
 		</script>
 		<?php

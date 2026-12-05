@@ -91,8 +91,9 @@ $RPSCAN connector scan --site "$SITE" --allow-loopback-http \
 | `LAB-DESER-01` | `unserialize($_POST['payload'])` | `lab_import` | B (`rpscan-php-tainted-input-to-unserialize`) |
 | `LAB-CMD-01` | `shell_exec('ping -c 1 ' . $_GET['host'])` | `lab_ping` | B (`rpscan-php-tainted-input-to-command`) |
 | `LAB-NONCE-01` | Nonce بررسی می‌شود، Capability هرگز | `lab_nonce_only` | C (`rpscan-access-nonce-only` با شاهد `file:line [hook]`) |
+| `LAB-REST-01` | مسیر REST با `__return_true` که یک Option را برمی‌گرداند | `lab/v1/flag` | C (`rpscan-access-rest-open`، درخواست ناشناس → HTTP 200) |
 
-`rpscan-lab-safe` نسخهٔ اصلاح‌شدهٔ هر نقص را دارد (از جمله `lab_safe_nonce_only`)
+`rpscan-lab-safe` نسخهٔ اصلاح‌شدهٔ هر نقص را دارد (از جمله `lab_safe_nonce_only` و `lab-safe/v1/flag` با کنترل Capability که به ناشناس 401 می‌دهد)
 تا تعداد False Positive اندازه‌گیری شود (اکنون ۰).
 
 **این Fixtureها را هرگز روی سایت واقعی نصب نکنید.** آن‌ها بخشی از بستهٔ افزونه نیستند.

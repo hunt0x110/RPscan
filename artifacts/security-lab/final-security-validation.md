@@ -711,9 +711,9 @@ The plugin directory in the container was replaced with the 0.3.0 source
 | Item | Result |
 |---|---|
 | Registered checks | **92** distinct IDs, catalogued in the Diagnostics page |
-| Full scan | `scan-20261205210402-25aaac`, `completed`, 92/92, 0 errors, 2 s |
-| Status split | pass 48 · warn 27 · fail 0 · not_run 16 · n/a 1 · error 0 |
-| Severity split (warn/fail only) | critical 0 · high 7 · medium 8 · low 10 |
+| Full scan | `scan-20261205212039-9c244a`, `completed`, 92/92, 0 errors, 2 s |
+| Status split | pass 47 · warn 28 · fail 0 · not_run 16 · n/a 1 · error 0 |
+| Severity split (warn/fail only) | critical 0 · high 8 · medium 8 · low 10 |
 | Finding contract | `check_id`, `finding_id`, `category`, `title`, `severity`, `confidence`, `status`, `evidence`, `observed_at`, `engine` present on all 92 |
 | Quick vs full | quick 75 checks / full 92 (75 full-only checks excluded correctly) |
 | Evidence file | `tests/security-lab/results/connector-scan-0.3.0.json` |
@@ -735,6 +735,7 @@ are stored, none is presented as the only truth.
 | `rpscan-access-rest-open` reported 11 core WordPress public routes (REST index, oEmbed, editor) as missing authorization | 11/11 were core routes | core public routes and namespace indexes are allowlisted; only non-core routes with no permission callback are reported |
 | `rpscan-upload-php-exec` declared `critical` severity with `low` confidence for “no guard file” | severity/confidence pair in the scan JSON | rewritten: scans uploads for real executable files (`FAIL`/`high`/`high` when found), otherwise `WARN`/`medium` with the scanned file count |
 | Nonce-without-capability handlers were not covered | `LAB-NONCE-01` fixture existed but nothing reported it | new check `rpscan-access-nonce-only`: tokenizer pass over installed plugin code, limited to AJAX/admin-post callbacks, reports `file:line [hook]` |
+| A reload during a scan stopped progress: the page called `start()` again, got `busy`, and stopped polling | code path in `class-rpscan-admin.php` | new `stepLoop()` resumes the stored run from the status endpoint; the no-JS fallback resumes too and audits `scan_resumed` |
 | First version of that check flagged akismet's `display_start_page()` (capability is enforced by the admin menu) | static pass over 67 files | hook-callback restriction removed the false positive; only ajax/admin-post callbacks are evaluated |
 
 ### Verification
@@ -742,11 +743,12 @@ are stored, none is presented as the only truth.
 | Test | Command | Result |
 |---|---|---|
 | PHP syntax | `php8.5 -l` on 10 plugin files + self-test | 11/11 clean |
-| In-WordPress self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | **135 passed / 0 failed** (registry, engine, contract, history, diff, triage, quick scan, authorization negatives, anonymous-dispatch regression, severity honesty, fixture accuracy, output escaping) |
+| In-WordPress self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | **140 passed / 0 failed** (registry, engine, contract, history, diff, triage, quick scan, authorization negatives, anonymous-dispatch regression, severity honesty, fixture accuracy, output escaping) |
 | Authorization negatives | self-test | anonymous 403, subscriber 403, admin without nonce 403, admin with capability+nonce allowed |
 | Read-only proof | SHA-256 over every `.php`/`.htaccess` in the WordPress tree before and after a 92-check scan | identical (`6afa7ad9…`) |
 | Token leakage | pairing token searched in A/B/C/C3/AI reports | absent in all five |
 | Visible UI run | Chrome 158 (isolated profile) driving the real admin | 26/26 UI checks pass; live progress showed `Running 54 / 92 checks — rpscan-http-csp`; screenshots `artifacts/security-lab/images/connector-0.3.0/` |
+| New REST fixture | real anonymous GET `/wp-json/lab/v1/flag` → HTTP 200, and the check reports `/lab/v1/flag`; protected twin `/lab-safe/v1/flag` → HTTP 401 and is not reported | `LAB-REST-01` |
 | Responsive / theme | 390 px viewport, dark toggle | 0 px overflow; dark palette `#101214` / `#f0f0f1` |
 | CLI CI path | `rpscan connector scan --fail-on warn` | fetch + summary + gate implemented and unit-tested (`TestConnectorScanFetchesDashboardReport`) |
 | Go regression guards | `internal/connector/plugin_test.go` | ≥60 checks, anonymous dispatch only, no unproven critical, core-route allowlist |

@@ -21,7 +21,26 @@ add_action( 'wp_ajax_lab_safe_ping', 'rpscan_lab_safe_ping' );
 add_action( 'admin_post_lab_safe_set_flag', 'rpscan_lab_safe_set_flag' );
 add_action( 'admin_post_lab_safe_set_note', 'rpscan_lab_safe_set_note' );
 add_action( 'wp_ajax_lab_safe_nonce_only', 'rpscan_lab_safe_nonce_only' );
+add_action( 'rest_api_init', 'rpscan_lab_safe_rest_routes' );
 add_shortcode( 'lab_safe_greet', 'rpscan_lab_safe_greet' );
+
+function rpscan_lab_safe_rest_routes() {
+	register_rest_route(
+		'lab-safe/v1',
+		'/flag',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => function () {
+				return current_user_can( 'manage_options' );
+			},
+			'callback'            => 'rpscan_lab_safe_rest_flag',
+		)
+	);
+}
+
+function rpscan_lab_safe_rest_flag() {
+	return array( 'flag' => (string) get_option( 'rpscan_lab_safe_flag', '' ) );
+}
 
 function rpscan_lab_safe_lookup() {
 	global $wpdb;

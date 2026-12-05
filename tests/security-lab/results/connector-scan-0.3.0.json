@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-05T21:04:48.014487445Z",
+  "fetched_at": "2026-12-05T21:21:05.880367288Z",
   "inventory": {
     "wordpress_version": "7.1.5",
     "php_version": "8.5.4",
@@ -88,7 +88,7 @@
         "update_available": false
       }
     ],
-    "generated_at": "2026-12-05T21:04:48+00:00",
+    "generated_at": "2026-12-05T21:21:05+00:00",
     "limitations": [
       "Inventory is what WordPress reports about itself; files are not read.",
       "Plugin versions are only as accurate as plugin headers.",
@@ -106,15 +106,15 @@
     "read_only": true
   },
   "scan": {
-    "scan_id": "scan-20261205210402-25aaac",
-    "generated_at": "2026-12-05T21:04:04+00:00",
-    "started_at": "2026-12-05T21:04:02+00:00",
+    "scan_id": "scan-20261205212039-9c244a",
+    "generated_at": "2026-12-05T21:20:41+00:00",
+    "started_at": "2026-12-05T21:20:39+00:00",
     "plugin_version": "0.3.0",
     "mode": "full",
     "status": "completed",
     "summary": {
-      "pass": 48,
-      "warn": 27,
+      "pass": 47,
+      "warn": 28,
       "fail": 0,
       "not_run": 16,
       "not_applicable": 1,
@@ -122,7 +122,7 @@
     },
     "severity": {
       "critical": 0,
-      "high": 7,
+      "high": 8,
       "medium": 8,
       "low": 10,
       "info": 2
@@ -145,8 +145,8 @@
         "error": 0
       },
       "access": {
-        "pass": 9,
-        "warn": 3,
+        "pass": 8,
+        "warn": 4,
         "fail": 0,
         "not_run": 0,
         "not_applicable": 0,
@@ -209,8 +209,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-version",
-        "finding_id": "fnd-055d9a392126a38d",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-d3292df8a4a66f5e",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -226,8 +226,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-updates",
-        "finding_id": "fnd-c683ae60f999b4b7",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-7ff586a413944542",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -243,8 +243,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-auto-updates",
-        "finding_id": "fnd-9107ab5663a01b63",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-77733f4321eac917",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -260,8 +260,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-generator",
-        "finding_id": "fnd-f755253a726ba0c7",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-54b804a3221aeac8",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -277,8 +277,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-multisite",
-        "finding_id": "fnd-cf306f197ac46d61",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-8772f91df699b4c7",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -294,8 +294,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-wp-debug-enabled",
-        "finding_id": "fnd-0f792fd2878cb390",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-54efa80eedfd3041",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -311,8 +311,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-debug-display",
-        "finding_id": "fnd-c38b27dd446c6ce3",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-6281644402da2199",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -328,8 +328,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-debug-log",
-        "finding_id": "fnd-c25c707926021e16",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-7a17a73286a122e1",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -345,8 +345,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-cron-disabled",
-        "finding_id": "fnd-c5ce41e5a863ab2e",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-82895501deff632e",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -362,8 +362,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-wp-file-edit",
-        "finding_id": "fnd-19c2a3b698bfff40",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-9a4b78449f28761f",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -379,8 +379,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-file-mods",
-        "finding_id": "fnd-2798da161d6e29bc",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-a33a2bb5c024c46f",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -396,8 +396,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-php-version",
-        "finding_id": "fnd-c504ea92de90e8d4",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-4e8271bcf755c5df",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -413,8 +413,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-php-display-errors",
-        "finding_id": "fnd-b24e7403c78524fe",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-56ec0c8a02930267",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -430,8 +430,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-https",
-        "finding_id": "fnd-29537d2e02b21784",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-860ed53aae85725c",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -447,8 +447,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-home-scheme",
-        "finding_id": "fnd-ae1db9b401e3a1b8",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-8dbd2fc5ece643df",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -464,8 +464,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-wp-xmlrpc",
-        "finding_id": "fnd-895f27474768b2a0",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-1548fa4b4fd2a42d",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -481,8 +481,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-app-passwords",
-        "finding_id": "fnd-adac1d9433763988",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-15f9680a61e4881d",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -498,8 +498,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-registration",
-        "finding_id": "fnd-39fde54a106da0a8",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-8f5789dfef846b12",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -515,8 +515,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-default-role",
-        "finding_id": "fnd-3fa3392704e2a61d",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-cf830caf84a50631",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -532,8 +532,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-admin-username",
-        "finding_id": "fnd-f04b84fcf194a01f",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-0b2f3ad38a501d80",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -549,8 +549,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-admin-count",
-        "finding_id": "fnd-fb50894f72f05d98",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-e1d46c55150caaab",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -566,8 +566,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-permalink",
-        "finding_id": "fnd-eb95199a9d0091d5",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-1ab0134fd0ab369b",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -583,8 +583,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-wp-rest-users",
-        "finding_id": "fnd-95a24a5701c4821c",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-ce2adb64e0cfdbb9",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -600,8 +600,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-rest-settings",
-        "finding_id": "fnd-724f955829afd02b",
-        "observed_at": "2026-12-05T21:04:02+00:00",
+        "finding_id": "fnd-504333d8950d93e4",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -611,14 +611,14 @@
         "severity": "info",
         "status": "pass",
         "confidence": "high",
-        "evidence": "139 REST routes registered",
+        "evidence": "143 REST routes registered",
         "remediation": "",
         "verification": "",
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-rest-routes",
-        "finding_id": "fnd-cbccad5da2fcf924",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-f09c1353d921621e",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -628,31 +628,31 @@
         "severity": "high",
         "status": "warn",
         "confidence": "medium",
-        "evidence": "1 AJAX\/admin-post handler(s) verify a nonce, write state and never check a capability: rpscan-lab-vuln\/rpscan-lab-vuln.php:56 rpscan_lab_nonce_only() [lab_nonce_only]",
+        "evidence": "1 AJAX\/admin-post handler(s) verify a nonce, write state and never check a capability: rpscan-lab-vuln\/rpscan-lab-vuln.php:75 rpscan_lab_nonce_only() [lab_nonce_only]",
         "remediation": "Add a current_user_can() check; a nonce only proves intent, not authority.",
         "verification": "Re-run this check after the fix.",
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-nonce-only",
-        "finding_id": "fnd-474620213ff04cb0",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-164400979f939038",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
         "id": "rpscan-access-rest-open",
         "category": "access",
         "title": "REST routes without permission callback",
-        "severity": "info",
-        "status": "pass",
+        "severity": "high",
+        "status": "warn",
         "confidence": "medium",
-        "evidence": "0 non-core route(s) have no permission callback; 11 core route(s) are public by design (REST index, oEmbed, editor) and are not counted",
-        "remediation": "",
+        "evidence": "1 non-core route(s) have no permission callback: \/lab\/v1\/flag; 13 core route(s) are public by design (REST index, oEmbed, editor) and are not counted",
+        "remediation": "Add an explicit permission_callback to these routes.",
         "verification": "",
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-rest-open",
-        "finding_id": "fnd-7a4a84320708fabd",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-cd8cb5acdeb88366",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -668,8 +668,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-ajax-count",
-        "finding_id": "fnd-a81aaaad3875f4e0",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-9061d595d3eb3680",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -685,8 +685,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-unfiltered-html",
-        "finding_id": "fnd-bf9c1f8af7a1d2fd",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-145840cd790e19da",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -702,8 +702,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-connector-capability",
-        "finding_id": "fnd-381383882d1402d7",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-98d4554ad26aa09c",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -719,8 +719,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-token-age",
-        "finding_id": "fnd-22425ae72b850620",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-127dccc0f93b78c8",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -736,8 +736,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-report-control",
-        "finding_id": "fnd-f9a252a6cfe10467",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-0ea025e95a64299f",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -753,8 +753,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-total",
-        "finding_id": "fnd-80c703c86bb636e1",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-600f14d5eb166529",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -770,8 +770,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-active",
-        "finding_id": "fnd-47de4480f7007645",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-5b4733190130b286",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -787,8 +787,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-inactive",
-        "finding_id": "fnd-e3d818b726b07b9e",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-e7dda94978ac159b",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -804,8 +804,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-noversion",
-        "finding_id": "fnd-e95dfeb73f19fd08",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-592b72daf562d5ee",
+        "observed_at": "2026-12-05T21:20:39+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -821,8 +821,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-outdated",
-        "finding_id": "fnd-f49cb1b33d7a085c",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-83b4ec7213921789",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -838,8 +838,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugins-vulns",
-        "finding_id": "fnd-530c1de90675963b",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-ea283be84b128821",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -855,8 +855,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-theme-active",
-        "finding_id": "fnd-981c0d8d1036d9e7",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-60849094bcb3708c",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -872,8 +872,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-themes-total",
-        "finding_id": "fnd-fc3000d0299d445f",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-9d126cce120c8d99",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -889,8 +889,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-themes-outdated",
-        "finding_id": "fnd-3f9d1c3e85a5f31d",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-0d0be8b33af96371",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -906,8 +906,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-core-integrity",
-        "finding_id": "fnd-48b21348b84720db",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-ee03ea0e66efe046",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -923,8 +923,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugin-integrity",
-        "finding_id": "fnd-64e40094109ba0a7",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-24404c3faed97307",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -940,8 +940,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-unused-plugins",
-        "finding_id": "fnd-0a6fd8ef5ebbbd7c",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-74dca43bc1982626",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -957,8 +957,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-inventory",
-        "finding_id": "fnd-8e54745cd8545426",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-328105622eb428f0",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -974,8 +974,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-uploads-php",
-        "finding_id": "fnd-1d9320c8929401c1",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-ba8d939a779e6f22",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -991,8 +991,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-debug-log",
-        "finding_id": "fnd-99ee12bcf150d03a",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-b3a1191cee2b002f",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1008,8 +1008,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-backups",
-        "finding_id": "fnd-b85177e8bb118d05",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-d3604b0df15f5bd6",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1025,8 +1025,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-wpconfig-perms",
-        "finding_id": "fnd-48a0267c7ced0756",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-913f12499154ed6b",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1042,8 +1042,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-readme",
-        "finding_id": "fnd-c7281c5ef509623c",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-c07b035d8bc7c4b1",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1059,8 +1059,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-license",
-        "finding_id": "fnd-03024f54cad9ec2d",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-66ffcff2662cb943",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1076,8 +1076,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-advanced-cache",
-        "finding_id": "fnd-17e9c6bdedbbf752",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-3a5b7d83d3bbf7ab",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1093,8 +1093,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-uploads-htaccess",
-        "finding_id": "fnd-05c7fee59d55c2c0",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-2af56a901a0da984",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1110,8 +1110,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-hsts",
-        "finding_id": "fnd-65313f04487f854b",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-8cfacb47cfc767aa",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1127,8 +1127,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-csp",
-        "finding_id": "fnd-42e95d74ec42654b",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-65fd1e75f7655c46",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1144,8 +1144,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-xcto",
-        "finding_id": "fnd-ce9d8f040fb88e52",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-a0947ca082acb71d",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1161,8 +1161,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-referrer",
-        "finding_id": "fnd-3adeeb3c7fe0592f",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-68aa047caf042bb8",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1178,8 +1178,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-permissions",
-        "finding_id": "fnd-f586d470cbd896f3",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-07951403f280bd75",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1195,8 +1195,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-framing",
-        "finding_id": "fnd-3462477cc00df662",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-098279df6e9478d4",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1212,8 +1212,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-tech-headers",
-        "finding_id": "fnd-9ae50aff980232f2",
-        "observed_at": "2026-12-05T21:04:03+00:00",
+        "finding_id": "fnd-8c20ba522a06de82",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1229,8 +1229,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-rate-limit",
-        "finding_id": "fnd-1223798986b34fc9",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-b5688451e5fca555",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1246,8 +1246,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-https-redirect",
-        "finding_id": "fnd-071251a3dfe643b1",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-335c22f60170e449",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1263,8 +1263,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-connection",
-        "finding_id": "fnd-89417b1fb00caeda",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-93ae3f943354bb04",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1280,8 +1280,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-prefix",
-        "finding_id": "fnd-6c41d1fcbdfa74bb",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-e965e3a8fdf0b5ca",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1297,8 +1297,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-autoload-size",
-        "finding_id": "fnd-22903b73e9fbbef2",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-374a1147eca1cf7c",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1314,8 +1314,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-cron-events",
-        "finding_id": "fnd-cb73dc55b169e39a",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-bc404577c49b6f70",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1331,8 +1331,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-suspicious-options",
-        "finding_id": "fnd-d9877daf1b7c6f5f",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-20d3f98ab5501c70",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1348,8 +1348,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-perf-object-cache",
-        "finding_id": "fnd-ec8430a750fcbf0d",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-54585ca767bd9913",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1365,8 +1365,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-perf-page-cache",
-        "finding_id": "fnd-07ab20599c18d9a2",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-5bd973fff5f573d2",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1382,8 +1382,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-perf-opcache",
-        "finding_id": "fnd-709a80ddfd5cca60",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-830477d8bf60708b",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1399,8 +1399,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-perf-memory-limit",
-        "finding_id": "fnd-09a03eaf38c2fd61",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-0bce378e98fae755",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1416,8 +1416,8 @@
         "component": "web-server",
         "source": "wordpress-connector",
         "check_id": "rpscan-perf-response-time",
-        "finding_id": "fnd-22d6bad7927897ed",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-1172313309ce6336",
+        "observed_at": "2026-12-05T21:20:40+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1433,8 +1433,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-core-latest",
-        "finding_id": "fnd-d4faee6f61d1ee38",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-c6a1177c5ac40409",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1444,14 +1444,14 @@
         "severity": "info",
         "status": "warn",
         "confidence": "high",
-        "evidence": "anonymous (user 0) GET \/wp-json\/ \u2192 HTTP 200 with 139 advertised route(s)",
+        "evidence": "anonymous (user 0) GET \/wp-json\/ \u2192 HTTP 200 with 143 advertised route(s)",
         "remediation": "",
         "verification": "",
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-http-rest-index",
-        "finding_id": "fnd-d780da98fd3d9e51",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-45d0da7c6f9ef36a",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1467,8 +1467,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-app-passwords-route",
-        "finding_id": "fnd-30d0c48d766adab0",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-72deae714f286900",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1484,8 +1484,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-access-role-risk",
-        "finding_id": "fnd-0e95b9be0a7e6fe7",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-2ed329510bbcdd22",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1501,8 +1501,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-force-ssl-admin",
-        "finding_id": "fnd-79c7de2990300836",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-8f047b2cb3506222",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1518,8 +1518,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-cookie-secure",
-        "finding_id": "fnd-03e13ca2878a8c54",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-b1dc93d42d10a2c8",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1535,8 +1535,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-cookie-httponly",
-        "finding_id": "fnd-e892226d1a79766f",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-96c6bc2af4074340",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1552,8 +1552,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-wpconfig-backups",
-        "finding_id": "fnd-36988950d1427edc",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-356fe791a63e33e4",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1569,8 +1569,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-install-php",
-        "finding_id": "fnd-725cf8e0615332ed",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-c629afcbd5b082d3",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1586,8 +1586,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-robots",
-        "finding_id": "fnd-3b39baa61b7f2e3a",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-b5f1d7c35b295d03",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1603,8 +1603,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-files-sitemap",
-        "finding_id": "fnd-66784adf131235ee",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-6316100861f7d4ae",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1620,8 +1620,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-upload-max-size",
-        "finding_id": "fnd-16d8a039c2b68bb7",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-d4c0045f3f997e01",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1637,8 +1637,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-upload-mime",
-        "finding_id": "fnd-384f08876a78efe8",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-764f88f03008eb33",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1654,8 +1654,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-upload-php-exec",
-        "finding_id": "fnd-00bd337d9465d23c",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-ca8ac4c3877f2150",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1671,8 +1671,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-tables",
-        "finding_id": "fnd-b2de3f44f93e42fc",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-58414e8cf099fbfd",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1688,8 +1688,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-engine",
-        "finding_id": "fnd-69fdf2eef7823575",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-fbb583c561a1071e",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1705,8 +1705,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-db-error-log",
-        "finding_id": "fnd-6caba9e0b291ea04",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-c24d1c54b0117517",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1722,8 +1722,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-config-login-rate-limit",
-        "finding_id": "fnd-b3578b984dff6ad3",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-3c61b43b7054ec17",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1739,8 +1739,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-theme-inactive",
-        "finding_id": "fnd-e817da931178839d",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-aa93251a6a5f8729",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       },
       {
@@ -1756,8 +1756,8 @@
         "component": "wordpress",
         "source": "wordpress-connector",
         "check_id": "rpscan-supply-plugin-writable",
-        "finding_id": "fnd-4ecaf54af91dd951",
-        "observed_at": "2026-12-05T21:04:04+00:00",
+        "finding_id": "fnd-a1e4de3cc1869b8d",
+        "observed_at": "2026-12-05T21:20:41+00:00",
         "engine": "wordpress-connector"
       }
     ],
@@ -1770,24 +1770,24 @@
       "DDoS and login-throttling resistance cannot be proven by a handful of requests; those checks stay NOT RUN."
     ]
   },
-  "server_time": "2026-12-05T21:04:48+00:00",
+  "server_time": "2026-12-05T21:21:05+00:00",
   "site": "http://127.0.0.1:18090",
   "summary": {
     "total": 92,
     "status": "completed",
     "mode": "full",
-    "scan_id": "scan-20261205210402-25aaac",
+    "scan_id": "scan-20261205212039-9c244a",
     "summary": {
       "error": 0,
       "fail": 0,
       "not_applicable": 1,
       "not_run": 16,
-      "pass": 48,
-      "warn": 27
+      "pass": 47,
+      "warn": 28
     },
     "severity": {
       "critical": 0,
-      "high": 7,
+      "high": 8,
       "info": 2,
       "low": 10,
       "medium": 8

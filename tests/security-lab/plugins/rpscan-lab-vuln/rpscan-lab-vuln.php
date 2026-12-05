@@ -14,6 +14,8 @@
  *   LAB-DESER-01  admin-ajax `lab_import` unserializes $_POST['payload']
  *   LAB-NONCE-01  admin-ajax `lab_nonce_only` verifies a nonce but never checks
  *                 a capability, so any logged-in user can change the option
+ *   LAB-REST-01   REST route `lab/v1/flag` is registered with __return_true and
+ *                 returns an option value to anonymous callers
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -26,7 +28,24 @@ add_action( 'wp_ajax_lab_ping', 'rpscan_lab_ping' );
 add_action( 'admin_post_lab_set_flag', 'rpscan_lab_set_flag' );
 add_action( 'admin_post_lab_set_note', 'rpscan_lab_set_note' );
 add_action( 'wp_ajax_lab_nonce_only', 'rpscan_lab_nonce_only' );
+add_action( 'rest_api_init', 'rpscan_lab_rest_routes' );
 add_shortcode( 'lab_greet', 'rpscan_lab_greet' );
+
+function rpscan_lab_rest_routes() {
+	register_rest_route(
+		'lab/v1',
+		'/flag',
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => '__return_true',
+			'callback'            => 'rpscan_lab_rest_flag',
+		)
+	);
+}
+
+function rpscan_lab_rest_flag() {
+	return array( 'flag' => (string) get_option( 'rpscan_lab_flag', '' ) );
+}
 
 function rpscan_lab_lookup() {
 	global $wpdb;

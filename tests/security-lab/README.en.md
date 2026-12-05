@@ -95,9 +95,11 @@ measured results.
 | `LAB-DESER-01` | `unserialize($_POST['payload'])` | `lab_import` | B (`rpscan-php-tainted-input-to-unserialize`) |
 | `LAB-CMD-01` | `shell_exec('ping -c 1 ' . $_GET['host'])` | `lab_ping` | B (`rpscan-php-tainted-input-to-command`) |
 | `LAB-NONCE-01` | nonce verified, capability never checked | `lab_nonce_only` | C (`rpscan-access-nonce-only`, evidence `file:line [hook]`) |
+| `LAB-REST-01` | REST route registered with `__return_true` returning an option | `lab/v1/flag` | C (`rpscan-access-rest-open`, anonymous GET → HTTP 200) |
 
 `rpscan-lab-safe` contains a corrected twin of every flaw, including
-`lab_safe_nonce_only`, so the false-positive count can be measured (currently 0).
+`lab_safe_nonce_only` and `lab-safe/v1/flag` (capability-gated; anonymous HTTP
+401), so the false-positive count can be measured (currently 0).
 
 **Never install these fixtures on a real site.** They are not part of the plugin
 package.

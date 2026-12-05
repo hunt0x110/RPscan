@@ -24,8 +24,9 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
 - Check `rpscan-access-nonce-only`: a bounded tokenizer pass over installed
   plugin code finds AJAX/admin-post handlers that verify a nonce, write state and
   never check a capability, and reports `file:line [hook]`.
-- Lab fixture `LAB-NONCE-01` (nonce verified, capability absent) plus its safe
-  twin, so the new check has a positive and a negative case.
+- Lab fixtures `LAB-NONCE-01` (nonce verified, capability absent) and
+  `LAB-REST-01` (anonymous REST route) plus their safe twins, so the nonce-only
+  and REST-authorization checks each have a positive and a negative case.
 
 ### Fixed
 
@@ -39,13 +40,16 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
 - `rpscan-upload-php-exec` no longer claims `critical` severity for a missing
   guard file. It scans uploads for executable files (`FAIL`/high with evidence)
   and otherwise reports a medium, medium-confidence hardening gap.
+- Reloading the dashboard during a scan no longer stops it: the page resumes the
+  stored run through the status endpoint (the no-JS fallback resumes too and
+  records `scan_resumed` in the audit trail).
 - The first nonce-only heuristic flagged admin page callbacks whose capability is
   enforced by the menu (akismet `display_start_page()`); the check is now limited
   to AJAX/admin-post callbacks.
 
 ### Verification (this commit)
 
-- Connector self-test inside real WordPress: **135 assertions, 0 failures**
+- Connector self-test inside real WordPress: **140 assertions, 0 failures**
   (registry ≥60, no duplicate IDs, contract fields, authorization negatives,
   anonymous-dispatch regression, severity honesty, fixture accuracy, escaping).
 - Visible Chrome run of the real admin UI: 26/26 UI checks, progress

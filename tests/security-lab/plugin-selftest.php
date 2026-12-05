@@ -138,7 +138,7 @@ t( 'settings probe agrees with real anonymous HTTP', isset( $settings['status'] 
 
 // Core public routes are public by design and must not be reported as findings.
 $open = isset( $by_id['rpscan-access-rest-open'] ) ? $by_id['rpscan-access-rest-open'] : array();
-t( 'REST open-route check does not flag core routes', isset( $open['status'] ) && 'pass' === $open['status'], isset( $open['evidence'] ) ? $open['evidence'] : 'missing' );
+t( 'REST open-route check flags only the planted route', isset( $open['status'] ) && 'warn' === $open['status'] && false !== strpos( isset( $open['evidence'] ) ? $open['evidence'] : '', '/lab/v1/flag' ), isset( $open['evidence'] ) ? substr( $open['evidence'], 0, 90 ) : 'missing' );
 
 // No warn/fail result may claim critical severity without concrete evidence.
 $soft_critical = array();
@@ -154,6 +154,12 @@ foreach ( $scan['checks'] as $chk ) {
 t( 'no critical result without evidence and confidence', empty( $soft_critical ), $soft_critical ? implode( ',', $soft_critical ) : 'none' );
 t( 'clean lab produced no critical result', 0 === (int) $scan['severity']['critical'], 'critical=' . (int) $scan['severity']['critical'] );
 
+// LAB-REST-01: an anonymous route must be reported, its protected twin must not.
+$open_ev = isset( $open['evidence'] ) ? $open['evidence'] : '';
+t( 'anonymous REST route is reported', false !== strpos( $open_ev, '/lab/v1/flag' ), substr( $open_ev, 0, 90 ) );
+t( 'protected REST twin is not reported', false === strpos( $open_ev, 'lab-safe' ), substr( $open_ev, 0, 90 ) );
+t( 'core REST routes are excluded from the finding', false !== strpos( $open_ev, 'core route(s) are public by design' ), substr( $open_ev, 0, 100 ) );
+
 // Static fixture accuracy: LAB-NONCE-01 must be found, the safe twin must not.
 $nonce = isset( $by_id['rpscan-access-nonce-only'] ) ? $by_id['rpscan-access-nonce-only'] : array();
 $n_ev  = isset( $nonce['evidence'] ) ? $nonce['evidence'] : '';
@@ -166,6 +172,10 @@ $admin_src = (string) file_get_contents( WP_PLUGIN_DIR . '/rpscan-connector/incl
 t( 'dashboard escapes output', substr_count( $admin_src, 'esc_html' ) > 20 && 0 === preg_match( '/echo\s+\$_/', $admin_src ), 'esc_html=' . substr_count( $admin_src, 'esc_html' ) );
 t( 'dashboard verifies nonces on every action', substr_count( $admin_src, 'check_admin_referer(' ) >= 6, 'nonces=' . substr_count( $admin_src, 'check_admin_referer(' ) );
 t( 'dashboard checks capabilities on every action', substr_count( $admin_src, 'current_user_can( self::CAPABILITY )' ) >= 6, 'caps=' . substr_count( $admin_src, 'current_user_can( self::CAPABILITY )' ) );
+
+// A reload or a dropped request must resume a running scan, not start a second one.
+t( 'dashboard resumes a running scan', false !== strpos( $admin_src, 'adopt a scan that is still running' ) && false !== strpos( $admin_src, 'Resuming the scan that is already running' ) );
+t( 'no-JS fallback resumes instead of restarting', false !== strpos( $admin_src, 'scan_resumed' ) );
 
 echo "\n== history + comparison ==\n";
 $hist = RPscan_Scanner::history();

@@ -261,9 +261,11 @@ never run in this session until now.
 | Defect: core routes | fixed | 11/11 “missing permission callback” routes were core public routes; allowlisted, non-core only |
 | Defect: severity honesty | fixed | upload check no longer `critical`/low-confidence; executable files → `FAIL`/high, otherwise `WARN`/medium |
 | New check | added | `rpscan-access-nonce-only` (tokenizer over installed plugins, AJAX/admin-post only) finds `LAB-NONCE-01` at `rpscan-lab-vuln.php:56`, ignores the safe twin and akismet |
-| Check count | 92 | full scan `scan-20261205210402-25aaac`: completed, 92/92, 0 errors, 2 s; pass 48 / warn 27 / fail 0 / not_run 16 / n/a 1; severity 0/7/8/10 |
-| Self-test | **135 PASS / 0 FAIL** | `plugin-selftest.php` in the live WordPress: registry floor, contract fields, history/diff/triage, quick scan, authorization negatives, regression suite |
-| Read-only | PASS | SHA-256 over every site `.php`/`.htaccess` identical before/after a 92-check scan (`6afa7ad9…`) |
+| Check count | 92 | full scan `scan-20261205212039-9c244a`: completed, 92/92, 0 errors, 2 s; pass 47 / warn 28 / fail 0 / not_run 16 / n/a 1; severity 0/8/8/10 |
+| Self-test | **140 PASS / 0 FAIL** | `plugin-selftest.php` in the live WordPress: registry floor, contract fields, history/diff/triage, quick scan, authorization negatives, regression suite |
+| Read-only | PASS | SHA-256 over every site `.php`/`.htaccess` identical before/after a 92-check scan (`0d51d9eb…`) |
+| Resume defect | fixed | a reload during a scan called `start()` again, got `busy` and stopped; the page now resumes via `stepLoop()` and the no-JS path audits `scan_resumed` |
+| REST fixture | added | `LAB-REST-01`: anonymous `/wp-json/lab/v1/flag` → 200 and reported as a non-core route without permission callback; protected twin → 401, not reported |
 | Token leakage | PASS | pairing token absent from A, B, C, C3 and AI reports |
 | Visible UI | PASS | Chrome 158 (isolated profile) drove the real admin: 26/26 checks, live `Running 54 / 92 checks`, 12 screenshots in `artifacts/security-lab/images/connector-0.3.0/` |
 | Visible terminal | PASS | ptyxis window ran `run-visible-tests.sh`: scope, A (6 requests/6 findings), B (44 findings, 7/7 planted, 0 safe-FP), C inventory, C2 fake token → 401, C3 dashboard report, D1 AI status, D2 AI triage |
@@ -271,7 +273,7 @@ never run in this session until now.
 | Regression guards | added | Go: ≥60 checks, single anonymous dispatch, no unproven critical, core allowlist; PHP self-test: fixture accuracy + escaping/capability/nonce counts |
 | Go gate | PASS | `gofmt -l .` empty, `go vet ./...` clean, `go test -count=1 ./...` 23 packages ok |
 | Semgrep fixtures | PASS | `scripts/test_semgrep_rules.sh`, `1/1` per fixture file |
-| Plugin ZIP | PASS | `dist/rpscan-connector-0.3.0.zip`, sha256 `ae251b42…` |
+| Plugin ZIP | PASS | `dist/rpscan-connector-0.3.0.zip`, sha256 `55cd91c4…` |
 | Docs | done | `docs/{en,fa,ru}/connector.md` (18 topics each), README EN/FA connector + limitation sections corrected to measured facts, OWASP matrix wording, lab READMEs with the fixture map |
 | Reports | done | `artifacts/security-lab/final-security-validation.md` §21; `docs/test-results.md` 2026-12-06 gate |
 

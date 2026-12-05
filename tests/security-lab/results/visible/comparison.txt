@@ -1,0 +1,17 @@
+== RPscan 0.3.1 — normal-user Connector flow on Docker lab ==
+A remote  : requests=6 findings=6
+B local   : findings=43
+  planted detected: 6  safe-FP: 0
+C connector: plugin=0.2.1 plugins=7 themes=3
+  checks: debug-enabled=pass, file-edit=warn, xmlrpc=warn, rest-users=warn
+
+Per-fixture detection (rows not multiplied across methods):
+  SQLi         LAB-SQLI-01 expected=local     detected=yes
+  XSS          LAB-XSS-01 expected=local     detected=yes
+  LFI          LAB-LFI-01 expected=local     detected=yes
+  CMDi         LAB-CMD-01 expected=local     detected=yes
+  Deser        LAB-DESER-01 expected=local     detected=yes
+  No capability LAB-AC-01  expected=local     detected=yes
+  Nonce only   LAB-AC-02  expected=none      detected=NO (known FN)
+  WP version   GEN        expected=remote    detected=yes
+  Config checks GEN        expected=connector detected=yes

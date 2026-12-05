@@ -219,3 +219,18 @@ First remaining action: operator enters AI key locally; otherwise push 0.3.1 whe
 - Logs: `tests/security-lab/results/visible/*.log`; window kept open at prompt.
 - Screen capture: BLOCKED on this GNOME Wayland session (GNOME Shell screenshot AccessDenied; x11grab black). No fabricated screenshot produced; live evidence is the open window + logs.
 - AI: BLOCKED (no key).
+
+## Normal-user Connector flow (real UI) — 2026-12-05
+
+| Step | State | Evidence |
+|---|---|---|
+| Chrome admin login | PASS | `labadmin`, wp-login → dashboard |
+| Connector active in Plugins UI | PASS | `08-connector-plugins.png` |
+| Settings page (status/version/audit) | PASS | `10a`/`10c` screenshots |
+| Token via `rpscan connector pair` | PASS | printed once, stored 0600, not shown |
+| Paste + Save in UI | PASS | notice "Pairing token stored as a hash." (`10b`) |
+| Test connection (`connector inventory`) | PASS | exit 0, 7 plugins/3 themes/4 checks, read-only |
+| Token leak | PASS | absent from report |
+| A/B/C comparison | PASS | 6/6 code flaws via local, 6 exposures via remote, inventory+checks via connector |
+| LAB-AC-02 | documented FN | capability present, nonce missing; rule scope is capability-only |
+| UI test-connection button | limitation | plugin has no click-to-test button because only an HMAC is stored; the supported test is `connector inventory` |

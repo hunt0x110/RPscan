@@ -76,3 +76,18 @@ $RPSCAN connector inventory --site "$SITE" --allow-loopback-http \
 
 `scope.lab.yaml` فقط `127.0.0.1`، حداکثر ۴۰ درخواست، حالت passive و بدون متد
 تغییردهنده را مجاز می‌کند. آن را برای هدفی که مجاز به تست آن نیستید گسترش ندهید.
+
+## روند کاربر عادی برای Connector (آنچه واقعاً اجرا شد)
+
+۱. `http://127.0.0.1:18090/wp-admin/` را باز کن و با حساب **فقط‌آزمایشگاهی**
+   `labadmin` (رمز ساختگی `LabPass!2026`) وارد شو. این رمز یک‌بارمصرف است و
+   هرگز روی سایت واقعی استفاده نشود.
+۲. Settings → **RPscan Connector** وضعیت Pairing، Transport و Audit Log را نشان می‌دهد.
+۳. توکن را یک‌بار بساز: `rpscan connector pair --site http://127.0.0.1:18090 --store store.json`.
+۴. توکن را در صفحهٔ تنظیمات (فیلد رمز) وارد کن، گزینهٔ loopback را فعال کن و
+   **Save token** بزن — فقط HMAC ذخیره می‌شود.
+۵. اتصال را آزمایش کن: `rpscan connector inventory --site http://127.0.0.1:18090 --allow-loopback-http --store store.json`.
+   لغو/تعویض توکن از همان صفحه ممکن است.
+
+Connector فقط‌خواندنی است: Inventory (افزونه/پوسته/نسخه) و بررسی‌های پیکربندی.
+تحلیل کد انجام نمی‌دهد؛ برای آن از `audit-local` استفاده کن.

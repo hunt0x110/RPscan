@@ -611,3 +611,45 @@ grim/gnome-screenshot is installed, and `ffmpeg x11grab` yields a black frame
 (108 of 2,582,552 pixels non-black). No screenshot of the terminal was produced
 and none was fabricated; the live evidence is the open window plus its logs.
 Chrome page captures (01–05) remain real tab captures from the same lab.
+
+## 19. Normal-user Connector workflow (real UI)
+
+Ran the actual user flow in the visible Chrome (logged in as the lab-only admin
+`labadmin`), not by writing the DB directly.
+
+| Step | Result | Evidence |
+|---|---|---|
+| Open WordPress in Chrome | PASS | `/vulnerable-greeting/` is the WordPress slug of the "Vulnerable Greeting" page; "RPscan Security Lab" is the site title — no URL/DOM mismatch |
+| Admin login | PASS | `wp-login.php` form → dashboard (`logged_in true`) |
+| Plugins page | PASS | `rpscan-connector/rpscan-connector.php` **active** (screenshot `08-connector-plugins.png`) |
+| Settings page | PASS | Settings → RPscan Connector shows status, transport, version 0.2.1, audit log (`10a-connector-settings-before.png`) |
+| Generate token | PASS | `rpscan connector pair` (token printed once, never shown here; stored 0600) |
+| Paste + Save | PASS | UI notice **“Pairing token stored as a hash.”** (`10b-connector-settings-paired.png`); only HMAC stored |
+| Test connection | PASS | `connector inventory` with the UI-paired token → exit 0, plugin 0.2.1, WordPress 7.1.5, PHP 8.5.4 |
+| Audit activity | PASS | settings page audit table populated (`10c-connector-settings-activity.png`) |
+| Token leakage | PASS | token absent from the inventory report (grep 0) |
+
+Connector scan capability (real): **7 plugins, 3 themes**, config checks
+`debug-enabled=pass`, `file-edit=warn`, `xmlrpc=warn`, `rest-users=warn`,
+**read-only** (`read_only: true`). The connector performs **inventory + config
+checks only** — it does not analyse PHP code; that is a documented method limit.
+
+### A/B/C comparison on the same fixtures
+
+| Fixture | Ground truth | Expected method | Detected | Note |
+|---|---|---|---|---|
+| LAB-SQLI-01 | vulnerable | local | yes (`sql`) | |
+| LAB-XSS-01 | vulnerable | local | yes (`output`) | |
+| LAB-LFI-01 | vulnerable | local | yes (`file-path`) | |
+| LAB-CMD-01 | vulnerable | local | yes (`command`) | |
+| LAB-DESER-01 | vulnerable | local | yes (`unserialize`) | |
+| LAB-AC-01 | vulnerable | local | yes (`access-control`) | no capability check |
+| **LAB-AC-02** | vulnerable (nonce only) | none | **NO — known FN** | handler calls `current_user_can()` but no `check_admin_referer`/nonce; the capability rule only matches *missing capability*, so it correctly does not fire. Gap stays documented, not hidden. |
+| WordPress version / exposures | external | remote | yes (6 findings) | |
+| Config checks + inventory | internal | connector | yes | |
+
+Remote does not see the six code flaws (not passively observable); connector sees
+inventory/config only; only local static finds the code flaws. The same finding is
+not counted as three vulnerabilities.
+
+Screenshots: `08-connector-plugins.png`, `10a/10b/10c-connector-settings*.png`.

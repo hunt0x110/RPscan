@@ -83,3 +83,19 @@ $RPSCAN connector inventory --site "$SITE" --allow-loopback-http \
 `scope.lab.yaml` allows only `127.0.0.1`, `max_requests: 40`, passive-only and
 no state-changing methods. Do not widen it to scan anything you are not
 authorized to test.
+
+## Normal-user connector flow (what was actually run)
+
+1. Open `http://127.0.0.1:18090/wp-admin/` and log in with the **lab-only** admin
+   account `labadmin` (fake password `LabPass!2026`; reset with
+   `wp user update labadmin --user_pass=...`). These credentials are disposable
+   and must never be reused on a real site.
+2. Settings → **RPscan Connector** shows pairing status, transport and the audit log.
+3. Generate a token once: `rpscan connector pair --site http://127.0.0.1:18090 --store store.json`.
+4. Paste the token into the settings page (password field), enable the loopback
+   opt-in, and **Save token** — only an HMAC is stored.
+5. Test the connection: `rpscan connector inventory --site http://127.0.0.1:18090 --allow-loopback-http --store store.json`.
+   Revoke/rotate from the same page at any time.
+
+The connector is read-only: inventory (plugins/themes/versions) and configuration
+checks only. It does **not** do code analysis; use `audit-local` for that.

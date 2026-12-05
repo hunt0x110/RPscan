@@ -1,7 +1,8 @@
 # RPscan security validation — real WordPress lab
 
 **Date:** 2026-12-05 UTC
-**Validated version:** RPscan `0.2.1` (built from this tree; `0.2.0` release assets were the starting point)
+**Validated version:** RPscan `0.2.1`, commit `3e86115…`
+**Release:** <https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1> (`0.2.0` assets untouched)
 **Lab:** real WordPress 7.1.5 on PHP 8.5.4 with the official SQLite drop-in, served by PHP's built-in server on `127.0.0.1:18090` only
 **Status:** `PASS_WITH_LIMITATIONS`
 
@@ -199,3 +200,18 @@ All three were found by running the tool, not by reading it.
 | `…/09-summary.png` | `summarize.py` comparison output |
 
 No screenshot exists for a real AI provider or for Docker-based lab startup, because neither was executed.
+
+## 12. Release verification (v0.2.1)
+
+| Asset | SHA-256 |
+|---|---|
+| `rpscan_0.2.1_linux_amd64` (12,538,018 bytes) | `ec2d371d23b50efb87b22d145335d5bd303c54d38900fff83866730d2fd7f9b5` |
+| `rpscan_0.2.1_linux_amd64.tar.gz` | `0a57e02793ea95256b1059fbb0d30bc07288c637732df254cc7f830009e79356` |
+| `rpscan-connector-0.2.1.zip` | `c4edad8c9de0a72cde67c8975416d820945d94c25591edee7d880dac75a89165` |
+
+After upload, all seven assets were downloaded again from the release URL and
+`sha256sum -c SHA256SUMS` returned `OK`. The downloaded binary was then run
+against the lab: direct scan (2 requests, 3 info findings), connector inventory
+(plugin 0.2.1, 7 plugins, checks `pass/warn/warn/warn`) and the static fixture
+scan (6 vulnerable / 0 safe findings). No CI run exists: the token still lacks
+the `workflow` scope, so the release was published through the API.

@@ -96,7 +96,7 @@ Details: `artifacts/gap-closure-0.2.0.md`.
 | Defect fixes | done | sanitizer modelling (200 → 37 candidates), embedded rule drift test, connector in-process users check |
 | Verification | PASS | gofmt, vet, 135 tests, race, 4/4 Semgrep fixtures, plugin ZIP 0.2.1 |
 | Screenshots | done | `artifacts/security-lab/images/en/01..09` from real runs |
-| Release | pending in this pass | tag/release `v0.2.1` with binary + plugin ZIP + SHA256SUMS |
+| Release | done, verified | tag/release `v0.2.1` (commit `3e86115…`), 7 assets, re-downloaded, `sha256sum -c` OK, released binary re-tested on the lab |
 | AI live provider | `NOT_RUN` | no Ollama/model/credential; guardrails re-run with a loopback fixture |
 | WPVulnerability live | `NOT_RUN` | `context deadline exceeded` (single re-check) |
 

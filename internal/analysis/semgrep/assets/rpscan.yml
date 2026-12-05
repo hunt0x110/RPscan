@@ -42,6 +42,13 @@ rules:
           - pattern: (float) $VALUE
           - pattern: floatval(...)
           - pattern: wp_parse_id_list(...)
+          - pattern: file_get_contents(...)
+          - pattern: readfile(...)
+          - pattern: $FS->get_contents(...)
+          - pattern: shell_exec(...)
+          - pattern: system(...)
+          - pattern: exec(...)
+          - pattern: passthru(...)
 
   - id: rpscan-php-tainted-input-to-sql
     mode: taint
@@ -125,3 +132,96 @@ rules:
               - pattern: $_REQUEST[$KEY]
     pattern-sinks:
       - pattern: unserialize($DATA)
+
+  - id: rpscan-php-tainted-input-to-file-path
+    mode: taint
+    languages: [php]
+    severity: WARNING
+    message: >-
+      User-controlled input may reach a filesystem path sink (path traversal / local file inclusion
+      candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before
+      treating it as exploitable.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-22"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: file_get_contents($PATH, ...)
+      - pattern: file_put_contents($PATH, ...)
+      - pattern: fopen($PATH, ...)
+      - pattern: readfile($PATH)
+      - pattern: include $PATH;
+      - pattern: include_once $PATH;
+      - pattern: require $PATH;
+      - pattern: require_once $PATH;
+      - pattern: unlink($PATH)
+      - pattern: copy($PATH, ...)
+      - pattern: scandir($PATH, ...)
+      - pattern: glob($PATH, ...)
+      - pattern: $WPFS->get_contents($PATH)
+      - pattern: $WPFS->put_contents($PATH, ...)
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: basename(...)
+          - pattern: sanitize_file_name(...)
+          - pattern: intval(...)
+          - pattern: absint(...)
+          - pattern: (int) $VALUE
+          - pattern: validate_file(...)
+
+  - id: rpscan-wp-request-write-without-capability
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Request data is written to WordPress options in a function that never gates the write on
+      current_user_can(). Verify the caller's authorization and nonce handling; a static match is a
+      candidate, not proof of a reachable authorization bypass.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-862"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    patterns:
+      - pattern-inside: |
+          function $F(...) { ... }
+      - pattern-either:
+          - pattern: update_option(...)
+          - pattern: update_site_option(...)
+          - pattern: add_option(...)
+          - pattern: delete_option(...)
+      - pattern-either:
+          - pattern: $_POST[$KEY]
+          - pattern: $_REQUEST[$KEY]
+      - pattern-not-inside: |
+          function $F(...) {
+            ...
+            current_user_can(...);
+            ...
+          }
+      - pattern-not-inside: |
+          function $F(...) {
+            ...
+            if ( ! current_user_can(...) ) { ... }
+            ...
+          }
+      - pattern-not-inside: |
+          function $F(...) {
+            ...
+            if ( current_user_can(...) ) { ... }
+            ...
+          }
+      - pattern-not-inside: |
+          function $F(...) {
+            ...
+            current_user_can_for_blog(...);
+            ...
+          }

@@ -134,7 +134,7 @@ A03 Software Supply Chain Failures
 
 ## انتشار
 
-- نسخهٔ فعلی: [`v0.2.1`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1)
+- نسخهٔ فعلی: [`v0.2.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.2)
 - نسخهٔ پایدار قبلی: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - فایل‌های دانلود: باینری Linux amd64، آرشیو tar.gz، ZIP افزونهٔ وردپرس و `SHA256SUMS`
 

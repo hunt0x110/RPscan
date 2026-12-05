@@ -74,6 +74,28 @@ func Matrix() []Category {
 					},
 				},
 				{
+					ID: "rpscan-wp-request-write-without-capability", Title: "Request-driven option write without a capability check",
+					Status: StatusPartial, Modes: []Mode{ModeStatic}, Engine: "semgrep",
+					RuleIDs:    []string{"rpscan-wp-request-write-without-capability"},
+					Evidence:   []string{"static_analysis"},
+					WhatItSays: "Flags functions that write WordPress options from request data and never gate the write on current_user_can().",
+					Limitations: []string{
+						"Function-level heuristic: it cannot prove the handler is reachable by an unprivileged caller.",
+						"Capability checks written in forms other than a call statement or a simple if-guard are not recognised.",
+						"Missing-nonce-only gaps (capability present, nonce absent) are not reported yet.",
+					},
+				},
+				{
+					ID: "rpscan-php-tainted-input-to-file-path", Title: "Request input reaching a filesystem path",
+					Status: StatusPartial, Modes: []Mode{ModeStatic}, Engine: "semgrep",
+					RuleIDs:    []string{"rpscan-php-tainted-input-to-file-path"},
+					Evidence:   []string{"static_analysis"},
+					WhatItSays: "Flags request data flowing into file reads, writes, includes and directory calls.",
+					Limitations: []string{
+						"Candidate only: canonicalisation and base-directory checks need manual review.",
+					},
+				},
+				{
 					ID: "rpscan-connector-capability-map", Title: "Plugin/theme capability surface",
 					Status: StatusHumanReview, Modes: []Mode{ModeLocal},
 					WhatItSays: "Capability and nonce logic in third-party PHP must be reviewed by a human.",

@@ -5,6 +5,7 @@
 **Release:** <https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1> (`0.2.0` assets untouched)
 **Lab:** real WordPress 7.1.5 on PHP 8.5.4 with the official SQLite drop-in, served by PHP's built-in server on `127.0.0.1:18090` only
 **Status:** `PASS_WITH_LIMITATIONS`
+**Detection update:** `0.2.2` adds path-traversal and access-control rules; re-measured results are in §13.
 
 This file is the reference for the lab run. Other documents point here instead of restating numbers.
 
@@ -215,3 +216,60 @@ against the lab: direct scan (2 requests, 3 info findings), connector inventory
 (plugin 0.2.1, 7 plugins, checks `pass/warn/warn/warn`) and the static fixture
 scan (6 vulnerable / 0 safe findings). No CI run exists: the token still lacks
 the `workflow` scope, so the release was published through the API.
+
+## 13. Detection update — 0.2.2 (path traversal and access control)
+
+Two rules were added and the whole fixture set was re-measured on the same WordPress 7.1.5 tree.
+
+### Rules
+
+| Rule | CWE | Sinks / guards | Status reported |
+|---|---|---|---|
+| `rpscan-php-tainted-input-to-file-path` | CWE-22 | `file_get_contents`, `file_put_contents`, `fopen`, `readfile`, `include`/`require`, `unlink`, `copy`, `scandir`, `glob`, `WP_Filesystem` get/put; `basename`, `sanitize_file_name`, `intval`/`absint`, casts, `validate_file` stop flow | `path_traversal_candidate` |
+| `rpscan-wp-request-write-without-capability` | CWE-862 | option writes from `$_POST`/`$_REQUEST`; a bare `current_user_can()` call or a simple if-guard (`! current_user_can` / `current_user_can`) suppresses the match | `access_control_candidate` |
+
+The output rule now stops at `file_get_contents`/`readfile`/`shell_exec`/`system`/`exec`/`passthru`, so an LFI or command sink is no longer also reported as XSS.
+
+### Lab result after the change
+
+| ID | Flaw | Before (0.2.1) | After (0.2.2) |
+|---|---|---|---|
+| LAB-SQLI-01 | SQL injection | ✅ sql | ✅ sql |
+| LAB-XSS-01 | Reflected XSS | ✅ output | ✅ output |
+| LAB-LFI-01 | Path traversal / LFI | ⚠️ output sink (misclassified) | ✅ **file-path** |
+| LAB-CMD-01 | Command injection | ✅ command (+ duplicate output) | ✅ command (duplicate removed) |
+| LAB-DESER-01 | Unsafe deserialization | ✅ unserialize | ✅ unserialize |
+| LAB-AC-01 | Option write from `$_POST` without capability | ❌ not detected | ✅ **access-control candidate** |
+| LAB-AC-02 | Capability present, nonce absent | ❌ | ❌ known false negative (not modelled) |
+| LAB-SAFE-* | Correct implementations of all seven | 0 findings | 0 findings |
+
+Lab-set metrics: **6/6 injected flaws detected (100%)**, **6/6 in the correct category**, **0 false positives on the safe plugin** (6 safe features). AC-02 remains a deliberate, documented gap.
+
+### Noise on the real WordPress tree (same 7.1.5 source)
+
+| Rules bundle | Total candidates | Core candidates (excl. lab) | Safe-fixture FPs | Lab flaws detected |
+|---|---|---|---|---|
+| 0.2.0 | 200 | 195 | 2 | 4/6 |
+| 0.2.1 | 37 | 31 | 0 | 5/6 |
+| **0.2.2** | **44** | **38** (31 output, 1 SQL, 6 path) | **0** | **6/6** |
+
+The 38 core candidates are all in WordPress core/admin code and remain candidates: 31 output, 1 SQL and 6 path-traversal hits in plugin/theme editor screens that combine capability guards with validated file names the rule cannot see. No core candidate is reported as a confirmed vulnerability.
+
+### Tests actually run for this update
+
+```bash
+bash scripts/test_semgrep_rules.sh                      # 6/6 annotated fixture files pass
+go test -count=1 ./internal/analysis/semgrep/           # annotation-derived + lab fixture tests
+go test -count=1 ./...                                  # full suite
+go test -count=1 -race ./...
+go vet ./...
+```
+
+`TestBundledRulesMatchPositiveAndNegativeFixtures` now derives expectations from the `// ruleid:` / `// ok:` annotations, so a new rule cannot be added without matching fixtures. `TestLabFixturesSeparateVulnerableFromSafe` requires all six rules to fire and the safe plugin to stay clean.
+
+### Remaining detection limits after this update
+
+- Nonce-only gaps are not detected; the rule set needs capability-missing, not nonce-missing.
+- Access-control matching is function-level: it cannot prove handler reachability, and guards written in other shapes (helper functions, ternary, `map_meta_cap` filters) are ignored.
+- Path traversal candidates need human confirmation of canonicalisation and base-directory checks; the rule does not follow `realpath()` + prefix-check patterns.
+- Rules remain taint/heuristic candidates; nothing in this update promotes a candidate to a confirmed finding.

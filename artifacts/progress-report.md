@@ -101,3 +101,16 @@ Details: `artifacts/gap-closure-0.2.0.md`.
 | WPVulnerability live | `NOT_RUN` | `context deadline exceeded` (single re-check) |
 
 Main report: `artifacts/security-lab/final-security-validation.md`.
+
+## Detection update (2026-12-05, 0.2.2)
+
+| Step | State | Evidence |
+|---|---|---|
+| Path traversal / LFI rule | done | `rpscan-php-tainted-input-to-file-path`, CWE-22; 6 safe/unsafe annotated cases |
+| Access-control rule | done | `rpscan-wp-request-write-without-capability`, CWE-862; if/bare guards modelled; nonce-only gap documented |
+| Double reporting | fixed | file/command reads no longer flagged as XSS |
+| Lab measured | 6/6 flaws, correct class, 0 safe FPs | §13 of `artifacts/security-lab/final-security-validation.md` |
+| Core noise | 44 candidates (was 200 in 0.2.0) | same WordPress 7.1.5 tree |
+| Tests | PASS | 6/6 annotated fixture files, Go suite, race, vet |
+| Release | pending | tag/release `v0.2.2` after verification |
+

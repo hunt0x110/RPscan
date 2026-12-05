@@ -2,6 +2,25 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.2.2] - 2026-12-05
+
+### Added
+
+- `rpscan-php-tainted-input-to-file-path` (CWE-22): request data flowing into `file_get_contents`, `file_put_contents`, `fopen`, `readfile`, `include`/`require`, `unlink`, `copy`, `scandir`, `glob` and `WP_Filesystem` get/put contents. `basename()`, `sanitize_file_name()`, `intval()`/`absint()`, integer casts and `validate_file()` stop the flow.
+- `rpscan-wp-request-write-without-capability` (CWE-862): functions that write WordPress options from `$_POST`/`$_REQUEST` and never gate the write on `current_user_can()` (bare call or simple if-guard) are reported as `access_control_candidate`.
+- Request-driven option writes are no longer double-reported as XSS when the tainted value comes back from `file_get_contents`/`readfile`/`shell_exec`/`system`/`exec`/`passthru`.
+
+### Changed
+
+- Lab ground truth now covers six injected flaws and they are all detected: SQLi, XSS, path traversal, command injection, unsafe deserialization and a missing capability check. LFI is reported under its own category instead of an output sink.
+- On a clean WordPress 7.1.5 tree the bundle produces 44 candidates (down from 200 in 0.2.0) and no findings on the safe lab plugin. The 38 core candidates remain taint/heuristic candidates, not findings.
+
+### Known limitations
+
+- Missing-nonce-only gaps (capability present, nonce absent) are not reported: Semgrep OSS cannot correlate two separate statements in the same function without taint over the guard. The lab fixture for this case is recorded as a known false negative.
+- The access-control rule is a function-level heuristic; it cannot prove that a handler is reachable by an unprivileged caller.
+- Six new path-traversal candidates in WordPress admin screens are guarded by capabilities and validated file names, but the rule does not model those guards.
+
 ## [0.2.1] - 2026-12-05
 
 ### Fixed

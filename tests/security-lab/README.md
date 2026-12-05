@@ -27,10 +27,11 @@ The WordPress source, PHP build, database, salts and pairing tokens live in
 |---|---|---|---|
 | LAB-SQLI-01 | `$_GET['name']` concatenated into `$wpdb->get_results()` | vuln plugin | static analysis |
 | LAB-XSS-01 | `$_GET['q']` echoed unescaped in a shortcode | vuln plugin | static analysis |
-| LAB-LFI-01 | `file_get_contents($_GET['file'])` without an allowlist | vuln plugin | static analysis (currently classified as an output sink) |
+| LAB-LFI-01 | `file_get_contents($_GET['file'])` without an allowlist | vuln plugin | static analysis (`path_traversal_candidate`) |
 | LAB-CMD-01 | `shell_exec('ping -c 1 ' . $_GET['host'])` | vuln plugin | static analysis |
 | LAB-DESER-01 | `unserialize($_POST['payload'])` | vuln plugin | static analysis |
-| LAB-AC-01 | `admin_post` handler writes an option with no capability or nonce check | vuln plugin | human review (no rule) |
+| LAB-AC-01 | `admin_post` handler writes `$_POST` into an option with no capability or nonce check | vuln plugin | static analysis (`access_control_candidate`) |
+| LAB-AC-02 | `admin_post` handler checks a capability but verifies no nonce | vuln plugin | **known gap** — no rule, reported as a false negative |
 | LAB-SAFE-* | Safe counterparts of all six | safe plugin | must produce **no** findings |
 
 ## Reproducing the lab

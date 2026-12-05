@@ -47,6 +47,24 @@ var ruleCatalog = map[string]RuleInfo{
 			"Avoid shell invocation; if unavoidable use escapeshellarg()/escapeshellcmd() and a strict allowlist.",
 		},
 	},
+	"rpscan-php-tainted-input-to-file-path": {
+		Category: "path_traversal_candidate",
+		Title:    "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+		CWE:      "CWE-22",
+		Severity: contracts.SeverityHigh,
+		Remediation: []string{
+			"Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names.",
+		},
+	},
+	"rpscan-wp-request-write-without-capability": {
+		Category: "access_control_candidate",
+		Title:    "Request data is written to options without a capability check",
+		CWE:      "CWE-862",
+		Severity: contracts.SeverityHigh,
+		Remediation: []string{
+			"Gate the write with current_user_can() for the required capability and verify a nonce before processing the request.",
+		},
+	},
 	"rpscan-php-tainted-input-to-unserialize": {
 		Category: "unsafe_deserialization_candidate",
 		Title:    "User-controlled input may reach unserialize()",

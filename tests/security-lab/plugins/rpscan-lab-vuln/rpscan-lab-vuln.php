@@ -22,6 +22,7 @@ add_action( 'wp_ajax_lab_read', 'rpscan_lab_read' );
 add_action( 'wp_ajax_lab_import', 'rpscan_lab_import' );
 add_action( 'wp_ajax_lab_ping', 'rpscan_lab_ping' );
 add_action( 'admin_post_lab_set_flag', 'rpscan_lab_set_flag' );
+add_action( 'admin_post_lab_set_note', 'rpscan_lab_set_note' );
 add_shortcode( 'lab_greet', 'rpscan_lab_greet' );
 
 function rpscan_lab_lookup() {
@@ -36,8 +37,16 @@ function rpscan_lab_greet() {
 }
 
 function rpscan_lab_set_flag() {
-	update_option( 'rpscan_lab_flag', 'set' );
+	update_option( 'rpscan_lab_flag', sanitize_text_field( wp_unslash( $_POST['value'] ) ) );
 	wp_safe_redirect( admin_url( 'options-general.php' ) );
+	exit;
+}
+
+function rpscan_lab_set_note() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'forbidden', 403 );
+	}
+	update_option( 'rpscan_lab_note', sanitize_text_field( wp_unslash( $_POST['note'] ) ) );
 	exit;
 }
 

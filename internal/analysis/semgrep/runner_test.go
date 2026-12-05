@@ -2,6 +2,7 @@ package semgrep_test
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -10,6 +11,10 @@ import (
 	"github.com/hunt0x110/rpscan/internal/analysis/semgrep"
 )
 
+// TestBundledRulesMatchPositiveAndNegativeFixtures derives expectations from the
+// annotations inside rules/semgrep/tests: every `// ruleid:` line must produce a
+// finding for that rule and every `// ok:` line must stay clean. The annotations
+// are the ground truth, so adding a rule cannot silently skip coverage.
 func TestBundledRulesMatchPositiveAndNegativeFixtures(t *testing.T) {
 	bin, ok := semgrep.Locate()
 	if !ok {
@@ -19,9 +24,8 @@ func TestBundledRulesMatchPositiveAndNegativeFixtures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	rules := filepath.Join(root, "rpscan.yml")
 	tests := filepath.Join(root, "tests")
-	runner := &semgrep.Runner{Binary: bin, RulesPath: rules}
+	runner := &semgrep.Runner{Binary: bin, RulesPath: filepath.Join(root, "rpscan.yml")}
 	result := runner.Scan(context.Background(), tests)
 	if result.Status != "executed" {
 		t.Fatalf("Semgrep status=%s error=%s", result.Status, result.Error)
@@ -29,24 +33,54 @@ func TestBundledRulesMatchPositiveAndNegativeFixtures(t *testing.T) {
 	if !result.Available || result.Version == "" || result.RulesHash == "" {
 		t.Fatalf("missing provenance: %+v", result)
 	}
-	want := map[string]bool{
-		"rpscan-php-tainted-input-to-output":      false,
-		"rpscan-php-tainted-input-to-sql":         false,
-		"rpscan-php-tainted-input-to-command":     false,
-		"rpscan-php-tainted-input-to-unserialize": false,
-	}
+
+	got := map[string]bool{}
 	for _, finding := range result.Findings {
-		if _, ok := want[finding.RuleID]; ok {
-			want[finding.RuleID] = true
+		got[fmt.Sprintf("%s|%s|%d", finding.RuleID, filepath.Base(finding.Path), finding.StartLine)] = true
+	}
+
+	want := 0
+	entries, err := os.ReadDir(tests)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".php") {
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join(tests, entry.Name()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, line := range strings.Split(string(data), "\n") {
+			lineNo := i + 1
+			trimmed := strings.TrimSpace(line)
+			if strings.HasPrefix(trimmed, "// ruleid:") {
+				rule := strings.TrimSpace(strings.TrimPrefix(trimmed, "// ruleid:"))
+				want++
+				key := fmt.Sprintf("%s|%s|%d", rule, entry.Name(), lineNo+1)
+				if !got[key] {
+					t.Errorf("annotation %s:%d did not produce %s", entry.Name(), lineNo+1, rule)
+				}
+				delete(got, key)
+				continue
+			}
+			if strings.HasPrefix(trimmed, "// ok:") {
+				rule := strings.TrimSpace(strings.TrimPrefix(trimmed, "// ok:"))
+				for key := range got {
+					parts := strings.SplitN(key, "|", 3)
+					if parts[0] == rule && parts[1] == entry.Name() && parts[2] == fmt.Sprint(lineNo+1) {
+						t.Errorf("negative control %s:%d matched %s", entry.Name(), lineNo+1, rule)
+					}
+				}
+			}
 		}
 	}
-	for rule, found := range want {
-		if !found {
-			t.Errorf("rule %s did not match its positive fixture; findings=%+v", rule, result.Findings)
-		}
+	if want == 0 {
+		t.Fatal("no // ruleid: annotations found")
 	}
-	if len(result.Findings) != len(want) {
-		t.Errorf("findings=%d, want %d (negative controls must not match): %+v", len(result.Findings), len(want), result.Findings)
+	for key := range got {
+		t.Errorf("unexpected finding without an annotation: %s", key)
 	}
 }
 

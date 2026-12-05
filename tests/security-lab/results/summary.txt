@@ -15,15 +15,17 @@ plugins=7 themes=3
   check rpscan-wp-rest-users             warn
 
 == static analysis ==
-findings total=37
+findings total=44
   rpscan-php-tainted-input-to-command      1
-  rpscan-php-tainted-input-to-output       33
+  rpscan-php-tainted-input-to-file-path    7
+  rpscan-php-tainted-input-to-output       32
   rpscan-php-tainted-input-to-sql          2
   rpscan-php-tainted-input-to-unserialize  1
+  rpscan-wp-request-write-without-capability 1
 vulnerable fixture findings=6 safe fixture findings=0
   vuln rpscan-php-tainted-input-to-command      rpscan-lab-vuln
+  vuln rpscan-php-tainted-input-to-file-path    rpscan-lab-vuln
   vuln rpscan-php-tainted-input-to-sql          rpscan-lab-vuln
-  vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
-  vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
+  vuln rpscan-wp-request-write-without-capability rpscan-lab-vuln
   vuln rpscan-php-tainted-input-to-output       rpscan-lab-vuln
   vuln rpscan-php-tainted-input-to-unserialize  rpscan-lab-vuln

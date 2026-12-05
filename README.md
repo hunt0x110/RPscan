@@ -136,7 +136,7 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 
 ## Release
 
-- Current release: [`v0.2.1`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1)
+- Current release: [`v0.2.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.2)
 - Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 
@@ -153,8 +153,8 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - Semgrep rules cover four taint patterns, not the whole injection space.
 - The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
 - AI output is machine-generated prose. It is never treated as a finding.
-- Static candidates are taint over-approximations: on a clean WordPress 7.1.5 tree the 0.2.1 rules produced 31 unverified candidates, and the bundled rules cover four patterns only. Path traversal and access-control logic are not detected by rules.
-- A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
+- Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.2.2 rules produced 38 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; nonce-only gaps and most access-control logic are not.
+- A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis, while the static rules detected all six as candidates. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
 - No live AI provider and no live WordPress installation were exercised in the release environment: both paths are covered by loopback fixtures and static checks only, and are recorded as `NOT_RUN` in [`docs/test-results.md`](docs/test-results.md).
 
 ## Responsible use

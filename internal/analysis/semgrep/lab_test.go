@@ -60,12 +60,15 @@ func TestLabFixturesSeparateVulnerableFromSafe(t *testing.T) {
 		"rpscan-php-tainted-input-to-sql",
 		"rpscan-php-tainted-input-to-output",
 		"rpscan-php-tainted-input-to-unserialize",
+		"rpscan-php-tainted-input-to-command",
+		"rpscan-php-tainted-input-to-file-path",
+		"rpscan-wp-request-write-without-capability",
 	} {
 		if rules[want] == 0 {
 			t.Errorf("vulnerable fixture did not trigger %s (rules seen: %v)", want, rules)
 		}
 	}
-	if vuln < 3 {
-		t.Fatalf("vulnerable fixture produced %d findings, want at least 3", vuln)
+	if vuln < 5 {
+		t.Fatalf("vulnerable fixture produced %d findings, want at least 5", vuln)
 	}
 }

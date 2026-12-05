@@ -443,7 +443,7 @@ Measured on that lab:
 
 - direct scanning detected the WordPress version, the public REST index and missing headers, but **none** of the six injected code flaws;
 - the connector returned the full plugin/theme inventory and four configuration checks, with working pairing, revocation, rate limiting and audit;
-- static analysis flagged 5 of 6 flaws (4 with the correct class; the file read is reported as an output sink and the missing capability check is not covered) and produced **zero** findings on the safe counterpart;
+- 0.2.2 static analysis flags 6 of 6 flaws in the correct category (including path traversal and a missing capability check) and produces **zero** findings on the safe counterpart;
 - modelling WordPress sanitizers cut candidates on a clean WordPress tree from 200 to 37, and removed both false positives on the safe plugin.
 
 The lab also found three real defects, fixed in 0.2.1: missing sanitizer modelling in the rules, a drifted embedded rule bundle, and a connector check that called the site over HTTP and always reported `unknown`.

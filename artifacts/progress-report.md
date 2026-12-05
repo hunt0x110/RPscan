@@ -192,3 +192,19 @@ Vulnerable/safe proof: two pages created in WP; vulnerable shortcode echoes `<b>
 First remaining action: AI provider test once the operator supplies a key securely (or confirm not needed); otherwise push the new lab/docs commit.
 
 Screenshots (visible Chrome, real): `artifacts/security-lab/screenshots/01..07,09,14`. 01–05 are live tab captures; 06/07/09/14 render the real captured JSON (no terminal emulator available). AI handoff: operator must place a key securely (e.g. `read -s` into a 600 file) — see final message; AI stays BLOCKED until then.
+
+## Live E2E + determinism fix (0.3.1 work)
+
+| Step | State | Evidence |
+|---|---|---|
+| Docker lab live | PASS | container Up (healthy), WP 7.1.5/PHP 8.5.4, HTTP 200 |
+| Remote scan (no plugin/AI) | PASS | 399–690 ms, 6 req, 6 findings, live progress lines |
+| Local static (no plugin/AI) | PASS | 43 findings, 6/6 flaws, 0 safe-FP, ~48 s |
+| Connector (no AI) | PASS | 7 plugins/3 themes/4 checks, read-only; invalid token → 401 exit 3 |
+| Determinism bug | FIXED | 40/42/43 → `-j 1` → 43/43/43; `runner_args_test.go` asserts `-j 1` |
+| Regression | PASS | gofmt/vet clean; `go test` 23 pkg; `-race` 23 pkg; build 0.3.1 |
+| Screenshots refreshed | PASS | `screenshots/06,07,09,14,02` from live JSON/Chrome |
+| AI | BLOCKED | no key; DeepSeek reachable (401); secure `read -s` handoff |
+| Push / release 0.3.1 | BLOCKED | no GitHub credential; v0.3.0 stays published |
+
+First remaining action: operator enters AI key locally; otherwise push 0.3.1 when a credential is available.

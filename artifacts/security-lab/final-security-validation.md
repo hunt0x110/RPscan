@@ -522,3 +522,69 @@ nonce-only gap LAB-AC-02 remains a documented false negative.
 Regression: gofmt clean, `go vet` clean, `go test ./...` 23 packages ok, build ok
 (`artifacts/security-lab/regression-tests.log`). No Go code changed, so no new
 release is warranted; `v0.3.0` remains the released version.
+
+## 17. Live end-to-end run + determinism fix (0.3.1 work)
+
+Re-verified the running lab and re-ran every path with the real binary, visibly.
+
+### Live environment (verified now, not from stored JSON)
+
+| Check | Result |
+|---|---|
+| Docker container | PASS — `security-lab-web-1` **Up (healthy)**, `127.0.0.1:18090->80/tcp` |
+| WordPress served | PASS — `curl /` → HTTP 200, `<title>RPscan Security Lab</title>` |
+| Versions (live) | WordPress 7.1.5, PHP 8.5.4 (connector + wp-cli) |
+| Fixtures installed in container | PASS — `rpscan-lab-vuln`, `rpscan-lab-safe`, `rpscan-lab-nometa`, `rpscan-connector` present |
+| Connector active | PASS — plugin 0.2.1, inventory round trip |
+| AI connected | NOT_RUN — no key supplied |
+
+### Path A — Remote scan (no connector, no AI)
+`rpscan scan ... --offline` → **399–690 ms**, **6 requests**, **6 findings**
+(REST users, missing headers, version disclosure, readme, REST index, xmlrpc).
+Real progress lines (`requesting target root page`, `probing …`, `fingerprinting …`)
+and engine coverage (`wp-fingerprint`, `wp-inventory`, `passive-checks`) shown live.
+
+### Path B — Local static (no connector, no AI)
+`rpscan audit-local --path runtime/wordpress` → **43 findings in ~48 s**:
+6/6 planted flaws in the correct class, **0** on the safe twin, 37 core candidates
+(30 output, 6 path, 1 SQL).
+
+### Path C — Connector (no AI)
+Inventory: plugin 0.2.1, WordPress 7.1.5, PHP 8.5.4, **7 plugins, 3 themes**,
+checks `pass/warn/warn/warn`, **read-only**. Negative: 32+ char invalid token →
+**HTTP 401**, CLI exit 3 (`the site rejected the token`); the bad token is not
+written to results.
+
+### Real defect found and fixed: non-reproducible static results
+
+The 0.3.0 released binary returned **40 / 42 / 43** findings on the same tree
+between runs. Root cause: Semgrep's default **parallel jobs** let a complex
+file's taint analysis be skipped under load (`wp-admin/widgets-form.php:281,305`
+and `wp-admin/includes/plugin-install.php:866`). `--timeout 0
+--timeout-threshold 0` alone did not fix it. Adding **`-j 1`** made three
+consecutive audits identical at **43**. Regression test
+`runner_args_test.go` now asserts `-j 1`; `CHANGELOG` records it under `0.3.1`.
+
+### Regression after the change
+
+`gofmt` clean · `go vet` clean · `go test ./...` 23 packages ok ·
+`go test -race ./...` 23 packages ok · `go build` → `RPscan 0.3.1`.
+
+### Screenshots (visible Chrome, live)
+
+`01` lab, `02` vulnerable (marker renders bold), `03` safe, `04` REST users,
+`05` public readme (live tab captures); `06/07/09/14` render the **current live
+JSON** in the same Chrome (no terminal emulator is installed, so CLI evidence is
+shown by rendering the real report JSON — no fabricated data).
+
+### AI
+
+`BLOCKED`: `rpscan ai status` = disabled; `https://api.deepseek.com` reachable
+(HTTP 401 = auth required). Key must be entered locally with `read -s` and stored
+`0600`; not requested or recorded here.
+
+### Release
+
+Version bumped to **0.3.1** locally (fix + changelog). Push/tag/release is
+**BLOCKED**: no GitHub credential in this session (previously pasted tokens were
+revoked per instruction); `v0.3.0` remains the published release.

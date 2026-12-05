@@ -2,6 +2,18 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.3.1] - 2026-12-05
+
+### Fixed
+
+- Static audits are now reproducible. Semgrep's default parallel jobs (`-j 7`)
+  let a complex file's taint analysis be skipped under load, so the same tree
+  returned 40, 42 or 43 findings between runs (`wp-admin/widgets-form.php`,
+  `wp-admin/includes/plugin-install.php`). The runner now forces `-j 1` in
+  addition to the existing `--timeout 0 --timeout-threshold 0`; three
+  consecutive audits return an identical 43 findings. Locked by
+  `internal/analysis/semgrep/runner_args_test.go`.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

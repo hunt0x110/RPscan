@@ -213,7 +213,9 @@ const maxScannedFiles = 20000
 // semgrepArgs builds the Semgrep command line. Timeouts are disabled on
 // purpose: Semgrep's defaults (--timeout 5s, --timeout-threshold 3) make a
 // complex file time out and get skipped under load, so the same tree yields
-// different findings run to run. The parent context still bounds total runtime.
+// different findings run to run. Parallel jobs (default -j) also let a complex
+// file's taint analysis get skipped under load, so we force a single job. The
+// parent context still bounds total runtime.
 func semgrepArgs(rules string, targets []string) []string {
 	args := []string{
 		"--json",
@@ -222,6 +224,7 @@ func semgrepArgs(rules string, targets []string) []string {
 		"--disable-version-check",
 		"--timeout", "0",
 		"--timeout-threshold", "0",
+		"-j", "1",
 		"--config", rules,
 		"--no-git-ignore",
 	}

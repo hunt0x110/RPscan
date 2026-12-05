@@ -22,6 +22,9 @@ func TestSemgrepArgsDisableTimeouts(t *testing.T) {
 	if !hasPair("--timeout-threshold", "0") {
 		t.Fatalf("missing --timeout-threshold 0 in %v", args)
 	}
+	if !hasPair("-j", "1") {
+		t.Fatalf("missing -j 1 (deterministic single job) in %v", args)
+	}
 	// Targets must survive to the end of the argument list.
 	if args[len(args)-2] != "a.php" || args[len(args)-1] != "b.php" {
 		t.Fatalf("targets not preserved: %v", args)

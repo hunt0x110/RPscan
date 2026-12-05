@@ -1,0 +1,2005 @@
+{
+  "schema_version": "1.0.0",
+  "scan": {
+    "id": "scan-a8c3107fb7a2979fb1104050930a176c",
+    "started_at": "2026-12-05T16:27:25.962775043Z",
+    "finished_at": "2026-12-05T16:27:55.148542449Z",
+    "mode": "local-audit",
+    "status": "complete",
+    "target": {
+      "kind": "local",
+      "local_root_label": "wordpress"
+    }
+  },
+  "tool": {
+    "name": "rpscan",
+    "version": "0.3.0"
+  },
+  "summary": {
+    "requests_to_target": 0,
+    "components": 10,
+    "findings": 43,
+    "findings_by_status": {
+      "potentially_vulnerable": 43
+    },
+    "findings_by_severity": {
+      "high": 11,
+      "medium": 32
+    }
+  },
+  "coverage": [
+    {
+      "engine": "local-inventory",
+      "version": "1.0.0",
+      "status": "executed",
+      "findings": 0,
+      "details": {
+        "has_wpconfig": true,
+        "php_files": 1563,
+        "plugin_dirs": 6,
+        "symlink_skips": 0,
+        "theme_dirs": 3,
+        "total_files": 3841
+      }
+    },
+    {
+      "engine": "semgrep-local",
+      "version": "1.184.0",
+      "status": "executed",
+      "findings": 43,
+      "details": {
+        "php_files": 1563,
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_version": "1.184.0"
+      }
+    },
+    {
+      "engine": "file-integrity",
+      "version": "1.0.0",
+      "status": "skipped",
+      "findings": 0,
+      "details": {
+        "reason": "requires --allow-provider-network and a detected core version"
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp-0001",
+      "type": "wordpress_core",
+      "name": "WordPress",
+      "version": "7.1.5",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_version_php",
+      "installed_state": "confirmed_installed",
+      "active_state": "active",
+      "evidence_ids": [
+        "ev-0001"
+      ]
+    },
+    {
+      "id": "cmp-0002",
+      "type": "plugin",
+      "slug": "akismet",
+      "name": "Akismet Anti-spam: Spam Protection",
+      "version": "5.7.2",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0002"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0003",
+      "type": "plugin",
+      "slug": "rpscan-connector",
+      "name": "RPscan Connector",
+      "version": "0.2.1",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0003"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0004",
+      "type": "plugin",
+      "slug": "rpscan-lab-nometa",
+      "name": "RPscan Lab No Metadata",
+      "version_confidence": "unknown",
+      "version_evidence_kind": "directory_present",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0004"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0005",
+      "type": "plugin",
+      "slug": "rpscan-lab-safe",
+      "name": "RPscan Lab Safe",
+      "version": "1.0.1",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0005"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0006",
+      "type": "plugin",
+      "slug": "rpscan-lab-vuln",
+      "name": "RPscan Lab Vulnerable",
+      "version": "1.0.0",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0006"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0007",
+      "type": "plugin",
+      "slug": "sqlite-database-integration",
+      "name": "SQLite Database Integration",
+      "version": "3.1.3",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0007"
+      ],
+      "limitations": [
+        "plugin directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0008",
+      "type": "theme",
+      "slug": "twentytwentyfive",
+      "name": "Twenty Twenty-Five",
+      "version": "1.5",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0008"
+      ],
+      "limitations": [
+        "theme directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0009",
+      "type": "theme",
+      "slug": "twentytwentyfour",
+      "name": "Twenty Twenty-Four",
+      "version": "1.6",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0009"
+      ],
+      "limitations": [
+        "theme directory exists on disk; activation was not determined"
+      ]
+    },
+    {
+      "id": "cmp-0010",
+      "type": "theme",
+      "slug": "twentytwentythree",
+      "name": "Twenty Twenty-Three",
+      "version": "1.7",
+      "version_confidence": "high",
+      "version_evidence_kind": "local_metadata",
+      "installed_state": "confirmed_installed",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0010"
+      ],
+      "limitations": [
+        "theme directory exists on disk; activation was not determined"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-0001",
+      "kind": "local_file_hash",
+      "source": "wp-includes/version.php",
+      "observed_at": "2026-12-05T16:27:25.975765595Z",
+      "method": "local file read",
+      "excerpt": "wp_version = 7.1.5",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0002",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/akismet/akismet.php",
+      "observed_at": "2026-12-05T16:27:25.975918993Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: Akismet Anti-spam: Spam Protection\nVersion: 5.7.2",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0003",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/rpscan-connector/rpscan-connector.php",
+      "observed_at": "2026-12-05T16:27:25.976012518Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: RPscan Connector\nVersion: 0.2.1",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0004",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/rpscan-lab-nometa/rpscan-lab-nometa.php",
+      "observed_at": "2026-12-05T16:27:25.976084219Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: RPscan Lab No Metadata",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0005",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/rpscan-lab-safe/rpscan-lab-safe.php",
+      "observed_at": "2026-12-05T16:27:25.976153529Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: RPscan Lab Safe\nVersion: 1.0.1",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0006",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:25.976271553Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: RPscan Lab Vulnerable\nVersion: 1.0.0",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0007",
+      "kind": "component_observation",
+      "source": "wp-content/plugins/sqlite-database-integration/load.php",
+      "observed_at": "2026-12-05T16:27:25.976961471Z",
+      "method": "local plugin header read",
+      "excerpt": "plugin metadata: SQLite Database Integration\nVersion: 3.1.3",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0008",
+      "kind": "component_observation",
+      "source": "wp-content/themes/twentytwentyfive/style.css",
+      "observed_at": "2026-12-05T16:27:25.977059261Z",
+      "method": "local theme header read",
+      "excerpt": "theme metadata: Twenty Twenty-Five\nVersion: 1.5",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0009",
+      "kind": "component_observation",
+      "source": "wp-content/themes/twentytwentyfour/style.css",
+      "observed_at": "2026-12-05T16:27:25.977125562Z",
+      "method": "local theme header read",
+      "excerpt": "theme metadata: Twenty Twenty-Four\nVersion: 1.6",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0010",
+      "kind": "component_observation",
+      "source": "wp-content/themes/twentytwentythree/style.css",
+      "observed_at": "2026-12-05T16:27:25.977188912Z",
+      "method": "local theme header read",
+      "excerpt": "theme metadata: Twenty Twenty-Three\nVersion: 1.7",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0011",
+      "kind": "static_analysis",
+      "source": "wp-admin/admin.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/admin.php:296\n\t\t\tinclude WPMU_PLUGIN_DIR . \"/$plugin_page\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0012",
+      "kind": "static_analysis",
+      "source": "wp-admin/admin.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/admin.php:298\n\t\t\tinclude WP_PLUGIN_DIR . \"/$plugin_page\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0013",
+      "kind": "static_analysis",
+      "source": "wp-admin/async-upload.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/async-upload.php:175\n\techo apply_filters( \"async_upload_{$type}\", $id );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0014",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/ajax-actions.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/ajax-actions.php:176\n\techo implode( \"\\n\", $results );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0015",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/ajax-actions.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/ajax-actions.php:2479\n\t\techo \"deleted:$widget_id\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0016",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/ajax-actions.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/ajax-actions.php:3999\n\techo $parsed;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0017",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:623\n\techo \"<div id='{$_tab}-title' class='{$_with_banner}'><div class='vignette'></div><h2>{$api->name}</h2></div>\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0018",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:656\n\t\t\t\t<li><strong><?php _e( 'Version:' ); ?></strong> <?php echo $api->version; ?></li>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0019",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:658\n\t\t\t\t<li><strong><?php _e( 'Author:' ); ?></strong> <?php echo links_add_target( $api->author, '_blank' ); ?></li>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0020",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:675\n\t\t\t\t<li><strong><?php _e( 'Compatible up to:' ); ?></strong> <?php echo $api->tested; ?></li>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0021",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:766\n\t\t\t\t\t\t\t<span class=\"counter-bar\" style=\"width: <?php echo 92 * $_rating; ?>px;\"></span>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0022",
+      "kind": "static_analysis",
+      "source": "wp-admin/includes/plugin-install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/includes/plugin-install.php:866\n\t\techo $content;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0023",
+      "kind": "static_analysis",
+      "source": "wp-admin/install.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/install.php:460\n\t\t\t<p><?php echo $result['password_message']; ?></p>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0024",
+      "kind": "static_analysis",
+      "source": "wp-admin/load-scripts.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/load-scripts.php:76\necho $out;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0025",
+      "kind": "static_analysis",
+      "source": "wp-admin/load-styles.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/load-styles.php:101\necho $out;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0026",
+      "kind": "static_analysis",
+      "source": "wp-admin/network/sites.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/network/sites.php:424\n<?php echo $msg; ?>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0027",
+      "kind": "static_analysis",
+      "source": "wp-admin/network/themes.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/network/themes.php:96\n\t\t\techo \"<iframe src='$url' style='width: 100%; height:100%; min-height:850px;'></iframe>\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0028",
+      "kind": "static_analysis",
+      "source": "wp-admin/network/themes.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/network/themes.php:162\n\t\t\t\t\t\techo '<li>' . sprintf(\n\t\t\t\t\t\t\t/* translators: 1: Theme name, 2: Theme author. */\n\t\t\t\t\t\t\t_x( '%1$s by %2$s', 'theme' ),\n\t\t\t\t\t\t\t'<strong>' . $theme->display( 'Name' ) . '</strong>',",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0029",
+      "kind": "static_analysis",
+      "source": "wp-admin/plugin-editor.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/plugin-editor.php:176\n\t$content = file_get_contents( $real_file );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0030",
+      "kind": "static_analysis",
+      "source": "wp-admin/plugins.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/plugins.php:171\n\t\t\techo \"<iframe src='$url' style='width: 100%; height:100%; min-height:850px;'></iframe>\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0031",
+      "kind": "static_analysis",
+      "source": "wp-admin/setup-config.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/setup-config.php:207\n<p class=\"step\"><a href=\"<?php echo $step_1; ?>\" class=\"button button-large\"><?php _e( 'Let&#8217;s go!' ); ?></a></p>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0032",
+      "kind": "static_analysis",
+      "source": "wp-admin/setup-config.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/setup-config.php:338\n\t\t$wpdb->query( \"SELECT $prefix\" );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0033",
+      "kind": "static_analysis",
+      "source": "wp-admin/setup-config.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/setup-config.php:444\n<textarea id=\"wp-config\" cols=\"98\" rows=\"15\" class=\"code\" readonly=\"readonly\" aria-describedby=\"wp-config-description\"><?php echo $config_text; ?></textarea>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0034",
+      "kind": "static_analysis",
+      "source": "wp-admin/setup-config.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/setup-config.php:446\n<p class=\"step\"><a href=\"<?php echo $install; ?>\" class=\"button button-large\"><?php _e( 'Run the installation' ); ?></a></p>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0035",
+      "kind": "static_analysis",
+      "source": "wp-admin/setup-config.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/setup-config.php:511\n<p class=\"step\"><a href=\"<?php echo $install; ?>\" class=\"button button-large\"><?php _e( 'Run the installation' ); ?></a></p>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0036",
+      "kind": "static_analysis",
+      "source": "wp-admin/theme-editor.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/theme-editor.php:166\n\t$f       = fopen( $file, 'r' );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0037",
+      "kind": "static_analysis",
+      "source": "wp-admin/theme-editor.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/theme-editor.php:362\n\t\t\t<textarea cols=\"70\" rows=\"30\" name=\"newcontent\" id=\"newcontent\" aria-describedby=\"editor-keyboard-trap-help-1 editor-keyboard-trap-help-2 editor-keyboard-trap-help-3 editor-keyboard-trap-help-4\"><?php echo $content; ?></textarea>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0038",
+      "kind": "static_analysis",
+      "source": "wp-admin/update-core.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/update-core.php:1215\n\t\t<iframe src=\"<?php echo $url; ?>\" style=\"width: 100%; height: 100%; min-height: 750px;\" frameborder=\"0\" title=\"<?php esc_attr_e( 'Update progress' ); ?>\"></iframe>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0039",
+      "kind": "static_analysis",
+      "source": "wp-admin/update-core.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/update-core.php:1256\n\t\t<iframe src=\"<?php echo $url; ?>\" style=\"width: 100%; height: 100%; min-height: 750px;\" frameborder=\"0\" title=\"<?php esc_attr_e( 'Update progress' ); ?>\"></iframe>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0040",
+      "kind": "static_analysis",
+      "source": "wp-admin/update.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/update.php:101\n\t\t\tinclude WP_PLUGIN_DIR . '/' . $plugin;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0041",
+      "kind": "static_analysis",
+      "source": "wp-admin/widgets-form.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/widgets-form.php:281\n\t<div class=\"editwidget\"<?php echo $width; ?>>",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0042",
+      "kind": "static_analysis",
+      "source": "wp-admin/widgets-form.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-admin/widgets-form.php:305\n\t\techo \"\\t\\t<tr><td><label><input type='radio' name='sidebar' value='\" . esc_attr( $sidebar_name ) . \"'\" .\n\t\t\tchecked( $sidebar_name, $sidebar, false ) . \" /> $sidebar_data[name]</label></td><td>\";",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0043",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:31\n\t$rows = $wpdb->get_results( \"SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name = '\" . $name . \"'\" );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0044",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:36\n\techo '<div class=\"lab-greet\">Hello ' . $_GET['q'] . '</div>';",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0045",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:40\n\tupdate_option( 'rpscan_lab_flag', sanitize_text_field( wp_unslash( $_POST['value'] ) ) );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0046",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:55\n\techo file_get_contents( $path );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0047",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:61\n\techo shell_exec( 'ping -c 1 ' . $host );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0048",
+      "kind": "static_analysis",
+      "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:66\n\t$data = unserialize( $_POST['payload'] );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0049",
+      "kind": "static_analysis",
+      "source": "wp-includes/blocks/legacy-widget.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-includes/blocks/legacy-widget.php:142\n\t\t\t\techo $block->render( $_GET['legacy-widget-preview'] );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0050",
+      "kind": "static_analysis",
+      "source": "wp-includes/functions.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-includes/functions.php:4224\n\techo '/**/' . $jsonp_callback . '(' . $result . ')';",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0051",
+      "kind": "static_analysis",
+      "source": "wp-includes/ms-files.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-includes/ms-files.php:99\nreadfile( $file );",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0052",
+      "kind": "static_analysis",
+      "source": "wp-includes/rest-api/class-wp-rest-server.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-includes/rest-api/class-wp-rest-server.php:565\n\t\t\t\techo '/**/' . $jsonp_callback . '(' . $result . ')';",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    },
+    {
+      "id": "ev-0053",
+      "kind": "static_analysis",
+      "source": "wp-links-opml.php",
+      "observed_at": "2026-12-05T16:27:55.141457122Z",
+      "method": "semgrep 1.184.0",
+      "excerpt": "wp-links-opml.php:86\n\t\t\t\t\t\t\t\techo $bookmark->link_updated;",
+      "redaction_applied": true,
+      "limitations": [
+        "static rule match only; data flow was not validated against runtime behavior"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd-f940c4a77613c83f87813d534ec36bf8",
+      "fingerprint": "c2147370e5681f3b75fdc539ee495341f551cab621263576afaa2f5b700f6862",
+      "rule_id": "rpscan-php-tainted-input-to-command",
+      "title": "User-controlled input may reach a command execution sink",
+      "category": "command_injection_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0047"
+      ],
+      "description": "rpscan-php-tainted-input-to-command matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:61. Potential user-controlled input reaches an operating-system command execution function. Review data flow and avoid shell interpolation. This is a candidate, not proof of exploitation. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Avoid shell invocation; if unavoidable use escapeshellarg()/escapeshellcmd() and a strict allowlist."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148243898Z",
+      "metadata": {
+        "cwe": "CWE-78",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:61",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "ERROR"
+      }
+    },
+    {
+      "id": "fnd-5951e03ba83ab32cafd754fad46dac89",
+      "fingerprint": "1827adb568db8361fb0a08146ff65fa37618710aafba4ece5bf36e130fcd68a4",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0011"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-admin/admin.php:296. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.146810229Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-admin/admin.php:296",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-a12c2ef7946d1a585a43574a958c7a59",
+      "fingerprint": "54655b56d38fafb747130b3c961d6644aae8e4685e805217af6308c32893a431",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0012"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-admin/admin.php:298. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.146852314Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-admin/admin.php:298",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-487b8b1c463f170e7f4c0df6851054dd",
+      "fingerprint": "a603ed2e5e8386ac588c6660c837ee1c15a729a7707dd29bb131be304339fefe",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0029"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-admin/plugin-editor.php:176. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147534566Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-admin/plugin-editor.php:176",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-c665dd96b796f5c21c6c5636b9327236",
+      "fingerprint": "3c548f8703c758d0ea7c88b667eb780fe3515cc3d944bca18f94907495413b49",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0036"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-admin/theme-editor.php:166. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147790443Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-admin/theme-editor.php:166",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-4f6460130229933b0675a77c6a90c503",
+      "fingerprint": "95cc987b1d4973458a83642735da85163b9da79b87a00ac91a8bc45a46eb03a9",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0040"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-admin/update.php:101. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147971411Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-admin/update.php:101",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-c9ec1e7028628663ce33b4e65d7a9550",
+      "fingerprint": "f413c39f60f65d14441261b458645cd43ef7b273704a21ed71607b65d1e1a2be",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0046"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:55. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148200897Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:55",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-1dccc7b9a5059b012670ad216765f214",
+      "fingerprint": "080a150fab4e6d6280062da22c65b451d33996c09d48858343e6afd6f7806605",
+      "rule_id": "rpscan-php-tainted-input-to-file-path",
+      "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
+      "category": "path_traversal_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0051"
+      ],
+      "description": "rpscan-php-tainted-input-to-file-path matched at wp-includes/ms-files.php:99. User-controlled input may reach a filesystem path sink (path traversal / local file inclusion candidate). Confirm canonicalisation, an allowlist and a base-directory prefix check before treating it as exploitable. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148404215Z",
+      "metadata": {
+        "cwe": "CWE-22",
+        "location": "wp-includes/ms-files.php:99",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-ed22fa86e230c65d0bd921e1307d519d",
+      "fingerprint": "257e2bc60b4752d5204e89f4f837f01f00e809cfba987ed3aa2f03af54881007",
+      "rule_id": "rpscan-php-tainted-input-to-sql",
+      "title": "User-controlled input may reach a SQL sink (SQLi candidate)",
+      "category": "sql_injection_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0032"
+      ],
+      "description": "rpscan-php-tainted-input-to-sql matched at wp-admin/setup-config.php:338. Potential user-controlled input reaches a SQL query sink. Review query construction and parameterization; dynamic identifiers need separate validation. This is a candidate, not proof of SQL injection. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Use $wpdb->prepare() with placeholders for values; validate and allowlist identifiers that cannot be parameterized."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147636395Z",
+      "metadata": {
+        "cwe": "CWE-89",
+        "location": "wp-admin/setup-config.php:338",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-e7c8c8470f9d814f3a15fc93632752be",
+      "fingerprint": "1a1f2db700a4da8368aec1a0147b4f0fca71d1a47bef890780c4feadac1be991",
+      "rule_id": "rpscan-php-tainted-input-to-sql",
+      "title": "User-controlled input may reach a SQL sink (SQLi candidate)",
+      "category": "sql_injection_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0043"
+      ],
+      "description": "rpscan-php-tainted-input-to-sql matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:31. Potential user-controlled input reaches a SQL query sink. Review query construction and parameterization; dynamic identifiers need separate validation. This is a candidate, not proof of SQL injection. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Use $wpdb->prepare() with placeholders for values; validate and allowlist identifiers that cannot be parameterized."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148071635Z",
+      "metadata": {
+        "cwe": "CWE-89",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:31",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-3c7cc503aa8ec3b5a4e2057a0403a860",
+      "fingerprint": "e1fdec1f92862de816d9e05d7d1ae2791fa32dd07242f98600aea086519d53bb",
+      "rule_id": "rpscan-wp-request-write-without-capability",
+      "title": "Request data is written to options without a capability check",
+      "category": "access_control_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "high",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0045"
+      ],
+      "description": "rpscan-wp-request-write-without-capability matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:40. Request data is written to WordPress options in a function that never gates the write on current_user_can(). Verify the caller's authorization and nonce handling; a static match is a candidate, not proof of a reachable authorization bypass. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Gate the write with current_user_can() for the required capability and verify a nonce before processing the request."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.1481577Z",
+      "metadata": {
+        "cwe": "CWE-862",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:40",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-1ba7a05a4c10a0329c017b575c767f11",
+      "fingerprint": "c41d0b59fe5bfb61777ee7e7a5c23b0cc69c3e5214c35a6fb2653092c8d4e113",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0013"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/async-upload.php:175. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.146885806Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/async-upload.php:175",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-b9f19c4f79b9a225fa2c97ac73afc861",
+      "fingerprint": "d468c3632517dfbc12de243c14d0ed40bb559307b4e021b3e495d7b49c67e526",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0014"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/ajax-actions.php:176. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.146933054Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/ajax-actions.php:176",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-9f9420b3050cd92dda7801c5c86b60a0",
+      "fingerprint": "f08dde855ed9df22efa76f27a560d5b19d7f7f6e77fbea9ac16014edd3009e53",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0015"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/ajax-actions.php:2479. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14696956Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/ajax-actions.php:2479",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-3efc332473d03e92306b196db4efcc94",
+      "fingerprint": "8511968b5df6395b05683cf9788d0cae338442d62ef2120a3f4325ddd473cd06",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0016"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/ajax-actions.php:3999. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147009263Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/ajax-actions.php:3999",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-b5c6a5a0a30f8363cb4c36fa2b37e88d",
+      "fingerprint": "a039cc0a20856081fd2280b24d8e7e4f99e3a66c2a4c21f07d61924f65a7a36c",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0017"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:623. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147079159Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:623",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-e9c2481bd829308e057795dd5ac3f59d",
+      "fingerprint": "5167876e74e964018a3b1535e7972164b9ea2d6af429a6c402cdf96886af7d96",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0018"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:656. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147115393Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:656",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-1da09754a86131365aaf35867655b0de",
+      "fingerprint": "d51d87b8a4ea281e61efc7745e0414b55abdf88cdc0c909363fcbc04ccca65a7",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0019"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:658. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14715192Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:658",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-efb81c697211a6abc55e7a4df57c2e99",
+      "fingerprint": "737d54c7f451cc0e4e8e616601ca2cf4fb5b004e7787c01973f360f374a6b68e",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0020"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:675. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147188266Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:675",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-918112ecf530b6bd40a20954b82d88ff",
+      "fingerprint": "18f7716cad8cf6a597a9a736a1b4c483eb155faabdb8f0b6afd1603c92eb2951",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0021"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:766. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14722575Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:766",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-0ba70a22516e3236ad9c0625e8cc8aa3",
+      "fingerprint": "8a41b505db75d82ed1c92aa6f0d235261f2cb7619725e4a6fb771f94037f9634",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0022"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/includes/plugin-install.php:866. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147262916Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/includes/plugin-install.php:866",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-1b9f0b38342a2b290d0e14a9f9a2738b",
+      "fingerprint": "f008901bc42640d08de3a1e2fc9a7f595117c4dc88ff947f1be891863f200644",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0023"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/install.php:460. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14729938Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/install.php:460",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-fc4d17d1ad2ab9c9212d05eebaf0f4da",
+      "fingerprint": "5f0fb23d0a51e56f6004804f412070405ee209e93053dab5d9c4acee4fb117c0",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0024"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/load-scripts.php:76. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14736404Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/load-scripts.php:76",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-7ed0405307fc5680ce3f3073ba69f035",
+      "fingerprint": "d97a6166744d5594ee118f4854735a8ccfc7be3b6c88da7979d3eb971e9caa5b",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0025"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/load-styles.php:101. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147399189Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/load-styles.php:101",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-7cabd318cc9457f8b98fb27e60f481d4",
+      "fingerprint": "78c725e177e01c090b6a44c02ca78bf2208c05b3d4d53db23b24ab7ff85fe759",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0026"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/network/sites.php:424. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147432719Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/network/sites.php:424",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-d218185ff5ca808544ac6364e17c8080",
+      "fingerprint": "6626892a8c97918e606cecdacdfb0e31bf83280d7ac332eeac3e98d450fd7c03",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0027"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/network/themes.php:96. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147466199Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/network/themes.php:96",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-c3a375bb2b9f3387f2e11f0c192dbe3f",
+      "fingerprint": "d49c683d61b1e0b2d5af184ebbc328c7bbf2822ee1b596ff16c628d94d53b9ad",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0028"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/network/themes.php:162. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147500234Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/network/themes.php:162",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-4db794505b89d96777229d98bfed8ed6",
+      "fingerprint": "e7a1f11986676012f76f59fce43b7222a511bb1a987de316f264e7bce76d65f3",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0030"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/plugins.php:171. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147569612Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/plugins.php:171",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-e57b3d09f52a141a0317fde930f78a05",
+      "fingerprint": "f0f202c69cc899df65e25efa32e33198edaee82426d6767f68c2135c9f849502",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0031"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/setup-config.php:207. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147602154Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/setup-config.php:207",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-f74f088dbd0285f0b71e2fdaa3a0195f",
+      "fingerprint": "9a1aca9a97a0d5af38ed42bcc9654aad92fe13d086184b222f770d6c7ae44ca5",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0033"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/setup-config.php:444. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147669642Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/setup-config.php:444",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-0b7a96f2c3263467f5b141df2d5dba79",
+      "fingerprint": "e2158950fc49e1bd0daf472188418e278176b73c6faf732279b5f4026632790f",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0034"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/setup-config.php:446. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147704175Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/setup-config.php:446",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-4632fdee2c6f3d8531eb8792c870697f",
+      "fingerprint": "2f076e7aa0b6bd04aadd67456121b7f2544b5cd531219c88d722bcb32dd9be8d",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0035"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/setup-config.php:511. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147738144Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/setup-config.php:511",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-0b730ea7db2bcb7ae47acb98317effea",
+      "fingerprint": "bf61cc9039cadfd6ec29c9b1795737d108b56c0043831bab17af3ee89650e91b",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0037"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/theme-editor.php:362. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14786336Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/theme-editor.php:362",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-ef5228be514707fe2b92819e13345a21",
+      "fingerprint": "1b0ed81d453464aad2328d2103185cf2ee71b1dd247b9c52e21e01691945d75b",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0038"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/update-core.php:1215. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147902546Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/update-core.php:1215",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-0d540d58e62b5de94f519863d2e12a86",
+      "fingerprint": "255f27affc4821a2e00ed66126f35e72039d284f7b849ea61bcec7fdc5a704cb",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0039"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/update-core.php:1256. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.147936321Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/update-core.php:1256",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-985b23094682774752d01de30529d829",
+      "fingerprint": "30cca1d97e5b9521c7429f8d9438c8c71d7286a1942ca45c68cd68e90f8873f4",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0041"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/widgets-form.php:281. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148003468Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/widgets-form.php:281",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-48494cd6e8c62181cc8f2044b5bba0d9",
+      "fingerprint": "551ac28d9043b8b2a027943cdcbbd6a748a23ef1ee3ee95b1f0bace61f0d2061",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0042"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-admin/widgets-form.php:305. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148037293Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-admin/widgets-form.php:305",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-ac04bf7bd0343641c49e622f1fe89bb9",
+      "fingerprint": "29e6bbefeb7d8da0d02bc94354db499c9bdb1ba8c55a4fbae213bb683dcf2792",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0044"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:36. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148114345Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:36",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-5e071d2a0585946d6a9cab872c253023",
+      "fingerprint": "69c0d69a40fd07ac781bf1548ba76ea02327a11be3bbd474c8b4c8b180b67189",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0049"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-includes/blocks/legacy-widget.php:142. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148333079Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-includes/blocks/legacy-widget.php:142",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-72eda8e5b3c9174204856ad269744799",
+      "fingerprint": "f8bc25b46438051abd173d6c387ddd195d18ae653c73716e73552fd3c28a3d32",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0050"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-includes/functions.php:4224. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148370723Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-includes/functions.php:4224",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-f50867b82ac76bc5a249147fe47e4001",
+      "fingerprint": "35e2043b9142f0054e656b98137bee42df69bf5993bfd5eb7fdc590083ae6b82",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0052"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-includes/rest-api/class-wp-rest-server.php:565. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148448605Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-includes/rest-api/class-wp-rest-server.php:565",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-ce2fedd9b0cdbc1a42b35b44a4a5b788",
+      "fingerprint": "487e8d94b279276366c5d44c32d57db10cfc7f4153af7c4c9aeddb6c3a716880",
+      "rule_id": "rpscan-php-tainted-input-to-output",
+      "title": "User-controlled input may reach an output sink (XSS candidate)",
+      "category": "xss_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0053"
+      ],
+      "description": "rpscan-php-tainted-input-to-output matched at wp-links-opml.php:86. Potential user-controlled input reaches an output sink. Review the exact output context and ensure context-appropriate escaping. This is a candidate, not proof of exploitable XSS. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Escape output at the point of rendering with the context-appropriate WordPress function (esc_html, esc_attr, wp_kses_post)."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.14849181Z",
+      "metadata": {
+        "cwe": "CWE-79",
+        "location": "wp-links-opml.php:86",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    },
+    {
+      "id": "fnd-116b4295f7869263c297c33df8baa7e7",
+      "fingerprint": "ac1c0467643528362dcf36d67eb770394544d9bc412f8ffbbd264ec0b3d8fa06",
+      "rule_id": "rpscan-php-tainted-input-to-unserialize",
+      "title": "User-controlled input may reach unserialize()",
+      "category": "unsafe_deserialization_candidate",
+      "status": "potentially_vulnerable",
+      "severity": "medium",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0048"
+      ],
+      "description": "rpscan-php-tainted-input-to-unserialize matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:66. Potential user-controlled input reaches unserialize(). Verify the data trust boundary, permitted classes and reachable gadget behavior. This is a candidate, not proof of object injection. This is a candidate requiring manual review, not a confirmed vulnerability.",
+      "remediation": [
+        "Use JSON or another data-only format, or pass ['allowed_classes' => false] and validate the trust boundary."
+      ],
+      "limitations": [
+        "static rule match only; runtime exploitability and sink context were not validated"
+      ],
+      "first_seen_at": "2026-12-05T16:27:55.148286838Z",
+      "metadata": {
+        "cwe": "CWE-502",
+        "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:66",
+        "rules_hash": "6cad76bc2cb184bd86b0d2b666248866163a05a36b18c22be32f76dae4bce4ff",
+        "semgrep_severity": "WARNING"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -470,3 +470,47 @@ Release blocker history: two fine-grained PATs were valid but read-only
 (`contents=write` denied: `git push` 403, Git Data API 403). A classic `repo`
 token enabled the push and API release. Tokens were pasted in chat and must be
 revoked/rotated by the operator.
+
+## 16. Docker lab + visible Chrome run (resumed session 3)
+
+The lab now runs as a **real Docker container**, not only local PHP.
+
+| Item | Value |
+|---|---|
+| Base | official Ubuntu 26.04 rootfs imported into Docker (`rpscan/ubuntu-base:26.04`) — Docker Hub auth is 403, so no image pull |
+| Image | `rpscan/wordpress-lab:26.04` (built offline via `tests/security-lab/Dockerfile`) |
+| Runtime | PHP 8.5.4 CLI + pdo_sqlite, WordPress 7.1.5 |
+| Container | `security-lab-web-1`, `Up (healthy)`, published only on `127.0.0.1:18090` |
+| DB | SQLite drop-in (MariaDB/MySQL images unavailable: registry 403) — documented, not a silent swap |
+| Healthcheck | `curl -fsS http://127.0.0.1/` every 15 s; status `healthy` |
+| Evidence | `artifacts/security-lab/docker-lab-evidence.txt` |
+
+### Visible browser (Chrome, not headless)
+
+Chrome 158 was opened in a separate profile (existing windows left untouched).
+Real screenshots were captured from the visible Chrome tab over the DevTools
+Protocol (`tests/security-lab/scripts/cdp-screenshot.mjs`), not fabricated:
+
+| Screenshot | Shows |
+|---|---|
+| `01-docker-lab-running.png` | WordPress lab home served by the Docker container |
+| `02-chrome-vulnerable-wordpress.png` | `[lab_greet]` reflects `<b>RPSCAN_XSS_MARKER</b>` — rendered **bold** (XSS executes) |
+| `03-chrome-safe-wordpress.png` | safe twin sanitizes the same input — plain text |
+| `04-rest-users-exposed.png` | anonymous `/wp-json/wp/v2/users` returns user records |
+| `05-public-readme.png` | public `readme.html` advertises the version |
+
+### Paths on the Docker lab
+
+| Path | Result |
+|---|---|
+| A direct (no plugin) | 6 requests → 6 exposure findings (`results/docker-direct-scan.json`) |
+| B local static | 43 total, 6/6 planted flaws correct class, 0 safe-FP, 37 core (`results/docker-local-audit.json`) |
+| C connector | plugin 0.2.1, 7 plugins, 3 themes, checks pass/warn/warn/warn, read-only, no token in output (`results/docker-connector-inventory.json`) |
+| D/E AI | `BLOCKED` — no API key supplied; no connection attempted |
+
+Labelled metrics unchanged: TP 6, FP 0, FN 0 for rule-covered flaws; known
+nonce-only gap LAB-AC-02 remains a documented false negative.
+
+Regression: gofmt clean, `go vet` clean, `go test ./...` 23 packages ok, build ok
+(`artifacts/security-lab/regression-tests.log`). No Go code changed, so no new
+release is warranted; `v0.3.0` remains the released version.

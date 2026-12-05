@@ -1,0 +1,21 @@
+== RPscan 0.3.0 — Docker lab (WordPress 7.1.5 / PHP 8.5.4) ==
+A direct: requests=6 findings=6
+    rpscan-rest-users-public low high
+    rpscan-config-missing-security-headers info high
+    rpscan-config-version-disclosure info high
+    rpscan-readme-public info high
+    rpscan-rest-api-public info high
+    rpscan-xmlrpc-public info medium
+B local: total=43 lab_vuln=6 safe_FP=0 core=37
+    rpscan-php-tainted-input-to-command @ rpscan-lab-vuln/rpscan-lab-vuln.php:61
+    rpscan-php-tainted-input-to-file-path @ rpscan-lab-vuln/rpscan-lab-vuln.php:55
+    rpscan-php-tainted-input-to-sql @ rpscan-lab-vuln/rpscan-lab-vuln.php:31
+    rpscan-wp-request-write-without-capability @ rpscan-lab-vuln/rpscan-lab-vuln.php:40
+    rpscan-php-tainted-input-to-output @ rpscan-lab-vuln/rpscan-lab-vuln.php:36
+    rpscan-php-tainted-input-to-unserialize @ rpscan-lab-vuln/rpscan-lab-vuln.php:66
+C connector: plugin=0.2.1 wp=7.1.5 php=8.5.4 plugins=7 themes=3 checks=4
+    rpscan-wp-debug-enabled pass
+    rpscan-wp-file-edit warn
+    rpscan-wp-xmlrpc warn
+    rpscan-wp-rest-users warn
+TP=6 FP=0 FN=0 (rule-covered) | known FN: LAB-AC-02 nonce-only

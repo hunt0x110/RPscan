@@ -1,0 +1,157 @@
+{
+  "checks": {
+    "generated_at": "2026-12-05T16:27:55+00:00",
+    "checks": [
+      {
+        "id": "rpscan-wp-debug-enabled",
+        "category": "misconfiguration",
+        "status": "pass",
+        "title": "WP_DEBUG state",
+        "evidence": "WP_DEBUG is not enabled",
+        "confidence": "high"
+      },
+      {
+        "id": "rpscan-wp-file-edit",
+        "category": "misconfiguration",
+        "status": "warn",
+        "title": "Built-in plugin/theme editor",
+        "evidence": "DISALLOW_FILE_EDIT is not set, so the admin editor is available",
+        "remediation": "Set DISALLOW_FILE_EDIT to true in wp-config.php.",
+        "confidence": "high"
+      },
+      {
+        "id": "rpscan-wp-xmlrpc",
+        "category": "misconfiguration",
+        "status": "warn",
+        "title": "XML-RPC availability",
+        "evidence": "xmlrpc_enabled filter resolves to true",
+        "remediation": "Disable XML-RPC if no integration needs it, or restrict it at the edge.",
+        "confidence": "medium"
+      },
+      {
+        "id": "rpscan-wp-rest-users",
+        "category": "authentication",
+        "status": "warn",
+        "title": "REST user enumeration",
+        "evidence": "anonymous in-process GET /wp/v2/users returned 200 with user records",
+        "remediation": "Restrict /wp-json/wp/v2/users for anonymous users if author enumeration is not required.",
+        "confidence": "high"
+      }
+    ],
+    "limitations": [
+      "These are configuration observations, not vulnerability confirmations.",
+      "A passing check does not prove the site is safe; other layers were not examined.",
+      "REST user enumeration is evaluated by an in-process anonymous dispatch of /wp/v2/users; server-level rules outside WordPress are not visible."
+    ]
+  },
+  "fetched_at": "2026-12-05T16:27:55.266075768Z",
+  "inventory": {
+    "wordpress_version": "7.1.5",
+    "php_version": "8.5.4",
+    "server": "PHP/8.5.4 (Development Server)",
+    "plugins": [
+      {
+        "type": "plugin",
+        "slug": "akismet",
+        "name": "Akismet Anti-spam: Spam Protection",
+        "version": "5.7.2",
+        "active": false,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "hello",
+        "name": "Hello Dolly",
+        "version": "1.7.2",
+        "active": false,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "rpscan-connector",
+        "name": "RPscan Connector",
+        "version": "0.2.1",
+        "active": true,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "rpscan-lab-nometa",
+        "name": "RPscan Lab No Metadata",
+        "version": "",
+        "active": false,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "rpscan-lab-safe",
+        "name": "RPscan Lab Safe",
+        "version": "1.0.1",
+        "active": true,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "rpscan-lab-vuln",
+        "name": "RPscan Lab Vulnerable",
+        "version": "1.0.0",
+        "active": true,
+        "update_available": false
+      },
+      {
+        "type": "plugin",
+        "slug": "sqlite-database-integration",
+        "name": "SQLite Database Integration",
+        "version": "3.1.3",
+        "active": false,
+        "update_available": false
+      }
+    ],
+    "themes": [
+      {
+        "type": "theme",
+        "slug": "twentytwentyfive",
+        "name": "Twenty Twenty-Five",
+        "version": "1.5",
+        "active": true,
+        "update_available": false
+      },
+      {
+        "type": "theme",
+        "slug": "twentytwentyfour",
+        "name": "Twenty Twenty-Four",
+        "version": "1.6",
+        "active": false,
+        "update_available": false
+      },
+      {
+        "type": "theme",
+        "slug": "twentytwentythree",
+        "name": "Twenty Twenty-Three",
+        "version": "1.7",
+        "active": false,
+        "update_available": false
+      }
+    ],
+    "generated_at": "2026-12-05T16:27:55+00:00",
+    "limitations": [
+      "Inventory is what WordPress reports about itself; files are not read.",
+      "Plugin versions are only as accurate as plugin headers.",
+      "Premium and custom components have no directory metadata to compare against."
+    ]
+  },
+  "limitations": [
+    "Inventory reflects what the WordPress installation reports about itself; server-side files are not read remotely.",
+    "Remote code analysis still requires the source on this machine and `rpscan audit-local`.",
+    "The connector performs read-only requests; it cannot change site files or settings."
+  ],
+  "plugin": {
+    "plugin_version": "0.2.1",
+    "wordpress_version": "7.1.5",
+    "php_version": "8.5.4",
+    "site_url": "http://127.0.0.1:18090",
+    "read_only": true,
+    "server_time": "2026-12-05T16:27:55+00:00"
+  },
+  "site": "http://127.0.0.1:18090"
+}

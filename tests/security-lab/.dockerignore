@@ -1,0 +1,8 @@
+.build/
+results/
+screenshots/
+images/
+plugins/
+debs/
+*.log
+*.pid

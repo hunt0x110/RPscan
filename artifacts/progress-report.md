@@ -171,3 +171,22 @@ Release (DONE, verified): a classic PAT with `repo`/`workflow` scope enabled the
 Earlier read-only token attempts (kept as history): fine-grained PATs were valid but lacked `contents=write` (`git push` 403, Git Data API 403); a classic `repo` token resolved it.
 
 Security: the tokens were pasted in chat and must be revoked/rotated by the operator.
+
+## Docker lab + visible UI (Chrome) — resumed session 3
+
+| Phase | State | Evidence |
+|---|---|---|
+| Docker WordPress lab | PASS | real container `rpscan/wordpress-lab:26.04` (built offline from imported official Ubuntu 26.04 base) — `Up (healthy)`, `127.0.0.1:18090->80/tcp`; `artifacts/security-lab/docker-lab-evidence.txt` |
+| DB | limitation | SQLite drop-in; MariaDB/MySQL images could not be pulled (Docker Hub auth/registry 403) |
+| Chrome visible | PASS | Chrome 158 opened in a separate profile; vulnerable + safe pages loaded |
+| Screenshots (Chrome, real) | PASS | `01-docker-lab-running`, `02-chrome-vulnerable-wordpress`, `03-chrome-safe-wordpress`, `04-rest-users-exposed`, `05-public-readme` under `artifacts/security-lab/screenshots/` |
+| Path A direct | PASS | 6 requests, 6 exposure findings (`results/docker-direct-scan.json`) |
+| Path B local | PASS | 43 total; 6/6 planted flaws correct class; 0 safe-FP; 37 core (`results/docker-local-audit.json`) |
+| Path C connector | PASS | plugin 0.2.1, WP 7.1.5, PHP 8.5.4; 7 plugins, 3 themes; checks pass/warn/warn/warn; no token in output (`results/docker-connector-inventory.json`) |
+| Regression | PASS | gofmt clean, vet clean, `go test ./...` 23 pkgs ok, build ok (`artifacts/security-lab/regression-tests.log`) |
+| AI | BLOCKED | no key supplied; connection not attempted, nothing fabricated |
+| Push of new docs | BLOCKED | no GitHub credential in this session (exposed tokens were revoked per instruction) |
+
+Vulnerable/safe proof: two pages created in WP; vulnerable shortcode echoes `<b>RPSCAN_XSS_MARKER</b>` (renders bold), safe counterpart sanitizes it (plain text). Both captured in Chrome.
+
+First remaining action: AI provider test once the operator supplies a key securely (or confirm not needed); otherwise push the new lab/docs commit.

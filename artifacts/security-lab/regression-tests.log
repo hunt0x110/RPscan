@@ -1,0 +1,9 @@
+# RPscan regression — Sat Dec  5 04:43:11 PM UTC 2026
+## gofmt
+(empty above = clean)
+## go vet
+vet: clean
+## go test
+packages ok: 23
+## go build
+RPscan 0.3.0

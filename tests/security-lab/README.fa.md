@@ -27,11 +27,32 @@ scripts/start-lab.sh            # شروع روی 127.0.0.1:18090
 scripts/stop-lab.sh             # توقف
 ```
 
-## مسیر Docker (اینجا اجرا نشد)
+## مسیر Docker (اینجا واقعاً اجرا شد)
 
-`docker-compose.yml` همان آزمایشگاه را با `mariadb` + `wordpress` و
-healthcheck و محدودیت منابع توصیف می‌کند؛ اما به‌دلیل خطای 403 رجیستری در این
-محیط اجرا نشد.
+`docker-compose.yml` یک کانتینر واقعی و فقط-loopback می‌سازد، از **rootfs رسمی
+Ubuntu 26.04** که به‌صورت محلی import شده (`rpscan/ubuntu-base:26.04`) و آرشیو
+Ubuntu. هیچ Image از Docker Hub کشیده نمی‌شود (auth آن اینجا 403 می‌دهد).
+PHP 8.5 و drop-in SQLite سایت WordPress 7.1.5 را روی `127.0.0.1:18090` سرویس
+می‌دهند، همراه با healthcheck و محدودیت منابع.
+
+```bash
+# یک‌بار: import کردن rootfs رسمی (اگر موجود نیست)
+curl -sSL -o /tmp/ubuntu-base-26.04.tar.gz \
+  http://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04-base-amd64.tar.gz
+docker import /tmp/ubuntu-base-26.04.tar.gz rpscan/ubuntu-base:26.04
+
+docker compose up -d --build    # ساخت rpscan/wordpress-lab:26.04 و اجرا
+docker compose ps               # انتظار: Up (healthy)
+docker compose down             # توقف؛ با -v حجم‌ها هم پاک می‌شوند
+```
+
+MariaDB/MySQL استفاده نشده: Imageهای آن‌ها قابل دریافت نیستند (رجیستری 403)،
+پس WordPress از drop-in SQLite داخلی استفاده می‌کند. این یک جایگزینی مستند است،
+نه تغییر پنهانی.
+
+صفحه‌های نمونهٔ آسیب‌پذیر و سالم با WP-CLI ساخته می‌شوند (هر دو افزونهٔ آزمایشگاه
+فعال‌اند؛ `[lab_greet]` ورودی را بازتاب می‌دهد و `[lab_safe_greet]` آن را پاک‌سازی
+می‌کند).
 
 ## اجرای سه مسیر تشخیص
 

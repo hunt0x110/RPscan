@@ -1,0 +1,15 @@
+# Docker lab evidence (Sat Dec  5 04:44:27 PM UTC 2026)
+## docker compose ps
+NAME                 IMAGE                        COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+security-lab-web-1   rpscan/wordpress-lab:26.04   "php8.5 -S 0.0.0.0:8…"   web       28 minutes ago   Up 28 minutes (healthy)   127.0.0.1:18090->80/tcp
+## image
+sha256:e0ef203df96d5e881662ab9273d555bd978a73547ecf1d3314639da368cb0f19 [rpscan/wordpress-lab:26.04]
+## health
+healthy
+## curl
+root HTTP 200
+readme HTTP 200
+xmlrpc HTTP 405
+## base
+VERSION_ID="26.04"
+ID=ubuntu

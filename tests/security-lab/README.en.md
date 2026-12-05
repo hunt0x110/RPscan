@@ -31,17 +31,31 @@ scripts/stop-lab.sh             # stops it
 (`readme.html`, `xmlrpc.php`) are served correctly while everything else is
 routed to WordPress.
 
-## Reference Docker path (not run here)
+## Docker path (executed here)
 
-`docker-compose.yml` mirrors the same loopback-only lab with `mariadb` +
-`wordpress:php8.3-apache`, healthchecks and resource limits. It is provided for
-users whose registry access works; it was **not executed** in this environment
-because image pulls return 403.
+`docker-compose.yml` builds a real loopback-only WordPress container from a
+locally imported **official Ubuntu 26.04 base** (`rpscan/ubuntu-base:26.04`) plus
+the Ubuntu archive. No Docker Hub image is pulled (its auth endpoint returns 403
+here). PHP 8.5 + the SQLite drop-in serve WordPress 7.1.5 on
+`127.0.0.1:18090`, with a healthcheck and resource limits.
 
 ```bash
-docker compose up -d      # only if you can pull the images
-docker compose down -v    # removes disposable volumes
+# one-time: import the official base rootfs (if not already present)
+curl -sSL -o /tmp/ubuntu-base-26.04.tar.gz \
+  http://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04-base-amd64.tar.gz
+docker import /tmp/ubuntu-base-26.04.tar.gz rpscan/ubuntu-base:26.04
+
+docker compose up -d --build    # builds rpscan/wordpress-lab:26.04 and starts it
+docker compose ps               # expect: Up (healthy)
+docker compose down             # stop; add -v to remove volumes
 ```
+
+MariaDB/MySQL is **not** used: those images cannot be pulled (registry 403), so
+WordPress uses the bundled SQLite drop-in. This is a documented substitution,
+not a silent swap.
+
+The vulnerable and safe demo pages are created with WP-CLI (both lab plugins are
+activated; `[lab_greet]` reflects input, `[lab_safe_greet]` sanitizes it).
 
 ## Run the three detection paths
 

@@ -208,3 +208,14 @@ Screenshots (visible Chrome, real): `artifacts/security-lab/screenshots/01..07,0
 | Push / release 0.3.1 | BLOCKED | no GitHub credential; v0.3.0 stays published |
 
 First remaining action: operator enters AI key locally; otherwise push 0.3.1 when a credential is available.
+
+## Visible window run (ptyxis) — 2026-12-05
+
+- Opened a real graphical terminal (ptyxis, new window, title `RPscan — LIVE SECURITY TEST`) and ran `tests/security-lab/run-visible-tests.sh` inside it (no --quiet, no headless).
+- A remote (no plugin/AI): 6 requests, 6 findings → `results/visible-A-remote.json`.
+- B local static (no AI): 43 findings, 6/6 flaws, 0 safe-FP → `results/visible-B-local.json`.
+- C connector (no AI): plugin 0.2.1, 7 plugins, 3 themes, checks → `results/visible-C-connector.json`.
+- C2 invalid token: HTTP 401 (window log).
+- Logs: `tests/security-lab/results/visible/*.log`; window kept open at prompt.
+- Screen capture: BLOCKED on this GNOME Wayland session (GNOME Shell screenshot AccessDenied; x11grab black). No fabricated screenshot produced; live evidence is the open window + logs.
+- AI: BLOCKED (no key).

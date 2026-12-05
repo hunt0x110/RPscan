@@ -588,3 +588,26 @@ shown by rendering the real report JSON — no fabricated data).
 Version bumped to **0.3.1** locally (fix + changelog). Push/tag/release is
 **BLOCKED**: no GitHub credential in this session (previously pasted tokens were
 revoked per instruction); `v0.3.0` remains the published release.
+
+## 18. Visible terminal run (ptyxis)
+
+A graphical terminal (ptyxis) was opened as a **new visible window** titled
+`RPscan — LIVE SECURITY TEST` and `tests/security-lab/run-visible-tests.sh` ran
+the real binary inside it (no `--quiet`, no `--headless`):
+
+| Step | Command | Result |
+|---|---|---|
+| A | `rpscan scan --url http://127.0.0.1:18090/ --scope scope.lab.yaml --offline` | 6 requests, 6 findings |
+| B | `rpscan audit-local --path runtime/wordpress` | 43 findings, 6/6 planted flaws, 0 safe-FP |
+| C | `rpscan connector inventory --allow-loopback-http` | plugin 0.2.1, 7 plugins, 3 themes, checks |
+| C2 | connector with 40-char invalid token | HTTP 401 (rejected) |
+
+New artifacts: `results/visible-A-remote.json`, `visible-B-local.json`,
+`visible-C-connector.json`, and `results/visible/*.log`. The window was left open.
+
+Screen capture of the terminal is **BLOCKED** in this environment: the session is
+GNOME **Wayland**, `org.gnome.Shell.Screenshot` returns AccessDenied, no
+grim/gnome-screenshot is installed, and `ffmpeg x11grab` yields a black frame
+(108 of 2,582,552 pixels non-black). No screenshot of the terminal was produced
+and none was fabricated; the live evidence is the open window plus its logs.
+Chrome page captures (01–05) remain real tab captures from the same lab.

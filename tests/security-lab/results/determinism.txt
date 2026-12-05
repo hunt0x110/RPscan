@@ -1,0 +1,5 @@
+# audit-local determinism check (same tree, 3 runs)
+local-audit-det1.json	findings=43	sha256=deb7a73c7866cc6111ff6c9e0d29b9aa57132d79dec89340a9bf7ecd009e70ec
+local-audit-det2.json	findings=43	sha256=deb7a73c7866cc6111ff6c9e0d29b9aa57132d79dec89340a9bf7ecd009e70ec
+local-audit-det3.json	findings=43	sha256=deb7a73c7866cc6111ff6c9e0d29b9aa57132d79dec89340a9bf7ecd009e70ec
+identical=True

@@ -1,0 +1,72 @@
+# Reference lab stack for an isolated, local WordPress target.
+#
+# HONESTY NOTE: this file is NOT executed in the CI environment used to build
+# RPscan, because Docker Hub returns HTTP 403 there. It is provided so a user
+# with registry access can run the same loopback-only lab. The *tested* path is
+# the rootless PHP + SQLite launcher in scripts/ (see README.en.md); use this
+# compose file only if you can pull the images.
+#
+# Safety properties:
+#   - only bound to 127.0.0.1 (never published on a public interface)
+#   - healthcheck + resource limits on every service
+#   - disposable volumes; `docker compose down -v` removes everything
+#   - no real secret: credentials are throwaway lab values
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    command: ["--skip-name-resolve"]
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: labuser
+      MARIADB_PASSWORD: labpass
+      MARIADB_ROOT_PASSWORD: labroot
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18090:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: labuser
+      WORDPRESS_DB_PASSWORD: labpass
+      WORDPRESS_DEBUG: "0"
+    volumes:
+      # Mount the vulnerable/safe fixtures as plugins, never into a live site.
+      - ./plugins/rpscan-lab-vuln:/var/www/html/wp-content/plugins/rpscan-lab-vuln:ro
+      - ./plugins/rpscan-lab-safe:/var/www/html/wp-content/plugins/rpscan-lab-safe:ro
+      - ./plugins/rpscan-lab-nometa:/var/www/html/wp-content/plugins/rpscan-lab-nometa:ro
+      - ./runtime/wordpress/wp-content/plugins/rpscan-connector:/var/www/html/wp-content/plugins/rpscan-connector:ro
+      - wp-data:/var/www/html
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1/wp-login.php"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+
+volumes:
+  db-data:
+  wp-data:

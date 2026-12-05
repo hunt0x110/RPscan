@@ -146,3 +146,22 @@ First remaining action: release `v0.3.0` from the tested commit (or record `BLOC
 
 Release status: **BLOCKED** — changes are committed locally at `07e1fb4` (working tree clean), but this environment has no GitHub credential (`GITHUB_TOKEN`/`GH_TOKEN` unset, `git push` cannot authenticate, `gh` not installed). No remote tag/release was created and no push was attempted beyond a dry-run that failed at authentication. Independent work (detection, compare, tests, docs) is complete; publishing needs a credentialed operator.
 
+
+## Live lab + reproducibility (resumed session 2)
+
+| Step | State | Evidence |
+|---|---|---|
+| PHP provisioned rootless | done | `scripts/provision-php.sh` → PHP 8.5.4 + pdo_sqlite in `.build/php` (Docker Hub 403) |
+| Lab live | done | `scripts/start-lab.sh` → HTTP 200 on `127.0.0.1:18090`; WordPress 7.1.5 |
+| Launcher bug fixed | done | static-file docroot was wrong (`readme.html`/`xmlrpc.php` 404); start uses `-t runtime/wordpress`; Path A 4→6 findings |
+| Path A direct | PASS | 6 requests, 6 exposure findings |
+| Path B local | PASS | 43 findings: 6/6 planted flaws correct class, 0 safe-FP, 37 core (30 output/6 path/1 SQL) |
+| Path C connector | PASS | 7 plugins, 3 themes, 4 checks pass/warn/warn/warn, no token in output |
+| Reproducibility defect | fixed | Semgrep timeouts caused 35↔37 core flips; runner now `--timeout 0 --timeout-threshold 0`; 3 runs identical (43 findings, ~32 s); test `runner_args_test.go` |
+| SSRF rule | added | `rpscan-php-tainted-input-to-http-request` (CWE-918), fixture `php-ssrf.php`, 0 core hits; OWASP matrix 28 checks |
+| Lab docs/compose | added | `README.en.md`, `README.fa.md`, `docker-compose.yml` (reference; Docker Hub 403), `fixtures/README.md` |
+| AI | NOT_RUN | no rpscan provider; OpenCode Zen key present but no documented OpenAI-compatible endpoint → not guessed |
+| WPVulnerability | NOT_RUN | `unreachable` via `sources status --check`; scans ran `--offline` |
+| Release `v0.3.0` | BLOCKED | no GitHub credential (`GITHUB_TOKEN`/`GH_TOKEN` unset, `gh` absent, push auth fails) |
+
+First remaining action: publish `v0.3.0` once a credentialed operator is available; local work is complete and tested.

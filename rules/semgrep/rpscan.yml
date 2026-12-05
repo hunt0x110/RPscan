@@ -184,6 +184,31 @@ rules:
           - pattern: (int) $VALUE
           - pattern: validate_file(...)
 
+  - id: rpscan-php-tainted-input-to-http-request
+    mode: taint
+    languages: [php]
+    severity: WARNING
+    message: >-
+      User-controlled input reaches an outbound HTTP request sink (server-side request
+      forgery candidate). Prefer wp_safe_remote_* or an explicit host allowlist. This is
+      a candidate, not proof of SSRF.
+    metadata:
+      category: security
+      technology: [php, wordpress]
+      cwe: ["CWE-918"]
+      confidence: medium
+      rpscan_status: potentially_vulnerable
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: $_GET[$KEY]
+              - pattern: $_POST[$KEY]
+              - pattern: $_REQUEST[$KEY]
+    pattern-sinks:
+      - pattern: wp_remote_get($URL, ...)
+      - pattern: wp_remote_post($URL, ...)
+      - pattern: wp_remote_request($URL, ...)
+
   - id: rpscan-wp-request-write-without-capability
     languages: [php]
     severity: WARNING

@@ -1,13 +1,13 @@
 # RPscan security validation — real WordPress lab
 
 **Date:** 2026-12-05 UTC
-**Validated version:** RPscan `0.2.1`, commit `3e86115…`
-**Release:** <https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1> (`0.2.0` assets untouched)
+**Validated version:** RPscan `0.2.1` (initial lab) → current `0.3.0` (see §13, §14)
+**Release:** <https://github.com/hunt0x110/RPscan/releases/tag/v0.2.1> (`0.2.0` assets untouched); `0.3.0` is committed but **not released** (no credential in the resumed session)
 **Lab:** real WordPress 7.1.5 on PHP 8.5.4 with the official SQLite drop-in, served by PHP's built-in server on `127.0.0.1:18090` only
 **Status:** `PASS_WITH_LIMITATIONS`
-**Detection update:** `0.2.2` adds path-traversal and access-control rules; re-measured results are in §13.
+**Detection update:** `0.2.2` adds path-traversal and access-control rules (§13); `0.3.0` adds remote exposure, ZIP audit, comparison and an SSRF rule, re-run live in §14.
 
-This file is the reference for the lab run. Other documents point here instead of restating numbers.
+This file is the reference for the lab run. Other documents point here instead of restating numbers. The **current** measured state is §14; §6 and §13 keep their original per-version numbers as history.
 
 ---
 
@@ -364,3 +364,83 @@ one re-keyed candidate; the tool reports the deltas instead of re-counting every
 new. Unit coverage: `internal/report/compare_test.go` (identical, new/resolved, duplicate
 collapse, no-fingerprint fallback, moved finding) and `internal/cli/cli_test.go`
 (`TestCompareClassifiesNewResolvedAndPersistent`, `TestCompareRequiresBothReports`).
+
+## 14. Live re-run on a reproducible lab (resumed session)
+
+The earlier live run was `NOT_RUN` in a later session because the PHP binary used
+by the lab had been removed from `/tmp`. This session re-provisioned PHP and ran
+all three paths for real again.
+
+### Lab rebuilt and executed
+
+| Component | Value | How |
+|---|---|---|
+| PHP | 8.5.4 CLI + pdo_sqlite | `tests/security-lab/scripts/provision-php.sh` (rootless `apt-get download` + `dpkg-deb -x`) |
+| WordPress | 7.1.5 | existing `runtime/wordpress` + `wp.sqlite` |
+| Database | SQLite (`sqlite-database-integration` 3.1.3) | no MySQL |
+| Server | `127.0.0.1:18090` | `scripts/start-lab.sh`, docroot `runtime/wordpress` |
+| Docker | 29.8.2 present, registry 403 | Docker path not executed; local PHP path used |
+
+A launcher bug was found and fixed while doing this: the first start used the
+wrong document root, so `readme.html` and `xmlrpc.php` returned 404 and Path A
+under-reported 4 instead of 6 findings. PHP's built-in server serves static
+files from `-t`, so the router must be started with `-t runtime/wordpress`.
+After the fix both files serve correctly.
+
+### Three paths, measured independently (RPscan 0.3.0 binary)
+
+| Path | Requests | Result |
+|---|---|---|
+| A. direct passive scan (no plugin) | 6 | 6 exposure findings: `rest-users-public`, `config-missing-security-headers`, `config-version-disclosure`, `readme-public`, `rest-api-public`, `xmlrpc-public` |
+| B. local static audit | 0 | 43 findings: 6/6 planted flaws in the correct class, **0** on the safe plugin, 37 core candidates (30 output, 6 path, 1 SQL) |
+| C. connector (real plugin) | authenticated | 7 plugins, 3 themes, checks `pass/warn/warn/warn`, WordPress 7.1.5, PHP 8.5.4, read-only, no token in output |
+
+Path A detects none of the six code flaws (they are not passively observable).
+Path C does not inspect code. Only Path B detects them. This split is unchanged.
+
+### Metric set (labelled fixtures)
+
+| Metric | Value |
+|---|---|
+| Planted detectable flaws | 6 |
+| Detected, correct category | 6 |
+| Missed (false negative) | 0 (known nonce-only gap LAB-AC-02 excluded) |
+| False positives on safe twin | 0 |
+| Precision / recall on this labelled set | 6/6 each — **this dataset only** |
+
+### Real defect found and fixed: non-reproducible static results
+
+Identical `audit-local` runs returned 35 or 37 core findings depending on load.
+Cause: Semgrep's default `--timeout 5s` and `--timeout-threshold 3` let a complex
+file (`wp-admin/widgets-form.php`) time out and be skipped intermittently.
+Fix: the runner now passes `--timeout 0 --timeout-threshold 0`
+(`internal/analysis/semgrep/runner.go`, `semgrepArgs`), with a regression test
+(`runner_args_test.go`). After the fix, three consecutive runs on the same tree
+returned an identical 43 findings (~32 s each).
+
+Note on history: the 36-total / 30-core figure in §13.1 was from an earlier,
+non-deterministic tree snapshot. The reproducible current figure on the live
+tree is 43 total / 37 core (30 output, 6 path, 1 SQL). The 6/6 and 0-FP results
+are unchanged.
+
+### New static coverage: WordPress SSRF
+
+Added `rpscan-php-tainted-input-to-http-request` (CWE-918): request input flowing
+into `wp_remote_get`/`wp_remote_post`/`wp_remote_request`. `wp_safe_remote_*` is
+deliberately not a sink. Positive/negative cases in
+`rules/semgrep/tests/php-ssrf.php`; the bundled/repo rules stay byte-identical.
+On the live tree this rule added **0** findings (core uses `wp_safe_remote_*`),
+so it did not add noise. OWASP matrix now has 28 checks (A01 partial 3 → 4).
+
+### AI and advisory sources
+
+- AI: `NOT_RUN`. `~/.config/rpscan/ai.json` has no provider; an OpenCode Zen key
+  file exists but no documented OpenAI-compatible endpoint/model mapping for
+  RPscan, so nothing was guessed and no call was made.
+- WPVulnerability: `unreachable` (`rpscan sources status --check`). Scans ran
+  `--offline`; version and static matches remain candidates, not proofs.
+
+### Screenshots
+
+No new screenshots were captured this session. The existing `images/en/01..09`
+from the earlier real runs remain; no fabricated images were added.

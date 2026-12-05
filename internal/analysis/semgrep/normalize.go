@@ -56,6 +56,15 @@ var ruleCatalog = map[string]RuleInfo{
 			"Resolve the path with realpath(), require it to stay inside an allowed base directory and allowlist the accepted file names.",
 		},
 	},
+	"rpscan-php-tainted-input-to-http-request": {
+		Category: "ssrf_candidate",
+		Title:    "User-controlled input may reach an outbound HTTP request (SSRF candidate)",
+		CWE:      "CWE-918",
+		Severity: contracts.SeverityHigh,
+		Remediation: []string{
+			"Use wp_safe_remote_* or validate the URL against a strict host allowlist before making the request.",
+		},
+	},
 	"rpscan-wp-request-write-without-capability": {
 		Category: "access_control_candidate",
 		Title:    "Request data is written to options without a capability check",

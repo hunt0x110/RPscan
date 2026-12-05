@@ -210,16 +210,26 @@ const semgrepBatchSize = 400
 // maxScannedFiles is a hard ceiling so one audit cannot walk an unbounded tree.
 const maxScannedFiles = 20000
 
-func runSemgrep(ctx context.Context, bin, rules string, targets []string) ([]Finding, error) {
+// semgrepArgs builds the Semgrep command line. Timeouts are disabled on
+// purpose: Semgrep's defaults (--timeout 5s, --timeout-threshold 3) make a
+// complex file time out and get skipped under load, so the same tree yields
+// different findings run to run. The parent context still bounds total runtime.
+func semgrepArgs(rules string, targets []string) []string {
 	args := []string{
 		"--json",
 		"--quiet",
 		"--metrics=off",
 		"--disable-version-check",
+		"--timeout", "0",
+		"--timeout-threshold", "0",
 		"--config", rules,
 		"--no-git-ignore",
 	}
-	args = append(args, targets...)
+	return append(args, targets...)
+}
+
+func runSemgrep(ctx context.Context, bin, rules string, targets []string) ([]Finding, error) {
+	args := semgrepArgs(rules, targets)
 	cmd := exec.CommandContext(ctx, bin, args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

@@ -96,6 +96,16 @@ func Matrix() []Category {
 					},
 				},
 				{
+					ID: "rpscan-php-tainted-input-to-http-request", Title: "Request input reaching an outbound HTTP request",
+					Status: StatusPartial, Modes: []Mode{ModeStatic}, Engine: "semgrep",
+					RuleIDs:    []string{"rpscan-php-tainted-input-to-http-request"},
+					Evidence:   []string{"static_analysis"},
+					WhatItSays: "Flags request data flowing into wp_remote_get/post/request (an SSRF surface). wp_safe_remote_* is not a sink.",
+					Limitations: []string{
+						"Candidate only: host allowlists, wp_safe_remote_* and network policy decide exploitability.",
+					},
+				},
+				{
 					ID: "rpscan-connector-capability-map", Title: "Plugin/theme capability surface",
 					Status: StatusHumanReview, Modes: []Mode{ModeLocal},
 					WhatItSays: "Capability and nonce logic in third-party PHP must be reviewed by a human.",

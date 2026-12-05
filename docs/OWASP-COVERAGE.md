@@ -4,11 +4,11 @@ Generated from `rpscan owasp coverage --json` on the 0.3.0 build. The matrix is 
 
 Status values: `implemented` (runs and produces evidence), `partial` (real check, observable subset only), `human_review_required` (no automated check exists), `not_implemented`.
 
-Summary: {'human_review_required': 3, 'implemented': 12, 'not_implemented': 1, 'partial': 11}
+Summary: {'human_review_required': 3, 'implemented': 12, 'not_implemented': 1, 'partial': 12}
 
 | Category | Implemented | Partial | Human review | Not implemented |
 |---|---|---|---|---|
-| A01 Broken Access Control | 0 | 3 | 1 | 0 |
+| A01 Broken Access Control | 0 | 4 | 1 | 0 |
 | A02 Security Misconfiguration | 6 | 0 | 0 | 0 |
 | A03 Software Supply Chain Failures | 2 | 1 | 0 | 0 |
 | A04 Cryptographic Failures | 2 | 0 | 0 | 0 |
@@ -26,6 +26,7 @@ Summary: {'human_review_required': 3, 'implemented': 12, 'not_implemented': 1, '
 | `rpscan-rest-api-public` — REST API reachable without authentication | partial | passive-remote | passive-checks | Reachability is not an authorization bypass; RPscan does not test per-route capability checks. |
 | `rpscan-wp-request-write-without-capability` — Request-driven option write without a capability check | partial | static | semgrep | Function-level heuristic: it cannot prove the handler is reachable by an unprivileged caller.<br>Capability checks written in forms other than a call statement or a simple if-guard are not recognised.<br>Missing-nonce-only gaps (capability present, nonce absent) are not reported yet. |
 | `rpscan-php-tainted-input-to-file-path` — Request input reaching a filesystem path | partial | static | semgrep | Candidate only: canonicalisation and base-directory checks need manual review. |
+| `rpscan-php-tainted-input-to-http-request` — Request input reaching an outbound HTTP request | partial | static | semgrep | Flags `wp_remote_get/post/request` only; `wp_safe_remote_*` is not a sink. Host allowlists and network egress policy decide exploitability. |
 | `rpscan-connector-capability-map` — Plugin/theme capability surface | human_review_required | local | — | No automated authorization-logic analysis exists; static rules only flag injection-shaped data flow. |
 
 Not covered: Object-level authorization in custom REST routes; Role/capability escalation paths

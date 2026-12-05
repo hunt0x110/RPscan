@@ -14,8 +14,10 @@
 | Unit/integration tests | `go test -count=1 ./...` | PASS | 29 packages, 132 top-level tests, 0 failures |
 | Race detector | `go test -count=1 -race ./...` | PASS | no data races reported |
 | Build | `go build -trimpath -o rpscan ./cmd/rpscan` | PASS | binary reports `RPscan 0.2.0`, schema `1.0.0` |
-| Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 4 fixtures, `1/1: All tests passed` each |
-| Security lab (0.3.0) | `bash tests/security-lab/run-lab.sh` + `python3 summarize.py` | PASS | Real WordPress 7.1.5: direct scan 6 findings / 6 requests (users, readme, xmlrpc added); static 6 of 6 flaws, 0 safe-fixture FPs, 36 candidates total |
+| Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 7 fixture files (incl. `php-ssrf.php`), `1/1: All tests passed` each |
+| Security lab (0.3.0 live re-run) | `tests/security-lab/scripts/start-lab.sh` + three paths | PASS | WordPress 7.1.5 / PHP 8.5.4 live: direct 6 findings / 6 requests; static 6/6 planted flaws, 0 safe-FP, 43 total (37 core); connector 7 plugins / 3 themes / 4 checks, no token leak |
+| Static determinism | `rpscan audit-local` ×3 on the same tree | PASS | identical 43 findings each (~32 s); runner passes `--timeout 0 --timeout-threshold 0`; `runner_args_test.go` |
+| SSRF rule | `semgrep --test rules/semgrep/tests/php-ssrf.php` | PASS | `wp_remote_get/post/request` flagged, `wp_safe_remote_get` clean; 0 core hits |
 | New rules | `go test ./internal/analysis/semgrep/` + `bash scripts/test_semgrep_rules.sh` | PASS | annotation-derived expectations for 6 rules; path-traversal and access-control fixtures positive/negative |
 | Remote exposure probes | `go test ./internal/orchestrator/ ./internal/engines/passivechecks/` | PASS | 6-request lab scan; WordPress-only gating; no response bodies in evidence |
 | ZIP auditing | `go test ./internal/archive/ ./internal/cli/` | PASS | traversal/symlink/size rejection; bundle metadata detected from archive |

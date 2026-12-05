@@ -273,3 +273,18 @@ go vet ./...
 - Access-control matching is function-level: it cannot prove handler reachability, and guards written in other shapes (helper functions, ternary, `map_meta_cap` filters) are ignored.
 - Path traversal candidates need human confirmation of canonicalisation and base-directory checks; the rule does not follow `realpath()` + prefix-check patterns.
 - Rules remain taint/heuristic candidates; nothing in this update promotes a candidate to a confirmed finding.
+
+### 0.2.2 release verification
+
+| Asset | SHA-256 |
+|---|---|
+| `rpscan_0.2.2_linux_amd64` (12,546,210 bytes) | `50aa647b758c27a2d87b746aa061d4319ce5edf98cb0d08ca1bf443debc0a285` |
+| `rpscan_0.2.2_linux_amd64.tar.gz` | `d17964d90b30603ee8ed877881d04f051c3dab3d515be90c798b356f4dc977a4` |
+
+Five assets published (binary, tar, their checksums, `SHA256SUMS`); all were
+downloaded again and `sha256sum -c SHA256SUMS` returned `OK`. The downloaded
+binary was run against the fixtures: 6 findings, one per injected flaw
+(`command`, `file-path`, `sql`, `access-control`, `output`, `unserialize`), and
+zero on the safe plugin. `owasp coverage --json` from the released binary lists
+both new checks. The connector plugin is unchanged and remains `0.2.1`, so it was
+not republished under a new version.

@@ -112,5 +112,5 @@ Main report: `artifacts/security-lab/final-security-validation.md`.
 | Lab measured | 6/6 flaws, correct class, 0 safe FPs | §13 of `artifacts/security-lab/final-security-validation.md` |
 | Core noise | 44 candidates (was 200 in 0.2.0) | same WordPress 7.1.5 tree |
 | Tests | PASS | 6/6 annotated fixture files, Go suite, race, vet |
-| Release | pending | tag/release `v0.2.2` after verification |
+| Release | done, verified | tag/release `v0.2.2` (commit `50d1288…`), 5 assets, re-downloaded and checksum-verified; released binary detects 6/6 fixtures with 0 safe FPs |
 

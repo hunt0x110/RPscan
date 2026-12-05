@@ -234,3 +234,12 @@ First remaining action: operator enters AI key locally; otherwise push 0.3.1 whe
 | A/B/C comparison | PASS | 6/6 code flaws via local, 6 exposures via remote, inventory+checks via connector |
 | LAB-AC-02 | documented FN | capability present, nonce missing; rule scope is capability-only |
 | UI test-connection button | limitation | plugin has no click-to-test button because only an HMAC is stored; the supported test is `connector inventory` |
+
+## AI (DeepSeek) — PASS
+
+- Provider openai-compatible; endpoint `https://api.deepseek.com`; API model id `deepseek-flash`; served version `DeepSeek-V4.1-Flash-1017` (operator).
+- `ai status --check`: reachable=true, model_present=true.
+- `ai triage` on real 43-finding report: 12 notes, 2 requests; 0 severity/status/confidence changes; 0 fabricated finding IDs; no key in output.
+- Prompt-injection test: invented ID dropped, severity unchanged.
+- AI disabled: exits 2, no network. Key stored 0600 only.
+- Fixed a real triage failure: 1024 output tokens truncated the JSON; raised to 4096.

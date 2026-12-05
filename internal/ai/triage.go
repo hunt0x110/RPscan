@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -34,9 +35,14 @@ type triageResponse struct {
 	} `json:"findings"`
 }
 
-// TriageReport builds a bounded context, performs at most two attempts inside
-// the configured request budget and returns notes that reference only findings
-// that already exist in the report.
+// TriageReport builds bounded context per batch, performs at most
+// Config.MaxRequests provider calls and returns notes that reference only
+// findings that already exist in the report.
+//
+// Findings are triaged in small batches: one request that asks for 40
+// annotations reliably overflows the output budget and the provider returns
+// truncated JSON. Batching keeps every answer small, survives one rejected
+// batch, and never spends more than the configured request budget.
 func TriageReport(ctx context.Context, opts TriageOptions, rep contracts.Report) (contracts.AIAssistance, error) {
 	if !opts.Config.Enabled() {
 		return contracts.AIAssistance{}, errors.New("ai: triage requested while AI is disabled")
@@ -51,64 +57,137 @@ func TriageReport(ctx context.Context, opts TriageOptions, rep contracts.Report)
 	if now == nil {
 		now = func() time.Time { return time.Now().UTC() }
 	}
-	userPrompt, shared, err := BuildContext(opts.Config, rep)
-	if err != nil {
-		return contracts.AIAssistance{}, err
-	}
 	known := make(map[string]bool, len(rep.Findings))
 	for _, f := range rep.Findings {
 		known[f.ID] = true
 	}
+	batches := batchFindings(rep.Findings, batchSize(opts.Config))
 	budget := opts.Config.MaxRequests
 	used := 0
+	var notes []contracts.AIFindingNote
+	annotated := map[string]bool{}
+	presented := 0
+	model := opts.Config.Model
+	limitations := defaultLimitations(opts.Config)
+	failedBatches := 0
 	var lastErr error
-	// The whole triage conversation is bounded, not only individual attempts.
 	triageCtx, cancelTriage := context.WithTimeout(ctx, opts.Config.Timeout()*2)
 	defer cancelTriage()
-	for attempt := 0; attempt < 2 && used < budget; attempt++ {
-		reqCtx, cancel := context.WithTimeout(triageCtx, opts.Config.Timeout())
-		resp, callErr := opts.Provider.Complete(reqCtx, Request{
-			System:    triageSystemPrompt,
-			User:      userPrompt,
-			MaxTokens: opts.Config.MaxOutputTokens,
-		})
-		cancel()
-		used++
-		if callErr != nil {
-			lastErr = callErr
-			if errors.Is(callErr, ErrProviderUnavailable) || errors.Is(callErr, ErrResponseTooLarge) ||
-				errors.Is(callErr, context.DeadlineExceeded) || errors.Is(callErr, context.Canceled) || triageCtx.Err() != nil {
-				break
-			}
+
+	for _, batch := range batches {
+		if used >= budget || triageCtx.Err() != nil {
+			break
+		}
+		batchReport := rep
+		batchReport.Findings = batch
+		presented += len(batch)
+		userPrompt, shared, err := BuildContext(opts.Config, batchReport)
+		if err != nil {
+			lastErr = err
+			failedBatches++
 			continue
 		}
-		notes, parseErr := parseNotes(resp.Text, known)
-		if parseErr != nil {
-			lastErr = parseErr
-			if attempt == 0 {
-				userPrompt = userPrompt + "\n\nPrevious answer was rejected: " + parseErr.Error() + ". Return valid JSON only."
+		if shared != nil && len(limitations) > 0 {
+			// shared is identical for every batch; the first one is enough.
+		}
+		batchDone := false
+		for attempt := 0; attempt < 2 && used < budget; attempt++ {
+			reqCtx, cancel := context.WithTimeout(triageCtx, opts.Config.Timeout())
+			resp, callErr := opts.Provider.Complete(reqCtx, Request{
+				System:    triageSystemPrompt,
+				User:      userPrompt,
+				MaxTokens: opts.Config.MaxOutputTokens,
+			})
+			cancel()
+			used++
+			if callErr != nil {
+				lastErr = callErr
+				if errors.Is(callErr, ErrProviderUnavailable) || errors.Is(callErr, ErrResponseTooLarge) ||
+					errors.Is(callErr, context.DeadlineExceeded) || errors.Is(callErr, context.Canceled) || triageCtx.Err() != nil {
+					// A dead provider or a cancelled triage stops the whole run.
+					used = budget
+					break
+				}
+				continue
 			}
-			continue
+			parsed, parseErr := parseNotes(resp.Text, known)
+			if parseErr != nil {
+				lastErr = parseErr
+				userPrompt = userPrompt + "\n\nPrevious answer was rejected: " + parseErr.Error() + ". Return valid JSON only, with at most two short steps per finding."
+				continue
+			}
+			for _, note := range parsed {
+				if annotated[note.FindingID] {
+					continue
+				}
+				annotated[note.FindingID] = true
+				notes = append(notes, note)
+			}
+			if resp.Model != "" {
+				model = resp.Model
+			}
+			batchDone = true
+			break
 		}
-		model := resp.Model
-		if model == "" {
-			model = opts.Config.Model
+		if !batchDone {
+			failedBatches++
 		}
-		return contracts.AIAssistance{
-			Provider:    opts.Provider.Name(),
-			Model:       model,
-			Mode:        string(opts.Config.Mode),
-			GeneratedAt: now().UTC(),
-			Requests:    used,
-			DataShared:  shared,
-			Limitations: defaultLimitations(opts.Config),
-			Findings:    notes,
-		}, nil
 	}
-	if lastErr == nil {
-		lastErr = errors.New("ai: request budget exhausted without a usable answer")
+
+	if len(notes) == 0 {
+		if lastErr == nil {
+			lastErr = errors.New("ai: request budget exhausted without a usable answer")
+		}
+		return contracts.AIAssistance{}, lastErr
 	}
-	return contracts.AIAssistance{}, lastErr
+	if failedBatches > 0 {
+		limitations = append(limitations, fmt.Sprintf("%d batch(es) were rejected by the parser or ran out of budget; those findings have no AI text.", failedBatches))
+	}
+	if presented < len(rep.Findings) {
+		limitations = append(limitations, fmt.Sprintf("Annotated %d of %d findings within the request budget (%d request(s)); remaining findings keep their scanner-only description.", len(notes), len(rep.Findings), used))
+	}
+	return contracts.AIAssistance{
+		Provider:    opts.Provider.Name(),
+		Model:       model,
+		Mode:        string(opts.Config.Mode),
+		GeneratedAt: now().UTC(),
+		Requests:    used,
+		DataShared:  []string{SharedScanMetadata, SharedFindings, SharedEvidence},
+		Limitations: limitations,
+		Findings:    notes,
+	}, nil
+}
+
+// batchSize keeps one answer comfortably inside the output budget. Each
+// annotation costs a few hundred tokens at most, so the size scales with the
+// configured cap and never exceeds the prompt-side finding limit.
+func batchSize(cfg Config) int {
+	size := cfg.MaxOutputTokens / 400
+	if size < 2 {
+		size = 2
+	}
+	if size > maxFindingsPerRequest {
+		size = maxFindingsPerRequest
+	}
+	return size
+}
+
+// batchFindings splits findings into fixed-size chunks, highest severity first
+// (the same order BuildContext uses).
+func batchFindings(findings []contracts.Finding, size int) [][]contracts.Finding {
+	ordered := append([]contracts.Finding{}, findings...)
+	sort.SliceStable(ordered, func(i, j int) bool {
+		return severityRank(ordered[i].Severity) > severityRank(ordered[j].Severity)
+	})
+	var out [][]contracts.Finding
+	for start := 0; start < len(ordered); start += size {
+		end := start + size
+		if end > len(ordered) {
+			end = len(ordered)
+		}
+		out = append(out, ordered[start:end])
+	}
+	return out
 }
 
 func defaultLimitations(cfg Config) []string {

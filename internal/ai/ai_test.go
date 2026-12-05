@@ -4,10 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -338,4 +340,153 @@ func supportedConfig(t *testing.T, baseURL string) Config {
 	cfg.MaxRequests = 2
 	cfg.Model = "test-model"
 	return cfg
+}
+
+// scriptedProvider answers from a queue so batching and retry behaviour can be
+// exercised deterministically. It records every prompt it was given.
+type scriptedProvider struct {
+	replies []string
+	reqs    []Request
+}
+
+func (s *scriptedProvider) Name() string { return "scripted" }
+func (s *scriptedProvider) Available(context.Context) (Availability, error) {
+	return Availability{Provider: "scripted", Reachable: true, ModelPresent: true}, nil
+}
+func (s *scriptedProvider) Complete(_ context.Context, req Request) (Response, error) {
+	s.reqs = append(s.reqs, req)
+	if len(s.replies) == 0 {
+		return Response{Text: `{"findings":[]}`, Model: "scripted-model"}, nil
+	}
+	next := s.replies[0]
+	s.replies = s.replies[1:]
+	return Response{Text: next, Model: "scripted-model"}, nil
+}
+
+// echoProvider returns one valid annotation for every finding id it is shown,
+// so batching coverage can be measured.
+type echoProvider struct{ calls int }
+
+func (e *echoProvider) Name() string { return "echo" }
+func (e *echoProvider) Available(context.Context) (Availability, error) {
+	return Availability{Provider: "echo", Reachable: true, ModelPresent: true}, nil
+}
+func (e *echoProvider) Complete(_ context.Context, req Request) (Response, error) {
+	e.calls++
+	ids := regexp.MustCompile(`"finding_id":"(F-[0-9]+)"`).FindAllStringSubmatch(req.User, -1)
+	var b strings.Builder
+	b.WriteString(`{"findings":[`)
+	for i, m := range ids {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		b.WriteString(`{"finding_id":"` + m[1] + `","explanation":"Annotated by the test provider."}`)
+	}
+	b.WriteString(`]}`)
+	return Response{Text: b.String(), Model: "echo-model"}, nil
+}
+
+func makeReportWithFindings(n int) contracts.Report {
+	rep := testReport()
+	rep.Findings = nil
+	for i := 1; i <= n; i++ {
+		rep.Findings = append(rep.Findings, contracts.Finding{
+			ID:          fmt.Sprintf("F-%d", i),
+			RuleID:      "rpscan-test",
+			Title:       "Finding",
+			Category:    "config",
+			Status:      contracts.StatusPotential,
+			Severity:    contracts.SeverityMedium,
+			Confidence:  contracts.ConfidenceMedium,
+			Description: "Test finding.",
+		})
+	}
+	return rep
+}
+
+// A single request that asks for dozens of annotations overflows the output
+// budget and the provider returns truncated JSON. Batches must keep each answer
+// small and annotate more than one batch within the request budget.
+func TestTriageBatchesFindings(t *testing.T) {
+	cfg := assistedConfig()
+	cfg.MaxRequests = 4
+	cfg.MaxOutputTokens = 4096
+	rep := makeReportWithFindings(24)
+	provider := &echoProvider{}
+	got, err := TriageReport(context.Background(), TriageOptions{Config: cfg, Provider: provider}, rep)
+	if err != nil {
+		t.Fatalf("triage: %v", err)
+	}
+	if provider.calls < 2 {
+		t.Fatalf("expected batched requests, got %d", provider.calls)
+	}
+	if provider.calls > cfg.MaxRequests {
+		t.Fatalf("request budget exceeded: %d > %d", provider.calls, cfg.MaxRequests)
+	}
+	if len(got.Findings) != len(rep.Findings) {
+		t.Fatalf("annotated %d of %d findings", len(got.Findings), len(rep.Findings))
+	}
+	seen := map[string]bool{}
+	for _, n := range got.Findings {
+		if seen[n.FindingID] {
+			t.Fatalf("duplicate annotation for %s", n.FindingID)
+		}
+		seen[n.FindingID] = true
+	}
+	if got.Requests != provider.calls {
+		t.Fatalf("recorded %d requests, provider saw %d", got.Requests, provider.calls)
+	}
+}
+
+// A truncated answer must not discard the whole triage: the batch is retried,
+// and a batch that still fails is reported as a limitation instead of silently
+// pretending the findings were reviewed.
+func TestTriageRetriesTruncatedBatch(t *testing.T) {
+	cfg := assistedConfig()
+	cfg.MaxRequests = 4
+	cfg.MaxOutputTokens = 4096
+	rep := makeReportWithFindings(10)
+	good := `{"findings":[{"finding_id":"F-1","explanation":"Retried answer."}]}`
+	provider := &scriptedProvider{replies: []string{`{"findings":[{"finding_id":"F-1","expl`, good}}
+	got, err := TriageReport(context.Background(), TriageOptions{Config: cfg, Provider: provider}, rep)
+	if err != nil {
+		t.Fatalf("triage should recover from one truncated answer: %v", err)
+	}
+	if len(provider.reqs) != 2 {
+		t.Fatalf("expected one retry, got %d requests", len(provider.reqs))
+	}
+	if !strings.Contains(provider.reqs[1].User, "valid JSON only") {
+		t.Fatalf("retry prompt should demand valid JSON")
+	}
+	if len(got.Findings) != 1 || got.Findings[0].FindingID != "F-1" {
+		t.Fatalf("notes = %+v", got.Findings)
+	}
+}
+
+// When the budget only covers part of the report, the result must say so.
+func TestTriageReportsBudgetTruncation(t *testing.T) {
+	cfg := assistedConfig()
+	cfg.MaxRequests = 1
+	cfg.MaxOutputTokens = 4096
+	rep := makeReportWithFindings(24)
+	provider := &echoProvider{}
+	got, err := TriageReport(context.Background(), TriageOptions{Config: cfg, Provider: provider}, rep)
+	if err != nil {
+		t.Fatalf("triage: %v", err)
+	}
+	if provider.calls != 1 {
+		t.Fatalf("budget of 1 request, got %d", provider.calls)
+	}
+	if len(got.Findings) >= len(rep.Findings) {
+		t.Fatalf("expected partial coverage, got %d notes", len(got.Findings))
+	}
+	found := false
+	for _, l := range got.Limitations {
+		if strings.Contains(l, "Annotated") && strings.Contains(l, "of 24 findings") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("partial coverage must be disclosed: %v", got.Limitations)
+	}
 }

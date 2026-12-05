@@ -26,7 +26,7 @@
 | CLI CI path | `rpscan connector scan --fail-on warn` | PASS | 92 checks fetched; token not printed; gate returns exit 3 |
 | Authorization negatives (live) | self-test + `connector inventory` with a fake token | PASS | anonymous/subscriber/no-nonce → 403; bad token → HTTP 401 |
 | Three paths | A `scan`, B `audit-local`, C connector | PASS | A 6 requests / 6 findings; B 44 findings (8 lab flaws in 7 rule hits, 0 safe-FP); C 92 checks / 7 plugins / 3 themes |
-| AI provider | `ai status --check`, `ai triage` | PASS | DeepSeek reachable; 2 requests; 12 annotations; 0 scanner-field changes; 0 fabricated IDs |
+| AI provider | `ai status --check`, `ai triage` | PASS | DeepSeek reachable; batched triage: 40 of 44 annotations in 4 requests, 0 scanner-field changes, 0 fabricated IDs, partial coverage disclosed (a pre-fix run failed on truncated JSON) |
 | Plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.3.0.zip` sha256 `55cd91c4…` |
 | OWASP matrix | `rpscan owasp coverage --json` | PASS | 28 checks: 12 implemented / 12 partial / 3 human / 1 not implemented, matches `docs/OWASP-COVERAGE.md` |
 | CI / Actions | — | NOT_RUN | workflow files still cannot be pushed with the available credential |

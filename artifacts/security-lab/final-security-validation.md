@@ -765,3 +765,24 @@ are stored, none is presented as the only truth.
 
 Overlap rule applied: the same flaw seen by B (static taint) and C (runtime
 authorization) is recorded once per engine, not as two vulnerabilities.
+
+### AI triage defect found during the final visible run
+
+The second visible run failed stage D2 with
+`triage failed: answer was not valid JSON: unexpected end of JSON input`: one
+request asked for 44 annotations and the provider truncated the JSON. This is
+exactly the "invalid provider answer must not break anything" case, and it
+failed closed (report untouched), but it also produced no annotation.
+
+Fix: triage is now batched (`batchSize = MaxOutputTokens/400`, capped by the
+prompt limit), retries a rejected batch once with a stricter instruction,
+continues with the remaining batches inside `max_requests`, and discloses
+partial coverage as a limitation. Re-running the same report:
+
+| Item | Before | After |
+|---|---|---|
+| Notes | 0 (run failed) | **40 of 44** |
+| Requests | 2 (both rejected) | 4 (budget 4) |
+| Scanner fields changed | 0 | 0 |
+| Limitations | — | "Annotated 40 of 44 findings within the request budget (4 request(s))" |
+| Evidence | `results/visible-B-local-ai.json` | same file, re-generated |

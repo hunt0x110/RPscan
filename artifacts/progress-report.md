@@ -256,6 +256,7 @@ never run in this session until now.
 |---|---|---|
 | State reconciliation | done | Docker `security-lab-web-1` healthy; WP 7.1.5 / PHP 8.5.4; plugin activated in DB; AI config present without exposing the key |
 | AI live | **PASS** | `ai status --check` → `reachable=true model_present=true`; `ai triage` on the real 44-finding report → 2 requests, 12 annotations, 0 scanner-field changes, 0 fabricated IDs, source code withheld |
+| AI defect (found in the final visible run) | fixed | a 44-finding single-request triage was truncated (`answer was not valid JSON`) and failed closed with 0 notes; batching + one retry now yields **40 annotations in 4 requests** with the partial coverage disclosed |
 | Plugin deployment | done | source 0.3.0 copied into the lab (`docker cp`, no restart), `php8.5 -l` 10/10 clean, HTTP 200 |
 | Defect: anonymous dispatch | fixed | settings probe reported “anonymous … HTTP 200” (false HIGH) while real cURL is 401; new `anonymous_dispatch()` drops to user 0 and restores |
 | Defect: core routes | fixed | 11/11 “missing permission callback” routes were core public routes; allowlisted, non-core only |

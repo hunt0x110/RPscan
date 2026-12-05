@@ -47,6 +47,18 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
   enforced by the menu (akismet `display_start_page()`); the check is now limited
   to AJAX/admin-post callbacks.
 
+### Fixed — AI triage robustness
+
+- Triage now works in batches instead of asking for every annotation in one
+  answer. A real 44-finding report made the provider return truncated JSON
+  ("answer was not valid JSON: unexpected end of JSON input") and the whole run
+  failed; the same report now yields **40 annotations in 4 requests** with a
+  disclosed "Annotated 40 of 44 findings within the request budget" limitation.
+  A rejected batch is retried once with a stricter instruction, other batches
+  still succeed, the request budget is never exceeded, and scanner-owned fields
+  are still untouched. Covered by `TestTriageBatchesFindings`,
+  `TestTriageRetriesTruncatedBatch` and `TestTriageReportsBudgetTruncation`.
+
 ### Verification (this commit)
 
 - Connector self-test inside real WordPress: **140 assertions, 0 failures**

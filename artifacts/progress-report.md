@@ -144,3 +144,5 @@ Main report: `artifacts/security-lab/final-security-validation.md`.
 
 First remaining action: release `v0.3.0` from the tested commit (or record `BLOCKED` if no push/release credential).
 
+Release status: **BLOCKED** — changes are committed locally at `07e1fb4` (working tree clean), but this environment has no GitHub credential (`GITHUB_TOKEN`/`GH_TOKEN` unset, `git push` cannot authenticate, `gh` not installed). No remote tag/release was created and no push was attempted beyond a dry-run that failed at authentication. Independent work (detection, compare, tests, docs) is complete; publishing needs a credentialed operator.
+

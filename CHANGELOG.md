@@ -2,6 +2,24 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- Remote passive exposure checks, only on targets that already look like WordPress: anonymous REST user enumeration (`/wp-json/wp/v2/users`), public `readme.html` (with advertised version), reachable `xmlrpc.php`, and a publicly readable `wp-content/debug.log`. Response bodies are never copied into evidence.
+- `audit-local --zip BUNDLE.zip`: audits a plugin/theme/site archive without installing it. Extraction rejects absolute paths, `..` traversal, symlinks, special files, more than 20,000 files, files over 64 MiB and archives over 512 MiB. A bundle that is not a full WordPress tree is reported as a plugin/theme component with its header metadata.
+- OWASP Top 10:2025 matrix entries for the four new remote checks (27 checks total).
+
+### Changed
+
+- More WordPress sanitizers modelled in the static rules (`wp_json_encode`, `sanitize_url`, `esc_url_raw`, `sanitize_hex_color`, `wp_kses_data`, `number_format_i18n`, `sanitize_file_name`). Candidates on the clean WordPress 7.1.5 lab tree dropped from 44 to 36 (38 to 30 core) while the lab fixtures stay at 6/6 with zero false positives.
+
+### Known limitations
+
+- Nonce-only gaps and most access-control logic are still not detected statically.
+- Remote checks report exposure, not exploitability; `debug.log` presence is only tested at its default path.
+- ZIP auditing does not install or execute the bundle and does not resolve Composer dependencies.
+
 ## [0.2.2] - 2026-12-05
 
 ### Added

@@ -4,6 +4,8 @@ package passivechecks
 
 import (
 	"context"
+	"encoding/json"
+	"regexp"
 	"strings"
 	"time"
 
@@ -190,10 +192,163 @@ func (e *Engine) Run(ctx context.Context, in contracts.EngineInput) ([]contracts
 			})
 		}
 	}
+	out = append(out, e.wordpressExposureChecks(ctx, in)...)
+
 	for _, candidate := range out {
 		in.Emit.AddCandidate(candidate)
 	}
 	return out, nil
+}
+
+var readmeVersion = regexp.MustCompile(`(?i)version\s+([0-9]+(?:\.[0-9]+)+)`)
+
+// wordpressExposureChecks turns the bounded WordPress probes into evidence. It
+// never stores response bodies: usernames, log lines and version strings are
+// summarised so a report cannot leak target data.
+func (e *Engine) wordpressExposureChecks(ctx context.Context, in contracts.EngineInput) []contracts.FindingCandidate {
+	var out []contracts.FindingCandidate
+	now := in.Now
+	if now.IsZero() {
+		now = time.Now().UTC()
+	}
+
+	if users, ok := in.Extra["rest-users"]; ok && users.Status == 200 {
+		if count := jsonArrayLen(users.Body); count > 0 {
+			eid, err := in.Evidence.Record(ctx, contracts.Evidence{
+				Kind:             contracts.EvidenceHTTPObservation,
+				Source:           users.URL,
+				ObservedAt:       now,
+				Method:           "GET",
+				Excerpt:          "anonymous GET returned HTTP 200 with " + itoa(count) + " user record(s); values not stored",
+				RedactionApplied: true,
+				Limitations:      []string{"author enumeration is an exposure observation; whether it matters depends on the site's author model"},
+			})
+			if err == nil {
+				out = append(out, contracts.FindingCandidate{
+					RuleID:            "rpscan-rest-users-public",
+					Title:             "Anonymous REST user enumeration is possible",
+					Category:          "exposure",
+					Severity:          contracts.SeverityLow,
+					InitialConfidence: contracts.ConfidenceHigh,
+					EvidenceIDs:       []string{eid},
+					Description:       "The WordPress users REST route answered an unauthenticated request with user records. This discloses author identities and can help password and username attacks; it is not a vulnerability on its own.",
+					Remediation:       []string{"Restrict /wp-json/wp/v2/users for anonymous users, or remove author enumeration if the site does not need it."},
+					Metadata:          map[string]any{"suggested_status": string(contracts.StatusPotential), "user_count": count},
+				})
+			}
+			out = out[:len(out)] // keep slice shape explicit
+		}
+	}
+
+	if readme, ok := in.Extra["readme"]; ok && readme.Status == 200 {
+		body := string(readme.Body)
+		if strings.Contains(strings.ToLower(body), "wordpress") {
+			version := ""
+			if m := readmeVersion.FindStringSubmatch(body); len(m) == 2 {
+				version = m[1]
+			}
+			excerpt := "readme.html is publicly readable"
+			if version != "" {
+				excerpt += "; it advertises WordPress " + version
+			}
+			eid, err := in.Evidence.Record(ctx, contracts.Evidence{
+				Kind:             contracts.EvidenceHTTPObservation,
+				Source:           readme.URL,
+				ObservedAt:       now,
+				Method:           "GET",
+				Excerpt:          excerpt,
+				RedactionApplied: true,
+				Limitations:      []string{"readme.html is a hardening observation; WordPress core itself does not treat it as a vulnerability"},
+			})
+			if err == nil {
+				out = append(out, contracts.FindingCandidate{
+					RuleID:            "rpscan-readme-public",
+					Title:             "WordPress readme.html is publicly readable",
+					Category:          "information_disclosure",
+					Severity:          contracts.SeverityInfo,
+					InitialConfidence: contracts.ConfidenceHigh,
+					EvidenceIDs:       []string{eid},
+					Description:       "The default readme.html file is reachable and discloses the WordPress generation and, when present, its version. This lowers the cost of version-targeted attacks.",
+					Remediation:       []string{"Remove readme.html from the web root as part of deployment, or block it at the edge."},
+					Metadata:          map[string]any{"suggested_status": string(contracts.StatusPotential), "version": version},
+				})
+			}
+		}
+	}
+
+	if xmlrpc, ok := in.Extra["xmlrpc"]; ok {
+		body := strings.ToLower(string(xmlrpc.Body))
+		reachable := xmlrpc.Status == 405 || (xmlrpc.Status == 200 && strings.Contains(body, "xml-rpc server accepts post requests only"))
+		if reachable {
+			eid, err := in.Evidence.Record(ctx, contracts.Evidence{
+				Kind:             contracts.EvidenceHTTPObservation,
+				Source:           xmlrpc.URL,
+				ObservedAt:       now,
+				Method:           "GET",
+				Excerpt:          "xmlrpc.php answered HTTP " + itoa(xmlrpc.Status) + " to a GET request",
+				RedactionApplied: true,
+				Limitations:      []string{"reachability only; no XML-RPC method was called and no credentials were tested"},
+			})
+			if err == nil {
+				out = append(out, contracts.FindingCandidate{
+					RuleID:            "rpscan-xmlrpc-public",
+					Title:             "XML-RPC endpoint is reachable",
+					Category:          "exposure",
+					Severity:          contracts.SeverityInfo,
+					InitialConfidence: contracts.ConfidenceMedium,
+					EvidenceIDs:       []string{eid},
+					Description:       "xmlrpc.php accepts requests on this host. XML-RPC is a common brute-force and pingback abuse surface when it is not needed.",
+					Remediation:       []string{"Disable XML-RPC if no integration requires it, or restrict it at the edge."},
+					Metadata:          map[string]any{"suggested_status": string(contracts.StatusPotential)},
+				})
+			}
+		}
+	}
+
+	if logRes, ok := in.Extra["debug-log"]; ok && logRes.Status == 200 && len(logRes.Body) > 0 {
+		head := strings.ToLower(string(logRes.Body[:minInt(len(logRes.Body), 512)]))
+		if !strings.Contains(head, "<html") && !strings.Contains(head, "<!doctype") && !strings.Contains(head, "<?php") {
+			eid, err := in.Evidence.Record(ctx, contracts.Evidence{
+				Kind:             contracts.EvidenceHTTPObservation,
+				Source:           logRes.URL,
+				ObservedAt:       now,
+				Method:           "GET",
+				Excerpt:          "wp-content/debug.log is publicly readable (" + itoa(len(logRes.Body)) + " bytes); content not stored",
+				RedactionApplied: true,
+				Limitations:      []string{"exposure only; the file may contain stale or non-sensitive entries"},
+			})
+			if err == nil {
+				out = append(out, contracts.FindingCandidate{
+					RuleID:            "rpscan-debug-log-public",
+					Title:             "Debug log is publicly readable",
+					Category:          "information_disclosure",
+					Severity:          contracts.SeverityMedium,
+					InitialConfidence: contracts.ConfidenceHigh,
+					EvidenceIDs:       []string{eid},
+					Description:       "A publicly readable wp-content/debug.log can expose file paths, database errors and plugin internals. Verify the content by hand before reporting it.",
+					Remediation:       []string{"Move the log outside the web root, block /wp-content/debug.log and disable WP_DEBUG_LOG on production."},
+					Metadata:          map[string]any{"suggested_status": string(contracts.StatusPotential), "bytes": len(logRes.Body)},
+				})
+			}
+		}
+	}
+
+	return out
+}
+
+func jsonArrayLen(data []byte) int {
+	var rows []json.RawMessage
+	if err := json.Unmarshal(data, &rows); err != nil {
+		return 0
+	}
+	return len(rows)
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
 }
 
 func remove(list []string, v string) []string {

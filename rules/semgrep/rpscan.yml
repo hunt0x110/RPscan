@@ -36,6 +36,13 @@ rules:
           - pattern: sanitize_key(...)
           - pattern: sanitize_email(...)
           - pattern: sanitize_title(...)
+          - pattern: sanitize_url(...)
+          - pattern: esc_url_raw(...)
+          - pattern: sanitize_hex_color(...)
+          - pattern: wp_kses_data(...)
+          - pattern: wp_json_encode(...)
+          - pattern: number_format_i18n(...)
+          - pattern: sanitize_file_name(...)
           - pattern: intval(...)
           - pattern: absint(...)
           - pattern: (int) $VALUE

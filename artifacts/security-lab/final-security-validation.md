@@ -116,6 +116,8 @@ Only the connector can see installed components and configuration state; only di
 
 ## 6. Static analysis against labelled fixtures
 
+*Measured on 0.2.1. The current rules and numbers are in §13 and §13.1.*
+
 Run: `rpscan audit-local --path runtime/wordpress` — 3,833 files, 1,555 PHP files, 44 s.
 
 | ID | Flaw | Detected | Rule reported | Verdict |
@@ -288,3 +290,58 @@ binary was run against the fixtures: 6 findings, one per injected flaw
 zero on the safe plugin. `owasp coverage --json` from the released binary lists
 both new checks. The connector plugin is unchanged and remains `0.2.1`, so it was
 not republished under a new version.
+
+## 13.1 Detection update — 0.3.0 (precision and remote coverage)
+
+### Static precision
+
+Added canonical WordPress sanitizers to the output rule: `wp_json_encode`, `sanitize_url`, `esc_url_raw`, `sanitize_hex_color`, `wp_kses_data`, `number_format_i18n`, `sanitize_file_name`.
+
+| Bundle | Total candidates | Core candidates | Lab flaws | Safe-plugin FPs |
+|---|---|---|---|---|
+| 0.2.0 | 200 | 195 | 4/6 | 2 |
+| 0.2.1 | 37 | 31 | 5/6 | 0 |
+| 0.2.2 | 44 | 38 | 6/6 | 0 |
+| **0.3.0** | **36** | **30** | **6/6** | **0** |
+
+The 30 remaining core candidates are unchanged in kind: 24 output, 1 SQL, 5 path-traversal hits in WordPress core/admin code. They stay candidates for human triage.
+
+### Remote scan coverage (measured on the real lab)
+
+`rpscan scan` now performs four additional bounded probes when the target already looks like WordPress. On the lab it produced **6 findings in 6 requests**:
+
+| Finding | Result on the lab | Note |
+|---|---|---|
+| `rpscan-rest-users-public` | low/high | `/wp-json/wp/v2/users` returned 200 with user records; usernames are not stored in the report |
+| `rpscan-readme-public` | info/high | `readme.html` served with WordPress 7.1.5 |
+| `rpscan-xmlrpc-public` | info/medium | `xmlrpc.php` answered 405 to GET |
+| `rpscan-config-missing-security-headers` | info/high | PHP development server sends none |
+| `rpscan-config-version-disclosure` | info/high | `X-Powered-By: PHP/8.5.4` |
+| `rpscan-rest-api-public` | info/high | REST index public |
+| `rpscan-debug-log-public` | not emitted | `wp-content/debug.log` returned 404, the correct negative |
+
+A non-WordPress fixture served from a plain server produces only the two baseline requests and none of the WordPress findings (unit test `TestRemoteSkipsWordPressProbesOnOtherTargets`). Every probe is re-authorized against the scope and redirect policy and shares the scan's request budget, so the scanner does not become an SSRF primitive.
+
+### Local archive auditing
+
+`rpscan audit-local --zip bundle.zip` extracts into a private temporary directory, audits it and removes it. Measured behaviour:
+
+| Test | Result |
+|---|---|
+| Plugin ZIP with `Plugin Name`/`Version` headers | component reported, version 1.2.3, report label = archive name |
+| Entry `../escaped.php`, absolute path or backslash traversal | rejected, nothing written outside the root |
+| Symlink entry | rejected (`ErrUnsupported`) |
+| Archive over the file/size limits | rejected (`ErrTooLarge`) |
+| Full WordPress tree ZIP or directory | same behaviour as `--path` |
+
+### Connector re-check on the rebuilt lab
+
+The connector plugin is unchanged at 0.2.1 and was re-exercised on a fresh WordPress 7.1.5 instance: 7 plugins, 3 themes, checks `pass/warn/warn/warn`, token stored as HMAC, inventory returned without token material. No connector code changed in 0.3.0.
+
+### OWASP matrix after 0.3.0
+
+27 checks: 12 implemented, 11 partial, 3 human-review, 1 not implemented. The four new remote checks are listed under A02 (readme/xmlrpc/debug log) and A07 (anonymous REST users) with their limitations.
+
+### Not changed
+
+AI remains `NOT_RUN` (no provider/credential). WPVulnerability remains unreachable (`context deadline exceeded`). Nonce-only static gaps remain undetected. No report history diff command exists yet; two reports can be compared by `finding.id`/fingerprint by hand.

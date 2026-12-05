@@ -1,6 +1,7 @@
 package cli_test
 
 import (
+	"archive/zip"
 	"bytes"
 	"context"
 	"encoding/json"
@@ -369,5 +370,83 @@ authorization_reference: "fixture"
 	}
 	if !strings.Contains(string(audit), `"job_start"`) || !strings.Contains(string(audit), `"job_stop"`) {
 		t.Fatalf("audit log incomplete: %s", audit)
+	}
+}
+
+func writeTestZip(t *testing.T, path string, entries map[string]string) {
+	t.Helper()
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := zip.NewWriter(f)
+	for name, body := range entries {
+		w, err := zw.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestAuditLocalAcceptsZipBundle(t *testing.T) {
+	dir := t.TempDir()
+	zipPath := filepath.Join(dir, "demo-plugin.zip")
+	writeTestZip(t, zipPath, map[string]string{
+		"demo-plugin/demo-plugin.php": "<?php\n/*\nPlugin Name: Demo Plugin\nVersion: 1.2.3\n*/\n",
+		"demo-plugin/readme.txt":      "demo",
+	})
+	out := filepath.Join(dir, "report.json")
+	code, stdout, stderr := runCLI(t, "audit-local", "--zip", zipPath, "--out", out, "--db", "none", "--no-semgrep")
+	if code != cli.ExitOK {
+		t.Fatalf("zip audit exit = %d\nstderr=%s\nstdout=%s", code, stderr, stdout)
+	}
+	data, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rep contracts.Report
+	if err := json.Unmarshal(data, &rep); err != nil {
+		t.Fatal(err)
+	}
+	if rep.Scan.Target.LocalRootLabel != "demo-plugin" {
+		t.Fatalf("label = %q, want demo-plugin", rep.Scan.Target.LocalRootLabel)
+	}
+	found := false
+	for _, component := range rep.Components {
+		if component.Slug == "demo-plugin" && component.Version == "1.2.3" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("plugin metadata not read from the archive: %+v", rep.Components)
+	}
+}
+
+func TestAuditLocalRejectsTraversalZip(t *testing.T) {
+	dir := t.TempDir()
+	zipPath := filepath.Join(dir, "evil.zip")
+	writeTestZip(t, zipPath, map[string]string{"../escaped.php": "<?php echo 1;"})
+	code, _, stderr := runCLI(t, "audit-local", "--zip", zipPath, "--out", filepath.Join(dir, "r.json"), "--db", "none")
+	if code != cli.ExitConfig {
+		t.Fatalf("exit = %d, want %d (stderr=%s)", code, cli.ExitConfig, stderr)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "escaped.php")); err == nil {
+		t.Fatal("traversal entry escaped the extraction directory")
+	}
+}
+
+func TestAuditLocalRequiresPathOrZip(t *testing.T) {
+	code, _, stderr := runCLI(t, "audit-local", "--db", "none")
+	if code != cli.ExitConfig || !strings.Contains(stderr, "--path or --zip") {
+		t.Fatalf("exit=%d stderr=%s", code, stderr)
 	}
 }

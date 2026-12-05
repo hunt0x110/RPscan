@@ -122,6 +122,27 @@ func Matrix() []Category {
 					WhatItSays: "Reports generator/version hints in headers and HTML.",
 				},
 				{
+					ID: "rpscan-readme-public", Title: "Public readme.html",
+					Status: StatusImplemented, Modes: []Mode{ModePassiveRemote}, Engine: "passive-checks",
+					RuleIDs: []string{"rpscan-readme-public"}, Evidence: []string{"http_observation"},
+					WhatItSays:  "Reports a publicly readable readme.html and the WordPress version it advertises.",
+					Limitations: []string{"Usually a hardening issue, not a vulnerability; the advertised version may be stale."},
+				},
+				{
+					ID: "rpscan-xmlrpc-public", Title: "XML-RPC endpoint reachability",
+					Status: StatusImplemented, Modes: []Mode{ModePassiveRemote}, Engine: "passive-checks",
+					RuleIDs: []string{"rpscan-xmlrpc-public"}, Evidence: []string{"http_observation"},
+					WhatItSays:  "Reports xmlrpc.php answering GET requests.",
+					Limitations: []string{"Reachability only: no XML-RPC method is called and no credentials are tested."},
+				},
+				{
+					ID: "rpscan-debug-log-public", Title: "Public debug.log",
+					Status: StatusImplemented, Modes: []Mode{ModePassiveRemote}, Engine: "passive-checks",
+					RuleIDs: []string{"rpscan-debug-log-public"}, Evidence: []string{"http_observation"},
+					WhatItSays:  "Reports a publicly readable wp-content/debug.log and its size (content is not stored).",
+					Limitations: []string{"Exposure only; the file may be stale or non-sensitive and needs manual review."},
+				},
+				{
 					ID: "rpscan-connector-config-checks", Title: "WordPress configuration checks",
 					Status: StatusImplemented, Modes: []Mode{ModeConnector}, Engine: "rpscan-connector",
 					RuleIDs:     []string{"rpscan-wp-debug-enabled", "rpscan-wp-file-edit", "rpscan-wp-xmlrpc"},
@@ -221,6 +242,13 @@ func Matrix() []Category {
 		{
 			ID: "A07", Name: "Authentication Failures",
 			Checks: []Check{
+				{
+					ID: "rpscan-rest-users-public", Title: "Anonymous REST user enumeration (remote)",
+					Status: StatusPartial, Modes: []Mode{ModePassiveRemote}, Engine: "passive-checks",
+					RuleIDs: []string{"rpscan-rest-users-public"}, Evidence: []string{"http_observation"},
+					WhatItSays:  "Reports an unauthenticated /wp-json/wp/v2/users response that contains user records.",
+					Limitations: []string{"Author enumeration is an exposure observation; user values are not stored in the report."},
+				},
 				{
 					ID: "rpscan-connector-rest-users", Title: "REST user enumeration surface",
 					Status: StatusPartial, Modes: []Mode{ModeConnector}, Engine: "rpscan-connector",

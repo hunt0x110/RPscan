@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -180,4 +181,129 @@ func TestRunRemotePreservesScopeViolationError(t *testing.T) {
 	if !errors.As(err, &violation) {
 		t.Fatalf("error type %T did not preserve scope.Violation: %v", err, err)
 	}
+}
+
+// TestRemoteWordPressExposureProbes covers the bounded WordPress probes: they
+// run only when the target looks like WordPress, and each observation becomes a
+// finding without copying response bodies into evidence.
+func TestRemoteWordPressExposureProbes(t *testing.T) {
+	var paths []string
+	var mu sync.Mutex
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		paths = append(paths, r.URL.Path)
+		mu.Unlock()
+		switch r.URL.Path {
+		case "/":
+			fmt.Fprint(w, `<html><head><meta name="generator" content="WordPress 6.4.2"></head><body><a href="/wp-content/themes/x/style.css">x</a></body></html>`)
+		case "/wp-json/":
+			fmt.Fprint(w, `{"namespaces":["wp/v2"]}`)
+		case "/wp-json/wp/v2/users":
+			fmt.Fprint(w, `[{"id":1,"name":"admin","slug":"admin"}]`)
+		case "/readme.html":
+			fmt.Fprint(w, "<h1>WordPress</h1> Version 6.4.2")
+		case "/xmlrpc.php":
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			fmt.Fprint(w, "XML-RPC server accepts POST requests only.")
+		case "/wp-content/debug.log":
+			fmt.Fprint(w, "[01-Jan-2026 00:00:00 UTC] PHP Notice: fixture")
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	rep := runFixtureScan(t, server.URL)
+	for _, want := range []string{
+		"rpscan-rest-users-public",
+		"rpscan-readme-public",
+		"rpscan-xmlrpc-public",
+		"rpscan-debug-log-public",
+	} {
+		found := false
+		for _, finding := range rep.Findings {
+			if finding.RuleID == want {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("missing finding %s", want)
+		}
+	}
+	if rep.Summary.RequestsToTarget != 6 {
+		t.Errorf("requests = %d, want 6 (root, REST index, four probes)", rep.Summary.RequestsToTarget)
+	}
+	for _, item := range rep.Evidence {
+		if strings.Contains(item.Excerpt, "admin") || strings.Contains(item.Excerpt, "PHP Notice") {
+			t.Fatalf("evidence leaked response body: %q", item.Excerpt)
+		}
+	}
+	if err := report.ValidateReport(rep); err != nil {
+		t.Fatalf("report invalid: %v", err)
+	}
+}
+
+// TestRemoteSkipsWordPressProbesOnOtherTargets keeps the scanner from spraying
+// WordPress paths at unrelated sites.
+func TestRemoteSkipsWordPressProbesOnOtherTargets(t *testing.T) {
+	var hits atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		if r.URL.Path == "/" {
+			fmt.Fprint(w, "<html><body>plain site</body></html>")
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	defer server.Close()
+	rep := runFixtureScan(t, server.URL)
+	if got := hits.Load(); got != 2 {
+		t.Fatalf("requests = %d, want 2 (root + REST index only)", got)
+	}
+	for _, finding := range rep.Findings {
+		switch finding.RuleID {
+		case "rpscan-rest-users-public", "rpscan-readme-public", "rpscan-xmlrpc-public", "rpscan-debug-log-public":
+			t.Fatalf("non-WordPress target produced %s", finding.RuleID)
+		}
+	}
+}
+
+// runFixtureScan executes a minimal passive scan against a fixture server.
+func runFixtureScan(t *testing.T, baseURL string) contracts.Report {
+	t.Helper()
+	u, err := scope.Normalize(baseURL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	target := &scope.Target{
+		BaseURL: baseURL + "/", AllowedHosts: []string{u.Hostname()}, AllowedPrefixes: []string{"/"},
+		MaxRequests: 20, MaxResponseBytes: 2 * 1024 * 1024, AllowPassiveScan: true,
+	}
+	scopeFile := &scope.File{
+		Version: 1,
+		Engagement: scope.Engagement{
+			Name: "exposure-fixture", AuthorizationReference: "ticket-fixture",
+			ExpiresAt: time.Now().Add(24 * time.Hour), LabMode: true,
+		},
+		Targets: []scope.Target{*target},
+		Policy:  scope.Policy{AllowRedirectsSameHost: true, MaxRedirects: 3, AllowPrivateTargets: true},
+	}
+	store, err := sqlite.Open(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	if err := store.Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	rep, err := orchestrator.RunRemote(context.Background(), orchestrator.RemoteOptions{
+		Scope: scopeFile, Target: target, URL: u, Offline: true,
+		AllowPrivate: true, MaxRequests: 20, MaxResponseBytes: 2 * 1024 * 1024,
+		Timeout: 3 * time.Second, TotalTimeout: 20 * time.Second, Concurrency: 2,
+		Store: store, Now: func() time.Time { return time.Date(2026, 12, 2, 10, 0, 0, 0, time.UTC) },
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return rep
 }

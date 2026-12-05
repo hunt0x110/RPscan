@@ -444,6 +444,12 @@ Measured on that lab:
 - direct scanning detected the WordPress version, the public REST index and missing headers, but **none** of the six injected code flaws;
 - the connector returned the full plugin/theme inventory and four configuration checks, with working pairing, revocation, rate limiting and audit;
 - 0.2.2 static analysis flags 6 of 6 flaws in the correct category (including path traversal and a missing capability check) and produces **zero** findings on the safe counterpart;
-- modelling WordPress sanitizers cut candidates on a clean WordPress tree from 200 to 37, and removed both false positives on the safe plugin.
+- modelling WordPress sanitizers cut candidates on a clean WordPress tree from 200 to 36, and removed both false positives on the safe plugin.
 
 The lab also found three real defects, fixed in 0.2.1: missing sanitizer modelling in the rules, a drifted embedded rule bundle, and a connector check that called the site over HTTP and always reported `unknown`.
+
+## 20. Version 0.3.0 — remote exposure checks and ZIP audits
+
+- The passive remote scan now also probes, only on targets that already look like WordPress: `/wp-json/wp/v2/users`, `/readme.html`, `/xmlrpc.php` and `/wp-content/debug.log`. Each is one bounded request inside the same scope, and no response body is stored.
+- `rpscan audit-local --zip bundle.zip` audits an unpacked plugin, theme or site archive. Extraction refuses absolute paths, `..`, symlinks and oversized archives; a pure plugin/theme bundle is reported from its header metadata.
+- The static rules model more WordPress sanitizers, cutting candidates on a clean tree from 44 to 36 while the lab fixtures stay at 6/6 with no false positives.

@@ -14,7 +14,7 @@ It does not exploit targets, and it does not pretend that a version match is pro
 
 | Capability | How it works | Default |
 |---|---|---|
-| Passive remote scan | Bounded `GET`/`HEAD` requests inside a declared scope file | on |
+| Passive remote scan | Bounded `GET`/`HEAD` requests inside a declared scope file, including readme/xmlrpc/users/debug.log exposure probes | on |
 | Local WordPress audit | Reads core/plugin/theme metadata and core checksums | on |
 | PHP static analysis | Optional Semgrep rules for taint-shaped data flow (candidates only) | on if Semgrep is installed |
 | Advisory matching | Version ranges from WPVulnerability, cached locally | on (`--offline` disables) |
@@ -48,8 +48,9 @@ cp scope.example.yaml scope.yaml && $EDITOR scope.yaml
 ./rpscan scan --url https://your-authorized-site.example \
   --scope scope.yaml --out report.json
 
-# 4. Or audit a local installation
+# 4. Or audit a local installation / an unpacked ZIP bundle
 ./rpscan audit-local --path /var/www/html --out local-report.json
+./rpscan audit-local --zip my-plugin.zip --out plugin-report.json
 
 # 5. Validate the report against the published schema
 ./rpscan validate-report --input report.json
@@ -136,7 +137,7 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 
 ## Release
 
-- Current release: [`v0.2.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.2)
+- Current release: [`v0.2.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0)
 - Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 
@@ -153,7 +154,7 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - Semgrep rules cover four taint patterns, not the whole injection space.
 - The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
 - AI output is machine-generated prose. It is never treated as a finding.
-- Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.2.2 rules produced 38 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; nonce-only gaps and most access-control logic are not.
+- Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.3.0 rules produced 30 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; nonce-only gaps and most access-control logic are not. `--zip` extraction rejects traversal, links and oversized archives.
 - A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis, while the static rules detected all six as candidates. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
 - No live AI provider and no live WordPress installation were exercised in the release environment: both paths are covered by loopback fixtures and static checks only, and are recorded as `NOT_RUN` in [`docs/test-results.md`](docs/test-results.md).
 

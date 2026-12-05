@@ -1,6 +1,6 @@
 # RPscan test results
 
-**Last verification:** 2026-12-05 (0.2.2 detection rules; real WordPress 7.1.5)
+**Last verification:** 2026-12-05 (0.3.0 remote checks, ZIP audit, sanitizer precision; real WordPress 7.1.5)
 **Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
 **Source state:** 0.2.0 build; repository `hunt0x110/RPscan`
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
@@ -15,8 +15,10 @@
 | Race detector | `go test -count=1 -race ./...` | PASS | no data races reported |
 | Build | `go build -trimpath -o rpscan ./cmd/rpscan` | PASS | binary reports `RPscan 0.2.0`, schema `1.0.0` |
 | Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 4 fixtures, `1/1: All tests passed` each |
-| Security lab (0.2.2) | `bash tests/security-lab/run-lab.sh` + `python3 summarize.py` | PASS | Real WordPress 7.1.5: direct scan 3 info findings / 0 flaws; static 6 of 6 flaws in the correct category, 0 safe-fixture false positives, 44 candidates total |
+| Security lab (0.3.0) | `bash tests/security-lab/run-lab.sh` + `python3 summarize.py` | PASS | Real WordPress 7.1.5: direct scan 6 findings / 6 requests (users, readme, xmlrpc added); static 6 of 6 flaws, 0 safe-fixture FPs, 36 candidates total |
 | New rules | `go test ./internal/analysis/semgrep/` + `bash scripts/test_semgrep_rules.sh` | PASS | annotation-derived expectations for 6 rules; path-traversal and access-control fixtures positive/negative |
+| Remote exposure probes | `go test ./internal/orchestrator/ ./internal/engines/passivechecks/` | PASS | 6-request lab scan; WordPress-only gating; no response bodies in evidence |
+| ZIP auditing | `go test ./internal/archive/ ./internal/cli/` | PASS | traversal/symlink/size rejection; bundle metadata detected from archive |
 | Semgrep tree scanning | `go test ./internal/analysis/semgrep/` | PASS | fixture inside `tests/` is scanned through explicit file targets; symlinks outside the root are skipped |
 | Report schema validation | `rpscan validate-report` inside CLI tests and the docs lab | PASS | reports validate against `report.v1.schema.json` |
 | Secret pattern scan | `grep -rInE 'ghp_|github_pat_|sk-|AKIA|BEGIN .*PRIVATE KEY|xox[baprs]-'` | PASS | no matches in tracked text files |

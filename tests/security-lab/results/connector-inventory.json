@@ -1,6 +1,6 @@
 {
   "checks": {
-    "generated_at": "2026-12-04T23:32:28+00:00",
+    "generated_at": "2026-12-05T04:04:48+00:00",
     "checks": [
       {
         "id": "rpscan-wp-debug-enabled",
@@ -44,7 +44,7 @@
       "REST user enumeration is evaluated by an in-process anonymous dispatch of /wp/v2/users; server-level rules outside WordPress are not visible."
     ]
   },
-  "fetched_at": "2026-12-04T23:32:28.24525437Z",
+  "fetched_at": "2026-12-05T04:04:48.271899631Z",
   "inventory": {
     "wordpress_version": "7.1.5",
     "php_version": "8.5.4",
@@ -87,7 +87,7 @@
         "slug": "rpscan-lab-safe",
         "name": "RPscan Lab Safe",
         "version": "1.0.1",
-        "active": true,
+        "active": false,
         "update_available": false
       },
       {
@@ -95,7 +95,7 @@
         "slug": "rpscan-lab-vuln",
         "name": "RPscan Lab Vulnerable",
         "version": "1.0.0",
-        "active": true,
+        "active": false,
         "update_available": false
       },
       {
@@ -133,7 +133,7 @@
         "update_available": false
       }
     ],
-    "generated_at": "2026-12-04T23:32:28+00:00",
+    "generated_at": "2026-12-05T04:04:48+00:00",
     "limitations": [
       "Inventory is what WordPress reports about itself; files are not read.",
       "Plugin versions are only as accurate as plugin headers.",
@@ -151,7 +151,7 @@
     "php_version": "8.5.4",
     "site_url": "http://127.0.0.1:18090",
     "read_only": true,
-    "server_time": "2026-12-04T23:32:28+00:00"
+    "server_time": "2026-12-05T04:04:48+00:00"
   },
   "site": "http://127.0.0.1:18090"
 }

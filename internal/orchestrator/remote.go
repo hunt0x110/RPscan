@@ -148,6 +148,42 @@ func RunRemote(ctx context.Context, opts RemoteOptions) (contracts.Report, error
 		}
 	}
 
+	// WordPress-specific exposure probes. They only run when the target already
+	// looks like WordPress, so a scan of an unrelated site does not spray
+	// WordPress paths. Each probe is bounded by the same scope, redirect policy
+	// and request budget as the root fetch; a probe that is denied or fails is
+	// skipped rather than failing the scan.
+	if looksLikeWordPress(root, extra["wp-json"]) {
+		probes := []struct {
+			key   string
+			path  string
+			query string
+		}{
+			{key: "rest-users", path: "wp-json/wp/v2/users", query: "per_page=1"},
+			{key: "readme", path: "readme.html"},
+			{key: "xmlrpc", path: "xmlrpc.php"},
+			{key: "debug-log", path: "wp-content/debug.log"},
+		}
+		for _, probe := range probes {
+			probeURL := *opts.URL
+			probeURL.Path = path.Join(probeURL.Path, probe.path)
+			probeURL.RawQuery = probe.query
+			if _, perr := scope.Normalize(probeURL.String()); perr != nil {
+				continue
+			}
+			if err := opts.Target.Authorize(&probeURL); err != nil {
+				continue
+			}
+			opts.Progress("probing /" + probe.path)
+			if res, perr := client.Fetch(ctx, probeURL.String()); perr == nil {
+				extra[probe.key] = res
+			}
+			if ctx.Err() != nil {
+				break
+			}
+		}
+	}
+
 	rec := evidence.New()
 	emit := analyzer.New()
 	engineInput := contracts.EngineInput{
@@ -447,3 +483,16 @@ func skippedCoverage(reason string) []contracts.EngineCoverage {
 
 // Compile-time check that the SQLite store satisfies the provider cache.
 var _ providers.Cache = (contracts.Store)(nil)
+
+// looksLikeWordPress keeps WordPress-specific probes off unrelated targets.
+func looksLikeWordPress(root *contracts.FetchResult, rest *contracts.FetchResult) bool {
+	if root == nil {
+		return false
+	}
+	if rest != nil && (rest.Status == 200 || rest.Status == 401 || rest.Status == 403) {
+		return true
+	}
+	body := strings.ToLower(string(root.Body))
+	return strings.Contains(body, "wp-content") || strings.Contains(body, "wp-includes") ||
+		strings.Contains(body, "content=\"wordpress")
+}

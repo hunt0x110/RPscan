@@ -35,6 +35,7 @@ var (
 // LocalOptions configures a local WordPress audit.
 type LocalOptions struct {
 	Root                 string
+	Label                string // optional report label, e.g. the archive name
 	AllowProviderNetwork bool
 	SemgrepBinary        string
 	SemgrepRules         string
@@ -52,12 +53,16 @@ func RunLocal(ctx context.Context, opts LocalOptions) (contracts.Report, error) 
 	}
 	started := now()
 	scanID := id.New("scan")
+	rootLabel := filepath.Base(opts.Root)
+	if strings.TrimSpace(opts.Label) != "" {
+		rootLabel = strings.TrimSpace(opts.Label)
+	}
 	rep := contracts.Report{
 		Scan: contracts.ScanInfo{
 			ID:        scanID,
 			StartedAt: started,
 			Mode:      contracts.ModeLocalAudit,
-			Target:    contracts.ReportTarget{Kind: "local", LocalRootLabel: filepath.Base(opts.Root)},
+			Target:    contracts.ReportTarget{Kind: "local", LocalRootLabel: rootLabel},
 		},
 		Tool: toolInfo(),
 	}
@@ -447,7 +452,99 @@ func scanTree(ctx context.Context, root string, now func() time.Time, rec *evide
 		}
 		components = append(components, component)
 	}
+	if len(components) == 0 {
+		bundle, berr := detectBundle(ctx, root, now, rec)
+		if berr != nil {
+			return nil, stats, berr
+		}
+		if bundle != nil {
+			components = append(components, *bundle)
+		}
+	}
 	return components, stats, nil
+}
+
+// detectBundle handles an archive or directory that is a single plugin or theme
+// rather than a full WordPress tree (for example a ZIP downloaded from the plugin
+// directory). Without it, `audit-local --zip plugin.zip` would read no metadata.
+func detectBundle(ctx context.Context, root string, now func() time.Time, rec *evidence.Recorder) (*contracts.Component, error) {
+	var candidate string
+	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || candidate != "" {
+			return nil
+		}
+		if d.IsDir() {
+			rel, _ := filepath.Rel(root, path)
+			if rel != "." && strings.Count(filepath.ToSlash(rel), "/") >= 2 {
+				return fs.SkipDir
+			}
+			return nil
+		}
+		if !strings.EqualFold(filepath.Ext(path), ".php") {
+			return nil
+		}
+		head, rerr := readHeader(path)
+		if rerr != nil {
+			return nil
+		}
+		if pluginNameRe.MatchString(head) || themeNameRe.MatchString(head) {
+			candidate = path
+		}
+		return nil
+	})
+	if candidate == "" {
+		return nil, nil
+	}
+	head, err := readHeader(candidate)
+	if err != nil {
+		return nil, nil
+	}
+	rel, _ := filepath.Rel(root, candidate)
+	slug := filepath.Base(filepath.Dir(rel))
+	if slug == "." || slug == string(filepath.Separator) || slug == "" {
+		slug = filepath.Base(root)
+	}
+	component := contracts.Component{
+		Slug:                slug,
+		VersionConfidence:   contracts.ConfidenceUnknown,
+		VersionEvidenceKind: "bundle_header_without_version",
+		InstalledState:      "inferred",
+		ActiveState:         "unknown",
+		Limitations:         []string{"bundle metadata read from an archive or directory; the component is not necessarily installed or active"},
+	}
+	excerpt := ""
+	if name := pluginNameRe.FindStringSubmatch(head); len(name) == 2 {
+		component.Type = contracts.ComponentPlugin
+		component.Name = strings.TrimSpace(name[1])
+		excerpt = "plugin header: " + component.Name
+		if v := pluginVersionRe.FindStringSubmatch(head); len(v) == 2 {
+			component.Version = v[1]
+			excerpt += "\nVersion: " + component.Version
+			component.VersionConfidence = contracts.ConfidenceHigh
+			component.VersionEvidenceKind = "local_metadata"
+		}
+	} else if name := themeNameRe.FindStringSubmatch(head); len(name) == 2 {
+		component.Type = contracts.ComponentTheme
+		component.Name = strings.TrimSpace(name[1])
+		excerpt = "theme header: " + component.Name
+		if v := themeVersionRe.FindStringSubmatch(head); len(v) == 2 {
+			component.Version = v[1]
+			excerpt += "\nVersion: " + component.Version
+			component.VersionConfidence = contracts.ConfidenceHigh
+			component.VersionEvidenceKind = "local_metadata"
+		}
+	} else {
+		return nil, nil
+	}
+	eid, err := rec.Record(ctx, contracts.Evidence{
+		Kind: contracts.EvidenceComponent, Source: filepath.ToSlash(rel), ObservedAt: now(),
+		Method: "local bundle header read", Excerpt: excerpt, RedactionApplied: true,
+	})
+	if err != nil {
+		return nil, err
+	}
+	component.EvidenceIDs = []string{eid}
+	return &component, nil
 }
 
 func sortedKeys(values map[string]bool) []string {

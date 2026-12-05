@@ -7,12 +7,14 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
 
 	"github.com/hunt0x110/rpscan/internal/ai"
 	"github.com/hunt0x110/rpscan/internal/analysis/semgrep"
+	"github.com/hunt0x110/rpscan/internal/archive"
 	"github.com/hunt0x110/rpscan/internal/buildinfo"
 	"github.com/hunt0x110/rpscan/internal/connector"
 	"github.com/hunt0x110/rpscan/internal/contracts"
@@ -173,6 +175,7 @@ func (a *app) cmdAuditLocal(args []string) int {
 	fs := flag.NewFlagSet("audit-local", flag.ContinueOnError)
 	fs.SetOutput(a.errw)
 	root := fs.String("path", "", "local WordPress root")
+	zipPath := fs.String("zip", "", "local plugin/theme/site ZIP to extract and audit")
 	outPath := fs.String("out", "rpscan-local-report.json", "JSON report path")
 	allowNetwork := fs.Bool("allow-provider-network", false, "allow core checksum lookup")
 	noSemgrep := fs.Bool("no-semgrep", false, "disable local Semgrep analysis")
@@ -190,8 +193,12 @@ func (a *app) cmdAuditLocal(args []string) int {
 		a.errorf("unexpected positional arguments: %s\n", strings.Join(fs.Args(), " "))
 		return ExitConfig
 	}
-	if strings.TrimSpace(*root) == "" {
-		a.errorf("--path is required\n")
+	if strings.TrimSpace(*root) == "" && strings.TrimSpace(*zipPath) == "" {
+		a.errorf("--path or --zip is required\n")
+		return ExitConfig
+	}
+	if strings.TrimSpace(*root) != "" && strings.TrimSpace(*zipPath) != "" {
+		a.errorf("--path and --zip are mutually exclusive\n")
 		return ExitConfig
 	}
 	if *timeout <= 0 || *timeout > 30*time.Minute {
@@ -207,10 +214,30 @@ func (a *app) cmdAuditLocal(args []string) int {
 		defer store.Close()
 	}
 
+	auditRoot := *root
+	label := ""
+	if strings.TrimSpace(*zipPath) != "" {
+		tmp, terr := os.MkdirTemp("", "rpscan-audit-*")
+		if terr != nil {
+			a.errorf("cannot create extraction directory: %v\n", terr)
+			return ExitError
+		}
+		defer os.RemoveAll(tmp)
+		stats, xerr := archive.ExtractZip(*zipPath, tmp, archive.DefaultLimits())
+		if xerr != nil {
+			a.errorf("cannot extract %s: %v\n", *zipPath, xerr)
+			return ExitConfig
+		}
+		a.progress(fmt.Sprintf("extracted %d files (%d bytes) from %s", stats.Files, stats.Bytes, filepath.Base(*zipPath)))
+		auditRoot = tmp
+		label = strings.TrimSuffix(filepath.Base(*zipPath), filepath.Ext(*zipPath))
+	}
+
 	auditCtx, cancel := context.WithTimeout(a.ctx, *timeout)
 	defer cancel()
 	rep, runErr := orchestrator.RunLocal(auditCtx, orchestrator.LocalOptions{
-		Root:                 *root,
+		Root:                 auditRoot,
+		Label:                label,
 		AllowProviderNetwork: *allowNetwork,
 		SemgrepRules:         *rules,
 		SkipSemgrep:          *noSemgrep,

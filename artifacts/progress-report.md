@@ -114,3 +114,17 @@ Main report: `artifacts/security-lab/final-security-validation.md`.
 | Tests | PASS | 6/6 annotated fixture files, Go suite, race, vet |
 | Release | done, verified | tag/release `v0.2.2` (commit `50d1288…`), 5 assets, re-downloaded and checksum-verified; released binary detects 6/6 fixtures with 0 safe FPs |
 
+## Unified final mission (2026-12-05, 0.3.0)
+
+| Step | State | Evidence |
+|---|---|---|
+| Report consistency | checked | lab numbers re-derived from `results/local-audit.json`; §6 marked as 0.2.1 measurement, §13/§13.1 current |
+| Sanitizer precision | done | 44 → 36 candidates (38 → 30 core), 6/6 lab flaws, 0 safe FPs |
+| Remote exposure checks | done | REST users, readme, xmlrpc, debug.log; 6 requests, 6 findings on the lab; gated to WordPress-looking targets |
+| ZIP audit | done | `--zip` with traversal/symlink/size rejection and bundle metadata detection |
+| Connector re-check | done | plugin 0.2.1 unchanged, fresh lab: 7 plugins, 3 themes, 4 checks |
+| OWASP matrix | updated | 27 checks: 12 implemented, 11 partial, 3 human, 1 not implemented |
+| Tests | pending | full suite + release verification for 0.3.0 |
+| AI | NOT_RUN | no provider/credential |
+| WPVulnerability | NOT_RUN | unreachable |
+

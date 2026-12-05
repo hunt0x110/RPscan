@@ -1,20 +1,20 @@
 # OWASP Top 10:2025 coverage
 
-Generated from `rpscan owasp coverage --json` on the 0.2.2 build. The matrix is the source of truth: the CLI prints the same data.
+Generated from `rpscan owasp coverage --json` on the 0.3.0 build. The matrix is the source of truth: the CLI prints the same data.
 
 Status values: `implemented` (runs and produces evidence), `partial` (real check, observable subset only), `human_review_required` (no automated check exists), `not_implemented`.
 
-Summary: {'human_review_required': 3, 'implemented': 9, 'not_implemented': 1, 'partial': 10}
+Summary: {'human_review_required': 3, 'implemented': 12, 'not_implemented': 1, 'partial': 11}
 
 | Category | Implemented | Partial | Human review | Not implemented |
 |---|---|---|---|---|
 | A01 Broken Access Control | 0 | 3 | 1 | 0 |
-| A02 Security Misconfiguration | 3 | 0 | 0 | 0 |
+| A02 Security Misconfiguration | 6 | 0 | 0 | 0 |
 | A03 Software Supply Chain Failures | 2 | 1 | 0 | 0 |
 | A04 Cryptographic Failures | 2 | 0 | 0 | 0 |
 | A05 Injection | 0 | 3 | 0 | 0 |
 | A06 Insecure Design | 0 | 0 | 1 | 0 |
-| A07 Authentication Failures | 0 | 1 | 0 | 0 |
+| A07 Authentication Failures | 0 | 2 | 0 | 0 |
 | A08 Software or Data Integrity Failures | 1 | 1 | 0 | 0 |
 | A09 Security Logging and Alerting Failures | 1 | 0 | 0 | 1 |
 | A10 Mishandling of Exceptional Conditions | 0 | 1 | 1 | 0 |
@@ -36,6 +36,9 @@ Not covered: Object-level authorization in custom REST routes; Role/capability e
 |---|---|---|---|---|
 | `rpscan-config-missing-security-headers` — Missing hardening headers | implemented | passive-remote | passive-checks | — |
 | `rpscan-config-version-disclosure` — Version disclosure | implemented | passive-remote | passive-checks | — |
+| `rpscan-readme-public` — Public readme.html | implemented | passive-remote | passive-checks | Usually a hardening issue, not a vulnerability; the advertised version may be stale. |
+| `rpscan-xmlrpc-public` — XML-RPC endpoint reachability | implemented | passive-remote | passive-checks | Reachability only: no XML-RPC method is called and no credentials are tested. |
+| `rpscan-debug-log-public` — Public debug.log | implemented | passive-remote | passive-checks | Exposure only; the file may be stale or non-sensitive and needs manual review. |
 | `rpscan-connector-config-checks` — WordPress configuration checks | implemented | wordpress-connector | rpscan-connector | Only runs when the RPscan Connector plugin is installed and paired. |
 
 Not covered: Web server configuration files; PHP ini hardening; Object caching and proxy configuration
@@ -81,6 +84,7 @@ Not covered: Threat modelling; Business-logic abuse cases; Abuse-rate and anti-a
 
 | Check | Status | Modes | Engine | Limitations |
 |---|---|---|---|---|
+| `rpscan-rest-users-public` — Anonymous REST user enumeration (remote) | partial | passive-remote | passive-checks | Author enumeration is an exposure observation; user values are not stored in the report. |
 | `rpscan-connector-rest-users` — REST user enumeration surface | partial | wordpress-connector | rpscan-connector | Enumeration surface is not a credential attack; no login testing is performed. |
 
 Not covered: Password policy; MFA enforcement; Session and cookie handling; Credential stuffing resistance

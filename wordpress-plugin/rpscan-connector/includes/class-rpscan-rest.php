@@ -24,6 +24,7 @@ class RPscan_REST {
 			'ping'      => array( $this, 'ping' ),
 			'inventory' => array( $this, 'inventory' ),
 			'checks'    => array( $this, 'checks' ),
+			'scan'      => array( $this, 'scan' ),
 		);
 		foreach ( $routes as $name => $callback ) {
 			register_rest_route(
@@ -112,5 +113,29 @@ class RPscan_REST {
 	 */
 	public function checks() {
 		return new WP_REST_Response( RPscan_Checks::collect(), 200 );
+	}
+
+	/**
+	 * Last dashboard scan (read-only). Lets CI consume the same report the
+	 * WordPress administrator sees, without shell access to the site.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function scan() {
+		$scan = RPscan_Scanner::last();
+		$inv  = RPscan_Inventory::collect();
+		return new WP_REST_Response(
+			array(
+				'scan'      => $scan,
+				'inventory' => $inv,
+				'plugin'    => array(
+					'plugin_version'    => RPSCAN_CONNECTOR_VERSION,
+					'wordpress_version' => get_bloginfo( 'version' ),
+					'read_only'         => true,
+				),
+				'server_time' => gmdate( 'c' ),
+			),
+			200
+		);
 	}
 }

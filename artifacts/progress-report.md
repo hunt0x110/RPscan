@@ -243,3 +243,48 @@ First remaining action: operator enters AI key locally; otherwise push 0.3.1 whe
 - Prompt-injection test: invented ID dropped, severity unchanged.
 - AI disabled: exits 2, no network. Key stored 0600 only.
 - Fixed a real triage failure: 1024 output tokens truncated the JSON; raised to 4096.
+
+## Connector 0.3.0 engine + AI + visible UI (resumed session 4, 2026-12-06)
+
+State at start: working tree carried an uncommitted connector redesign (scanner
+engine, scan REST controller, 1298-line admin, plugin version 0.3.0). The lab
+container was `Up (healthy)` with plugin 0.2.1 inside; AI key existed
+(`~/.config/rpscan/deepseek.key`, 0600, 35 bytes) and `ai status --check` was
+never run in this session until now.
+
+| Phase | Result | Evidence |
+|---|---|---|
+| State reconciliation | done | Docker `security-lab-web-1` healthy; WP 7.1.5 / PHP 8.5.4; plugin activated in DB; AI config present without exposing the key |
+| AI live | **PASS** | `ai status --check` → `reachable=true model_present=true`; `ai triage` on the real 44-finding report → 2 requests, 12 annotations, 0 scanner-field changes, 0 fabricated IDs, source code withheld |
+| Plugin deployment | done | source 0.3.0 copied into the lab (`docker cp`, no restart), `php8.5 -l` 10/10 clean, HTTP 200 |
+| Defect: anonymous dispatch | fixed | settings probe reported “anonymous … HTTP 200” (false HIGH) while real cURL is 401; new `anonymous_dispatch()` drops to user 0 and restores |
+| Defect: core routes | fixed | 11/11 “missing permission callback” routes were core public routes; allowlisted, non-core only |
+| Defect: severity honesty | fixed | upload check no longer `critical`/low-confidence; executable files → `FAIL`/high, otherwise `WARN`/medium |
+| New check | added | `rpscan-access-nonce-only` (tokenizer over installed plugins, AJAX/admin-post only) finds `LAB-NONCE-01` at `rpscan-lab-vuln.php:56`, ignores the safe twin and akismet |
+| Check count | 92 | full scan `scan-20261205210402-25aaac`: completed, 92/92, 0 errors, 2 s; pass 48 / warn 27 / fail 0 / not_run 16 / n/a 1; severity 0/7/8/10 |
+| Self-test | **135 PASS / 0 FAIL** | `plugin-selftest.php` in the live WordPress: registry floor, contract fields, history/diff/triage, quick scan, authorization negatives, regression suite |
+| Read-only | PASS | SHA-256 over every site `.php`/`.htaccess` identical before/after a 92-check scan (`6afa7ad9…`) |
+| Token leakage | PASS | pairing token absent from A, B, C, C3 and AI reports |
+| Visible UI | PASS | Chrome 158 (isolated profile) drove the real admin: 26/26 checks, live `Running 54 / 92 checks`, 12 screenshots in `artifacts/security-lab/images/connector-0.3.0/` |
+| Visible terminal | PASS | ptyxis window ran `run-visible-tests.sh`: scope, A (6 requests/6 findings), B (44 findings, 7/7 planted, 0 safe-FP), C inventory, C2 fake token → 401, C3 dashboard report, D1 AI status, D2 AI triage |
+| CLI CI path | added | `rpscan connector scan --site … [--fail-on warn\|fail]`; unit test `TestConnectorScanFetchesDashboardReport` |
+| Regression guards | added | Go: ≥60 checks, single anonymous dispatch, no unproven critical, core allowlist; PHP self-test: fixture accuracy + escaping/capability/nonce counts |
+| Go gate | PASS | `gofmt -l .` empty, `go vet ./...` clean, `go test -count=1 ./...` 23 packages ok |
+| Semgrep fixtures | PASS | `scripts/test_semgrep_rules.sh`, `1/1` per fixture file |
+| Plugin ZIP | PASS | `dist/rpscan-connector-0.3.0.zip`, sha256 `89f2aae6…` |
+| Docs | done | `docs/{en,fa,ru}/connector.md` (18 topics each), README EN/FA connector + limitation sections corrected to measured facts, OWASP matrix wording, lab READMEs with the fixture map |
+| Reports | done | `artifacts/security-lab/final-security-validation.md` §21; `docs/test-results.md` 2026-12-06 gate |
+
+Known limits after this session:
+
+- Multisite, real MariaDB/MySQL and HTTPS remain `NOT_RUN` (lab is single-site
+  SQLite over loopback HTTP).
+- HTTP-header checks stay `NOT_RUN` inside the plugin on a single-threaded
+  `php -S`; Path A covers them.
+- Live plugin vulnerability feed and core checksum API are unreachable here.
+- CI workflow publication is still blocked by credential scope.
+- Release `v0.3.1` is not published; `v0.3.0` remains the released tag.
+
+First remaining action: publish `v0.3.1`/connector `0.3.0` when a credential with
+`repo` + `workflow` scope is available; otherwise the local commit is the
+deliverable.

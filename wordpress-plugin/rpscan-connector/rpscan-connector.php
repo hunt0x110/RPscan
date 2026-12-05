@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       RPscan Connector
  * Plugin URI:        https://github.com/hunt0x110/RPscan
- * Description:       Read-only evidence connector for the RPscan WordPress security scanner. Exposes an authenticated inventory and configuration checks; it never edits files, settings or content.
- * Version:           0.2.1
+ * Description:       Read-only WordPress security, health and performance dashboard plus an authenticated evidence connector for the RPscan scanner. It never edits files, settings or content.
+ * Version:           0.3.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            hunt0x110
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RPSCAN_CONNECTOR_VERSION', '0.2.1' );
+define( 'RPSCAN_CONNECTOR_VERSION', '0.3.0' );
 define( 'RPSCAN_CONNECTOR_FILE', __FILE__ );
 define( 'RPSCAN_CONNECTOR_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -25,7 +25,9 @@ require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-auth.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-audit.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-inventory.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-checks.php';
+require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-scanner.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-rest.php';
+require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-scan-rest.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-admin.php';
 
 /**
@@ -37,11 +39,19 @@ function rpscan_connector_boot() {
 	$rest = new RPscan_REST();
 	add_action( 'rest_api_init', array( $rest, 'register_routes' ) );
 
+	$scan_rest = new RPscan_Scan_REST();
+	add_action( 'rest_api_init', array( $scan_rest, 'register_routes' ) );
+
 	if ( is_admin() ) {
 		$admin = new RPscan_Admin();
 		add_action( 'admin_menu', array( $admin, 'register_menu' ) );
 		add_action( 'admin_post_rpscan_connector_save', array( $admin, 'handle_save' ) );
 		add_action( 'admin_post_rpscan_connector_revoke', array( $admin, 'handle_revoke' ) );
+		add_action( 'admin_post_rpscan_scan_run', array( $admin, 'handle_scan' ) );
+		add_action( 'admin_post_rpscan_export', array( $admin, 'handle_export' ) );
+		add_action( 'admin_post_rpscan_triage', array( $admin, 'handle_triage' ) );
+		add_action( 'admin_post_rpscan_ai_save', array( $admin, 'handle_ai_save' ) );
+		add_action( 'admin_post_rpscan_perf_save', array( $admin, 'handle_perf_save' ) );
 	}
 }
 add_action( 'plugins_loaded', 'rpscan_connector_boot' );

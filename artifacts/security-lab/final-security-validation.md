@@ -697,3 +697,65 @@ provider call; manual scanning never depends on AI.
 
 Reconfigured `max-output-tokens` to 4096 (the default 1024 truncated the 12-note
 JSON for the first attempt). Limits: 4 requests, 60 s timeout.
+
+## 21. Connector 0.3.0 — independent check engine (real WordPress, visible UI)
+
+Session date: 2026-12-06 (UTC). Lab: Docker container `security-lab-web-1`,
+WordPress 7.1.5 / PHP 8.5.4 / SQLite drop-in, `127.0.0.1:18090`, `Up (healthy)`.
+The plugin directory in the container was replaced with the 0.3.0 source
+(`docker cp`, no container restart) and every PHP file was linted
+(`php8.5 -l`: 10/10 clean).
+
+### Engine
+
+| Item | Result |
+|---|---|
+| Registered checks | **92** distinct IDs, catalogued in the Diagnostics page |
+| Full scan | `scan-20261205210402-25aaac`, `completed`, 92/92, 0 errors, 2 s |
+| Status split | pass 48 · warn 27 · fail 0 · not_run 16 · n/a 1 · error 0 |
+| Severity split (warn/fail only) | critical 0 · high 7 · medium 8 · low 10 |
+| Finding contract | `check_id`, `finding_id`, `category`, `title`, `severity`, `confidence`, `status`, `evidence`, `observed_at`, `engine` present on all 92 |
+| Quick vs full | quick 75 checks / full 92 (75 full-only checks excluded correctly) |
+| Evidence file | `tests/security-lab/results/connector-scan-0.3.0.json` |
+
+Categories: core 14, config 13, access 12, supply 15, files 15, http 10, db 8,
+perf 5. 16 checks report `NOT RUN` on purpose (HTTP headers on a single-threaded
+`php -S`, checksum API, advisory feed, rate-limit/DDoS, response timing) and are
+never counted as passes.
+
+### Defects found and fixed in this session
+
+| Defect | Evidence | Fix |
+|---|---|---|
+| In-process REST probes ran as the logged-in administrator while the evidence said “anonymous”, producing a false `HIGH` “REST settings exposure → HTTP 200” | real anonymous cURL returns 401; the connector reported 200 | new `anonymous_dispatch()` drops to `wp_set_current_user(0)` and restores the previous user; all five probes use it |
+| `rpscan-access-rest-open` reported 11 core WordPress public routes (REST index, oEmbed, editor) as missing authorization | 11/11 were core routes | core public routes and namespace indexes are allowlisted; only non-core routes with no permission callback are reported |
+| `rpscan-upload-php-exec` declared `critical` severity with `low` confidence for “no guard file” | severity/confidence pair in the scan JSON | rewritten: scans uploads for real executable files (`FAIL`/`high`/`high` when found), otherwise `WARN`/`medium` with the scanned file count |
+| Nonce-without-capability handlers were not covered | `LAB-NONCE-01` fixture existed but nothing reported it | new check `rpscan-access-nonce-only`: tokenizer pass over installed plugin code, limited to AJAX/admin-post callbacks, reports `file:line [hook]` |
+| First version of that check flagged akismet's `display_start_page()` (capability is enforced by the admin menu) | static pass over 67 files | hook-callback restriction removed the false positive; only ajax/admin-post callbacks are evaluated |
+
+### Verification
+
+| Test | Command | Result |
+|---|---|---|
+| PHP syntax | `php8.5 -l` on 10 plugin files + self-test | 11/11 clean |
+| In-WordPress self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | **135 passed / 0 failed** (registry, engine, contract, history, diff, triage, quick scan, authorization negatives, anonymous-dispatch regression, severity honesty, fixture accuracy, output escaping) |
+| Authorization negatives | self-test | anonymous 403, subscriber 403, admin without nonce 403, admin with capability+nonce allowed |
+| Read-only proof | SHA-256 over every `.php`/`.htaccess` in the WordPress tree before and after a 92-check scan | identical (`6afa7ad9…`) |
+| Token leakage | pairing token searched in A/B/C/C3/AI reports | absent in all five |
+| Visible UI run | Chrome 158 (isolated profile) driving the real admin | 26/26 UI checks pass; live progress showed `Running 54 / 92 checks — rpscan-http-csp`; screenshots `artifacts/security-lab/images/connector-0.3.0/` |
+| Responsive / theme | 390 px viewport, dark toggle | 0 px overflow; dark palette `#101214` / `#f0f0f1` |
+| CLI CI path | `rpscan connector scan --fail-on warn` | fetch + summary + gate implemented and unit-tested (`TestConnectorScanFetchesDashboardReport`) |
+| Go regression guards | `internal/connector/plugin_test.go` | ≥60 checks, anonymous dispatch only, no unproven critical, core-route allowlist |
+
+### Three-path result on the same lab (fresh, this session)
+
+| Path | Command | Result |
+|---|---|---|
+| A remote | `rpscan scan --url http://127.0.0.1:18090/ --scope scope.lab.yaml --offline` | 6 requests, 6 findings (5 info, 1 low) |
+| B local static | `rpscan audit-local --path runtime/wordpress` | 44 findings; 7/7 planted flaws on the vulnerable fixture, 0 on the safe twin |
+| C connector | dashboard Full Scan + `connector inventory` + `connector scan` | 92 checks, 7 plugins / 3 themes, 0 errors |
+| C negative | `connector inventory` with a fake 40-char token | HTTP 401, exit 3 |
+| D AI | `ai status --check` + `ai triage` on the 44-finding report | reachable, 2 requests, 12 annotations, 0 scanner-field changes, 0 fabricated IDs |
+
+Overlap rule applied: the same flaw seen by B (static taint) and C (runtime
+authorization) is recorded once per engine, not as two vulnerabilities.

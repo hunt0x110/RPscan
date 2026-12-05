@@ -130,11 +130,11 @@ func TestAdminActionsUseCapabilityAndNonce(t *testing.T) {
 func TestPluginMetadataMatchesRelease(t *testing.T) {
 	files := readAll(t, pluginDir(t))
 	main := files["rpscan-connector.php"]
-	if !strings.Contains(main, "Version:           0.2.1") {
-		t.Fatalf("plugin header version must be 0.2.1")
+	if !strings.Contains(main, "Version:           0.3.0") {
+		t.Fatalf("plugin header version must be 0.3.0")
 	}
-	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.2.1' );") {
-		t.Fatalf("plugin constant version must be 0.2.1")
+	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.3.0' );") {
+		t.Fatalf("plugin constant version must be 0.3.0")
 	}
 	if !strings.Contains(main, "defined( 'ABSPATH' ) || exit;") {
 		t.Fatalf("plugin must block direct access")
@@ -143,8 +143,8 @@ func TestPluginMetadataMatchesRelease(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readme.txt missing: %v", err)
 	}
-	if !strings.Contains(string(readme), "Stable tag: 0.2.1") {
-		t.Fatalf("readme stable tag must be 0.2.1")
+	if !strings.Contains(string(readme), "Stable tag: 0.3.0") {
+		t.Fatalf("readme stable tag must be 0.3.0")
 	}
 	uninstall := files["uninstall.php"]
 	for _, option := range []string{"rpscan_connector_token_hash", "rpscan_connector_audit", "rpscan_connector_allow_insecure_local"} {
@@ -187,5 +187,70 @@ func TestChecksAvoidNestedHTTPCalls(t *testing.T) {
 	}
 	if !strings.Contains(checks, "new WP_REST_Request(") {
 		t.Fatalf("in-process dispatch should build a WP_REST_Request")
+	}
+}
+
+// TestScannerRegistryMeetsCoverageFloor keeps the independent check engine from
+// silently shrinking. The documented floor is 60 real checks; the engine ships
+// more, and a drop below the floor is a regression, not a refactor.
+func TestScannerRegistryMeetsCoverageFloor(t *testing.T) {
+	files := readAll(t, pluginDir(t))
+	scanner := files["includes/class-rpscan-scanner.php"]
+	if scanner == "" {
+		t.Fatalf("scanner engine is missing")
+	}
+	ids := regexp.MustCompile(`'id' => '(rpscan-[a-z0-9-]+)'`).FindAllStringSubmatch(scanner, -1)
+	seen := map[string]bool{}
+	for _, m := range ids {
+		seen[m[1]] = true
+	}
+	if len(seen) < 60 {
+		t.Fatalf("scanner must register at least 60 distinct checks, found %d", len(seen))
+	}
+	for _, id := range []string{"rpscan-core-version", "rpscan-access-nonce-only", "rpscan-upload-php-exec", "rpscan-http-csp", "rpscan-db-tables"} {
+		if !seen[id] {
+			t.Fatalf("expected check %q to be registered", id)
+		}
+	}
+	for _, forbidden := range []string{"eval(", "shell_exec(", "system(", "passthru(", "unserialize("} {
+		if strings.Contains(scanner, forbidden) {
+			t.Fatalf("scanner must not contain %q", forbidden)
+		}
+	}
+}
+
+// TestScannerDispatchesRESTAsAnonymous guards a real false positive: the
+// settings check used rest_do_request() inside an authenticated admin request,
+// so it evaluated the route as the administrator while the evidence claimed
+// "anonymous", reporting a fake exposure. Every in-process probe must go
+// through the helper that drops to user 0 and restores the previous user.
+func TestScannerDispatchesRESTAsAnonymous(t *testing.T) {
+	files := readAll(t, pluginDir(t))
+	scanner := files["includes/class-rpscan-scanner.php"]
+	if !strings.Contains(scanner, "private static function anonymous_dispatch(") {
+		t.Fatalf("scanner needs an anonymous REST dispatch helper")
+	}
+	if !strings.Contains(scanner, "wp_set_current_user( 0 )") || !strings.Contains(scanner, "wp_set_current_user( $previous )") {
+		t.Fatalf("anonymous dispatch must drop to user 0 and restore the previous user")
+	}
+	if n := strings.Count(scanner, "$res = rest_do_request("); n != 1 {
+		t.Fatalf("rest_do_request() must only be called inside the helper, found %d call sites", n)
+	}
+}
+
+// TestScannerDoesNotClaimUnprovenCritical keeps severity honest: a check may
+// only report critical severity for a FAIL that carries hard evidence. A
+// missing upload guard is a hardening gap, not a confirmed critical finding.
+func TestScannerDoesNotClaimUnprovenCritical(t *testing.T) {
+	files := readAll(t, pluginDir(t))
+	scanner := files["includes/class-rpscan-scanner.php"]
+	if strings.Contains(scanner, "'rpscan-upload-php-exec', 'files', 'PHP execution in uploads', 'warn', 'critical'") {
+		t.Fatalf("missing upload guard must not be reported as critical")
+	}
+	if !strings.Contains(scanner, "'fail', 'high', 'high', count( $found )") {
+		t.Fatalf("executable files in uploads must be reported as a high-confidence failure")
+	}
+	if !strings.Contains(scanner, "private static function is_core_public_route(") {
+		t.Fatalf("core public routes must be allowlisted instead of reported as missing authorization")
 	}
 }

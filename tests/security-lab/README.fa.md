@@ -69,8 +69,33 @@ $RPSCAN audit-local --path runtime/wordpress --out results/local-audit-live.json
 
 # C. Connector
 $RPSCAN connector inventory --site "$SITE" --allow-loopback-http \
-  --store runtime/connectors.json --out results/connector-inventory-live.json
+  --store runtime/connectors-v3.json --out results/connector-inventory-live.json
+$RPSCAN connector scan --site "$SITE" --allow-loopback-http \
+  --store runtime/connectors-v3.json --out results/connector-scan.json
 ```
+
+`bash run-lab.sh` مسیرهای A و B را با هم اجرا می‌کند و
+`bash run-visible-tests.sh` همهٔ مرحله‌ها (A، B، C، تست منفی توکن نامعتبر، گزارش
+داشبورد و مرحلهٔ AI در صورت وجود کلید) را در یک پنجرهٔ ترمینال قابل مشاهده اجرا
+می‌کند.
+
+## نقشهٔ Fixtureهای آسیب‌پذیر
+
+| شناسه | نقص | محل | شناسایی توسط |
+|---|---|---|---|
+| `LAB-SQLI-01` | ترکیب `$_GET['name']` در SQL | `lab_lookup` در `rpscan-lab-vuln` | B (`rpscan-php-tainted-input-to-sql`) |
+| `LAB-XSS-01` | چاپ `$_GET['q']` بدون Escape | شورت‌کد `[lab_greet]` | B (`rpscan-php-tainted-input-to-output`) |
+| `LAB-AC-01` | نوشتن Option بدون Capability و بدون Nonce | `admin_post_lab_set_flag` | B (قاعدهٔ Capability) |
+| `LAB-AC-02` | Capability هست، Nonce نیست | `admin_post_lab_set_note` | False Negative مستندشدهٔ قاعدهٔ Capability |
+| `LAB-LFI-01` | `file_get_contents($_GET['file'])` | `lab_read` | B (`rpscan-php-tainted-input-to-file-path`) |
+| `LAB-DESER-01` | `unserialize($_POST['payload'])` | `lab_import` | B (`rpscan-php-tainted-input-to-unserialize`) |
+| `LAB-CMD-01` | `shell_exec('ping -c 1 ' . $_GET['host'])` | `lab_ping` | B (`rpscan-php-tainted-input-to-command`) |
+| `LAB-NONCE-01` | Nonce بررسی می‌شود، Capability هرگز | `lab_nonce_only` | C (`rpscan-access-nonce-only` با شاهد `file:line [hook]`) |
+
+`rpscan-lab-safe` نسخهٔ اصلاح‌شدهٔ هر نقص را دارد (از جمله `lab_safe_nonce_only`)
+تا تعداد False Positive اندازه‌گیری شود (اکنون ۰).
+
+**این Fixtureها را هرگز روی سایت واقعی نصب نکنید.** آن‌ها بخشی از بستهٔ افزونه نیستند.
 
 ## ایمنی
 

@@ -24,10 +24,10 @@ Summary: {'human_review_required': 3, 'implemented': 12, 'not_implemented': 1, '
 | Check | Status | Modes | Engine | Limitations |
 |---|---|---|---|---|
 | `rpscan-rest-api-public` — REST API reachable without authentication | partial | passive-remote | passive-checks | Reachability is not an authorization bypass; RPscan does not test per-route capability checks. |
-| `rpscan-wp-request-write-without-capability` — Request-driven option write without a capability check | partial | static | semgrep | Function-level heuristic: it cannot prove the handler is reachable by an unprivileged caller.<br>Capability checks written in forms other than a call statement or a simple if-guard are not recognised.<br>Missing-nonce-only gaps (capability present, nonce absent) are not reported yet. |
+| `rpscan-wp-request-write-without-capability` — Request-driven option write without a capability check | partial | static | semgrep | Function-level heuristic: it cannot prove the handler is reachable by an unprivileged caller.<br>Capability checks written in forms other than a call statement or a simple if-guard are not recognised.<br>Nonce-only handlers are outside this rule; the Connector check `rpscan-access-nonce-only` reports them for installed plugins. |
 | `rpscan-php-tainted-input-to-file-path` — Request input reaching a filesystem path | partial | static | semgrep | Candidate only: canonicalisation and base-directory checks need manual review. |
 | `rpscan-php-tainted-input-to-http-request` — Request input reaching an outbound HTTP request | partial | static | semgrep | Flags `wp_remote_get/post/request` only; `wp_safe_remote_*` is not a sink. Host allowlists and network egress policy decide exploitability. |
-| `rpscan-connector-capability-map` — Plugin/theme capability surface | human_review_required | local | — | No automated authorization-logic analysis exists; static rules only flag injection-shaped data flow. |
+| `rpscan-connector-capability-map` — Plugin/theme capability surface | human_review_required | local | — | Automated authorization analysis exists only as the Connector check `rpscan-access-nonce-only` (nonce present, capability absent); object-level authorization is not evaluated. |
 
 Not covered: Object-level authorization in custom REST routes; Role/capability escalation paths
 

@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "scan": {
+    "id": "scan-4ee8734d30756ddd9417b350948aa68e",
+    "started_at": "2026-12-05T19:04:29.718565519Z",
+    "finished_at": "2026-12-05T19:04:30.065736955Z",
+    "mode": "passive",
+    "status": "complete",
+    "target": {
+      "kind": "remote",
+      "origin": "http://127.0.0.1:18090",
+      "base_path": "/"
+    },
+    "authorization_reference": "local-loopback-lab-only"
+  },
+  "tool": {
+    "name": "rpscan",
+    "version": "0.3.1"
+  },
+  "summary": {
+    "requests_to_target": 6,
+    "response_bytes": 333069,
+    "components": 2,
+    "findings": 6,
+    "findings_by_status": {
+      "potentially_vulnerable": 6
+    },
+    "findings_by_severity": {
+      "info": 5,
+      "low": 1
+    }
+  },
+  "coverage": [
+    {
+      "engine": "wp-fingerprint",
+      "version": "1.0.0",
+      "status": "executed",
+      "findings": 0
+    },
+    {
+      "engine": "wp-inventory",
+      "version": "1.0.0",
+      "status": "executed",
+      "findings": 0
+    },
+    {
+      "engine": "passive-checks",
+      "version": "1.0.0",
+      "status": "executed",
+      "findings": 6
+    },
+    {
+      "engine": "wpvulnerability",
+      "version": "1.13.0",
+      "status": "skipped",
+      "findings": 0,
+      "details": {
+        "reason": "--offline was requested"
+      }
+    },
+    {
+      "engine": "wordpress.org-metadata",
+      "status": "skipped",
+      "findings": 0,
+      "details": {
+        "reason": "--offline was requested"
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp-0001",
+      "type": "wordpress_core",
+      "name": "WordPress",
+      "version": "7.1.5",
+      "version_confidence": "high",
+      "version_evidence_kind": "meta_generator",
+      "installed_state": "confirmed_installed",
+      "active_state": "active",
+      "evidence_ids": [
+        "ev-0001",
+        "ev-0003"
+      ],
+      "limitations": [
+        "presence of WordPress markers is not proof of the installed version",
+        "generator tag can be removed or spoofed by plugins or caching layers",
+        "derived from an asset version query, not from the application"
+      ],
+      "attributes": {
+        "detection": "wp-content path present in HTML; wp-includes path present in HTML; wp-json reference present; Link header advertises the WordPress REST API; block editor stylesheet present; generator meta tag: WordPress 7.1.5"
+      }
+    },
+    {
+      "id": "cmp-0002",
+      "type": "theme",
+      "slug": "twentytwentyfive",
+      "version_confidence": "unknown",
+      "version_evidence_kind": "asset_path_without_version",
+      "installed_state": "observed_public_asset",
+      "active_state": "unknown",
+      "evidence_ids": [
+        "ev-0002"
+      ],
+      "limitations": [
+        "slug was observed in a public asset path; this does not prove the plugin is active"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-0001",
+      "kind": "http_observation",
+      "source": "http://127.0.0.1:18090/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "GET http://127.0.0.1:18090/\nstatus: 200\n\ncontent-type: text/html; charset=UTF-8\ndate: Sat, 05 Dec 2026 19:04:29 GMT\nhost: 127.0.0.1:18090\nlink: <http://127.0.0.1:18090/wp-json/>; rel=\"https://api.w.org/\"\nx-powered-by: PHP/8.5.4\n\n type=\"application/rsd+xml\" title=\"RSD\" href=\"http://127.0.0.1:18090/xmlrpc.php?rsd\" />\n<meta name=\"generator\" content=\"WordPress 7.1.5\" />\n<script id=\"wp-importmap\" type=\"importmap\">\n{\"imports\":{\"@wordpress/interactivity\":\"http://127.0.0.1:18090/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9\"}}\n</script>\n<link rel=\"modulepreload\" href=\"http://127.0.0.1:1809",
+      "excerpt_sha256": "6a30cfc37e8b07d18f70250073c2cb822a9c696435d1e66b50bdef0e29325ca0",
+      "redaction_applied": true,
+      "integrity_hash": "834acf98b407984ce6835e39a4c90f2d272326bfc7c3da571f03fd9052f0fcfb",
+      "limitations": [
+        "passive response only; no authenticated requests were made"
+      ]
+    },
+    {
+      "id": "ev-0002",
+      "kind": "component_observation",
+      "source": "http://127.0.0.1:18090/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "observed asset path: http://127.0.0.1:18090/ -> /wp-content/themes/twentytwentyfive/style.min.css",
+      "redaction_applied": true,
+      "limitations": [
+        "public asset path observed in HTML; activation state is unknown"
+      ]
+    },
+    {
+      "id": "ev-0003",
+      "kind": "component_observation",
+      "source": "http://127.0.0.1:18090/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "wp-includes asset version query reported 7.1.5",
+      "redaction_applied": true,
+      "limitations": [
+        "core version inferred from an asset query; medium confidence only"
+      ]
+    },
+    {
+      "id": "ev-0004",
+      "kind": "configuration_check",
+      "source": "http://127.0.0.1:18090/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "header inspection (GET)",
+      "excerpt": "missing response headers: content-security-policy, x-content-type-options, x-frame-options, referrer-policy, permissions-policy",
+      "redaction_applied": true,
+      "limitations": [
+        "absence of a header is a defence-in-depth observation, not a vulnerability"
+      ]
+    },
+    {
+      "id": "ev-0005",
+      "kind": "configuration_check",
+      "source": "http://127.0.0.1:18090/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "header inspection (GET)",
+      "excerpt": "x-powered-by: PHP/8.5.4",
+      "redaction_applied": true
+    },
+    {
+      "id": "ev-0006",
+      "kind": "http_observation",
+      "source": "http://127.0.0.1:18090/wp-json/",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "REST API responded with HTTP 200; body bytes: 195679",
+      "redaction_applied": true,
+      "limitations": [
+        "only the REST index was requested; no user enumeration was performed"
+      ]
+    },
+    {
+      "id": "ev-0007",
+      "kind": "http_observation",
+      "source": "http://127.0.0.1:18090/wp-json/wp/v2/users?per_page=1",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "anonymous GET returned HTTP 200 with 1 user record(s); values not stored",
+      "redaction_applied": true,
+      "limitations": [
+        "author enumeration is an exposure observation; whether it matters depends on the site's author model"
+      ]
+    },
+    {
+      "id": "ev-0008",
+      "kind": "http_observation",
+      "source": "http://127.0.0.1:18090/readme.html",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "readme.html is publicly readable",
+      "redaction_applied": true,
+      "limitations": [
+        "readme.html is a hardening observation; WordPress core itself does not treat it as a vulnerability"
+      ]
+    },
+    {
+      "id": "ev-0009",
+      "kind": "http_observation",
+      "source": "http://127.0.0.1:18090/xmlrpc.php",
+      "observed_at": "2026-12-05T19:04:30.062284916Z",
+      "method": "GET",
+      "excerpt": "xmlrpc.php answered HTTP 405 to a GET request",
+      "redaction_applied": true,
+      "limitations": [
+        "reachability only; no XML-RPC method was called and no credentials were tested"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd-b4dab8428b1e75202dc6645ef85536b8",
+      "fingerprint": "b4dc07c793a4408310a3602b5d69b9043452cf16c05aded1e50e5cd256bc95dd",
+      "rule_id": "rpscan-rest-users-public",
+      "title": "Anonymous REST user enumeration is possible",
+      "category": "exposure",
+      "status": "potentially_vulnerable",
+      "severity": "low",
+      "confidence": "high",
+      "evidence_ids": [
+        "ev-0007"
+      ],
+      "description": "The WordPress users REST route answered an unauthenticated request with user records. This discloses author identities and can help password and username attacks; it is not a vulnerability on its own.",
+      "remediation": [
+        "Restrict /wp-json/wp/v2/users for anonymous users, or remove author enumeration if the site does not need it."
+      ],
+      "first_seen_at": "2026-12-05T19:04:30.065724017Z",
+      "metadata": {
+        "user_count": 1
+      }
+    },
+    {
+      "id": "fnd-d7d85ca82ddae1c58f496ca67b069973",
+      "fingerprint": "1f4544959ac782df4e4ec133f853efa0752fb3942dc0073d8bde7184b8819590",
+      "rule_id": "rpscan-config-missing-security-headers",
+      "title": "Security response headers are missing",
+      "category": "configuration",
+      "status": "potentially_vulnerable",
+      "severity": "info",
+      "confidence": "high",
+      "evidence_ids": [
+        "ev-0004"
+      ],
+      "description": "The response did not include: content-security-policy, x-content-type-options, x-frame-options, referrer-policy, permissions-policy. These headers reduce impact of some client-side attacks but their absence alone does not make the site exploitable.",
+      "remediation": [
+        "Add the missing headers at the web server or CDN layer after testing application compatibility."
+      ],
+      "first_seen_at": "2026-12-05T19:04:30.065655178Z",
+      "metadata": {
+        "missing_headers": [
+          "content-security-policy",
+          "x-content-type-options",
+          "x-frame-options",
+          "referrer-policy",
+          "permissions-policy"
+        ]
+      }
+    },
+    {
+      "id": "fnd-3454a84a869d0e1d296235dff3755c17",
+      "fingerprint": "df95a9686da330b513f9dcedbf1497c9eabe4de77f238bfd4ceceb501990e6fc",
+      "rule_id": "rpscan-config-version-disclosure",
+      "title": "Runtime version is disclosed in a response header",
+      "category": "information_disclosure",
+      "status": "potentially_vulnerable",
+      "severity": "info",
+      "confidence": "high",
+      "evidence_ids": [
+        "ev-0005"
+      ],
+      "description": "X-Powered-By disclosed: PHP/8.5.4. Version disclosure eases targeted attacks but is not itself a vulnerability.",
+      "first_seen_at": "2026-12-05T19:04:30.065709062Z",
+      "metadata": {
+        "value": "PHP/8.5.4"
+      }
+    },
+    {
+      "id": "fnd-0135975fb8da2c478fe62c5b2ecddd14",
+      "fingerprint": "b31d7e7d98e1af769a6ea20bf893ff64fdf9122d5674e3a99c68ab13bcca51c7",
+      "rule_id": "rpscan-readme-public",
+      "title": "WordPress readme.html is publicly readable",
+      "category": "information_disclosure",
+      "status": "potentially_vulnerable",
+      "severity": "info",
+      "confidence": "high",
+      "evidence_ids": [
+        "ev-0008"
+      ],
+      "description": "The default readme.html file is reachable and discloses the WordPress generation and, when present, its version. This lowers the cost of version-targeted attacks.",
+      "remediation": [
+        "Remove readme.html from the web root as part of deployment, or block it at the edge."
+      ],
+      "first_seen_at": "2026-12-05T19:04:30.065726029Z",
+      "metadata": {
+        "version": ""
+      }
+    },
+    {
+      "id": "fnd-564edaff14ada5b551792ad66ed6e55c",
+      "fingerprint": "5c7eb9590fd03a861437ff1048e13f61d389cb2e258fd12d183b62fb2380c621",
+      "rule_id": "rpscan-rest-api-public",
+      "title": "WordPress REST API index is publicly reachable",
+      "category": "exposure",
+      "status": "potentially_vulnerable",
+      "severity": "info",
+      "confidence": "high",
+      "evidence_ids": [
+        "ev-0006"
+      ],
+      "description": "The REST API index responded with HTTP 200. Public REST endpoints can disclose site metadata and users depending on configuration; this is not a vulnerability by itself.",
+      "first_seen_at": "2026-12-05T19:04:30.065720542Z"
+    },
+    {
+      "id": "fnd-f94662e812031c3fe5ec738ca7ac9b5d",
+      "fingerprint": "4ea2634f6b1c07bb2cd76e2a99bb2854c0d57dcbb9126fd2721b740b7f243ad2",
+      "rule_id": "rpscan-xmlrpc-public",
+      "title": "XML-RPC endpoint is reachable",
+      "category": "exposure",
+      "status": "potentially_vulnerable",
+      "severity": "info",
+      "confidence": "medium",
+      "evidence_ids": [
+        "ev-0009"
+      ],
+      "description": "xmlrpc.php accepts requests on this host. XML-RPC is a common brute-force and pingback abuse surface when it is not needed.",
+      "remediation": [
+        "Disable XML-RPC if no integration requires it, or restrict it at the edge."
+      ],
+      "first_seen_at": "2026-12-05T19:04:30.065729233Z"
+    }
+  ],
+  "errors": [],
+  "ai_assistance": {
+    "provider": "openai-compatible",
+    "model": "deepseek-flash",
+    "mode": "assisted",
+    "generated_at": "2026-12-05T19:05:09.583513528Z",
+    "requests": 1,
+    "data_shared": [
+      "scan metadata (target kind, mode, status, counts)",
+      "finding metadata (id, rule, title, category, status, severity, confidence, description)",
+      "evidence excerpts (redacted, length-capped)"
+    ],
+    "limitations": [
+      "AI text is advisory and machine-generated; it does not change finding status, severity or confidence.",
+      "Only the listed data was sent to the configured provider; no full repository or site dump is transmitted.",
+      "Static-analysis code excerpts were withheld (send_source_code=false)."
+    ],
+    "findings": [
+      {
+        "finding_id": "fnd-b4dab8428b1e75202dc6645ef85536b8",
+        "explanation": "The anonymous users REST route returned HTTP 200 with one user record. This is an exposure that can reveal author identities and support username guessing, but it is not confirmed as a vulnerability on its own. Treat it as a candidate finding and verify whether anonymous user listing is intended.",
+        "impact": "Discloses usernames or display names, which can aid credential attacks and author enumeration. It does not by itself allow account takeover.",
+        "suggested_next_steps": [
+          "Confirm whether anonymous user listing is intended.",
+          "Review REST user route restrictions and public author archives.",
+          "Pair any restriction change with login monitoring and rate limiting."
+        ],
+        "remediation": [
+          "Restrict the users REST route to authenticated or privileged users where feasible.",
+          "Reduce public author enumeration if business requirements allow.",
+          "Add rate limiting and login monitoring as defense in depth."
+        ],
+        "priority": "low",
+        "confidence_note": "Direct anonymous HTTP 200 response with one record; scanner did not store returned values."
+      },
+      {
+        "finding_id": "fnd-d7d85ca82ddae1c58f496ca67b069973",
+        "explanation": "The response lacked several common security headers. These headers can reduce the impact of some client-side attacks, but their absence alone does not make the site exploitable. Confirm whether headers are added at the origin, reverse proxy, or CDN before changing configuration.",
+        "impact": "May increase exposure to clickjacking, MIME sniffing, and some browser-side attacks. Impact depends on application behavior and existing controls.",
+        "suggested_next_steps": [
+          "Identify whether headers are stripped or never set at the edge.",
+          "Test header changes in staging for compatibility.",
+          "Prioritize CSP only after inventorying required scripts and frames."
+        ],
+        "remediation": [
+          "Add appropriate security headers at the web server or CDN.",
+          "Start with low-risk headers such as X-Content-Type-Options and Referrer-Policy.",
+          "Roll out CSP carefully after testing application compatibility."
+        ],
+        "priority": "low",
+        "confidence_note": "Header absence observed directly in the HTTP response; no exploitation was attempted."
+      },
+      {
+        "finding_id": "fnd-3454a84a869d0e1d296235dff3755c17",
+        "explanation": "The response disclosed the PHP runtime version through X-Powered-By. Version disclosure can ease targeted attacks by reducing attacker reconnaissance, but it is not a vulnerability by itself. Verify that the disclosed version is current and patched.",
+        "impact": "Helps attackers map the runtime version and prioritize known issues. It does not directly grant access or prove a vulnerable component.",
+        "suggested_next_steps": [
+          "Confirm the header is generated by the origin rather than a proxy.",
+          "Verify the PHP runtime is supported and patched.",
+          "Suppress the header only after confirming no operational dependency."
+        ],
+        "remediation": [
+          "Disable PHP version exposure in the runtime configuration.",
+          "Remove or normalize the header at the reverse proxy or CDN.",
+          "Maintain a routine PHP patch and upgrade process."
+        ],
+        "priority": "info",
+        "confidence_note": "X-Powered-By value observed directly in the response; patched status was not verified."
+      },
+      {
+        "finding_id": "fnd-0135975fb8da2c478fe62c5b2ecddd14",
+        "explanation": "The default readme.html file is publicly reachable and may disclose WordPress generation or version details. This lowers reconnaissance cost but is not itself an exploitable vulnerability. Confirm whether the file is intentionally published before removing or blocking it.",
+        "impact": "May reveal WordPress version or generation details useful for targeted attacks. It does not directly allow access or modification.",
+        "suggested_next_steps": [
+          "Verify the file contents and whether version data is present.",
+          "Check for other default disclosure files.",
+          "Remove or block the file without affecting site operation."
+        ],
+        "remediation": [
+          "Delete readme.html from the web root where possible.",
+          "Block access to default readme files at the server or CDN.",
+          "Reduce other version-disclosure paths as part of hardening."
+        ],
+        "priority": "low",
+        "confidence_note": "Reachability observed directly; the scanner did not retain full file contents."
+      },
+      {
+        "finding_id": "fnd-564edaff14ada5b551792ad66ed6e55c",
+        "explanation": "The REST API index responded with HTTP 200. Public REST endpoints are normal in WordPress and can disclose metadata or users depending on configuration. This is an exposure finding, not a confirmed vulnerability. Review which routes are anonymously reachable and whether they are required.",
+        "impact": "May expose site metadata or user-related routes depending on configuration. The index alone does not grant unauthorized access.",
+        "suggested_next_steps": [
+          "Inventory anonymously reachable REST routes.",
+          "Determine which routes are required for site functionality.",
+          "Review user-related routes alongside the anonymous user enumeration finding."
+        ],
+        "remediation": [
+          "Restrict sensitive REST routes to authenticated or privileged users.",
+          "Avoid blanket REST disabling that could break site features.",
+          "Apply least-privilege checks to custom REST endpoints."
+        ],
+        "priority": "info",
+        "confidence_note": "HTTP 200 observed for the REST index; route-level authorization was not exhaustively tested."
+      },
+      {
+        "finding_id": "fnd-f94662e812031c3fe5ec738ca7ac9b5d",
+        "explanation": "xmlrpc.php answered HTTP 405 to a GET request, indicating the endpoint is reachable. XML-RPC can be abused for brute-force or pingback activity when not needed, but a GET response alone does not prove POST methods are enabled. Treat this as a candidate exposure and verify actual need.",
+        "impact": "If enabled, XML-RPC may increase brute-force and pingback abuse surface. The observed GET response does not confirm those methods are usable.",
+        "suggested_next_steps": [
+          "Confirm whether XML-RPC is required by any client or integration.",
+          "Review server logs for XML-RPC abuse attempts.",
+          "If unused, plan to block or disable it and monitor impact."
+        ],
+        "remediation": [
+          "Disable XML-RPC at the web server if no integration requires it.",
+          "Restrict xmlrpc.php access by source or authentication where feasible.",
+          "Disable pingbacks if they are not needed."
+        ],
+        "priority": "low",
+        "confidence_note": "Only a GET request was observed returning HTTP 405; POST method acceptance was not tested."
+      }
+    ]
+  }
+}

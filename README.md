@@ -32,7 +32,7 @@ Findings carry one of these statuses: `confirmed_behavior`, `affected_version_ma
 - A **Semgrep candidate** means request-shaped data may reach a sink. It needs human confirmation.
 - `NOT_DETECTED` is not a statement of safety. Coverage and limitations are printed with every run.
 
-RPscan 0.2.1 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
+RPscan 0.3.1 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
 
 ## Quick start
 
@@ -89,20 +89,22 @@ Rules the implementation enforces:
 
 ## Optional: WordPress connector plugin
 
-The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin that exposes three read-only, authenticated routes: `ping`, `inventory` and `checks`.
+The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin. It gives a WordPress administrator a read-only security, health and performance dashboard inside wp-admin (92 registered checks with evidence, remediation and verification per check), and it exposes the same evidence to the CLI through four authenticated routes: `ping`, `inventory`, `checks` and `scan`.
 
 ```bash
 ./rpscan connector pair --site https://your-authorized-site.example
 # paste the printed token into Settings → RPscan Connector, then
 ./rpscan connector inventory --site https://your-authorized-site.example
+./rpscan connector scan --site https://your-authorized-site.example --fail-on warn
 ```
 
 - Tokens are printed once by the CLI, stored locally with `0600` permissions, and stored in WordPress only as a keyed HMAC.
 - Remote sites must use HTTPS. Plain HTTP is allowed only for loopback lab hosts with an explicit opt-in.
 - Every request is authenticated, rate-limited and audited. Routes are `GET`-only; the plugin contains no file editing, shell command, PHP evaluation or upload path.
-- The plugin reports metadata WordPress already knows. Code analysis still happens locally with `rpscan audit-local`.
+- The plugin reports metadata WordPress already knows. Code analysis still happens locally with `rpscan audit-local`, and HTTP/TLS behaviour with `rpscan scan`; the three paths are complementary and every finding keeps its source engine.
+- `rpscan connector scan --fail-on warn|fail` consumes the last dashboard scan, so CI can gate on the same report the administrator sees.
 
-See [`wordpress-plugin/README.md`](wordpress-plugin/README.md) for installation and revocation steps.
+Step-by-step installation, pairing, severity/confidence semantics, export, comparison, AI limits, troubleshooting, revocation and lab cleanup: [`docs/en/connector.md`](docs/en/connector.md) (Persian: [`docs/fa/connector.md`](docs/fa/connector.md), Russian: [`docs/ru/connector.md`](docs/ru/connector.md)).
 
 ## Optional: bounded jobs
 
@@ -140,7 +142,7 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 
 ## Release
 
-- Current release: [`v0.2.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0)
+- Current release: [`v0.3.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0)
 - Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 
@@ -154,12 +156,12 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 
 - A passive scan sees only what an unauthenticated visitor sees.
 - Provider coverage is incomplete; live advisory lookups are not exercised in offline test runs.
-- Semgrep rules cover four taint patterns, not the whole injection space.
-- The connector plugin was reviewed statically; no WordPress runtime was available in the build environment, so installation and request behaviour are documented as `NOT_RUN` rather than claimed as passing.
+- Semgrep rules cover six taint patterns (SQL, output/XSS, command, unserialize, file path, outbound HTTP/SSRF) plus a capability check, not the whole injection space.
+- The connector plugin runs in a real WordPress lab (WordPress 7.1.5 / PHP 8.5.4, loopback only): 92 checks execute with 0 errors, and the dashboard, findings, history, export, triage and authorization negatives are exercised through the visible admin UI. Multisite, real MariaDB and HTTPS are still `NOT_RUN`.
 - AI output is machine-generated prose. It is never treated as a finding.
-- Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.3.0 rules produced 30 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; nonce-only gaps and most access-control logic are not. `--zip` extraction rejects traversal, links and oversized archives.
+- Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.3.0 rules produced 30 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; the Connector covers nonce-without-capability handlers in installed plugins, while other access-control logic still needs a human. `--zip` extraction rejects traversal, links and oversized archives.
 - A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis, while the static rules detected all six as candidates. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
-- No live AI provider and no live WordPress installation were exercised in the release environment: both paths are covered by loopback fixtures and static checks only, and are recorded as `NOT_RUN` in [`docs/test-results.md`](docs/test-results.md).
+- A live OpenAI-compatible provider (DeepSeek) is exercised with a local 0600 key: `ai status --check` reports the endpoint reachable, and `ai triage` annotates a real 44-finding report without changing any scanner-owned field. Provider cost and availability are the operator's responsibility.
 
 ## Responsible use
 

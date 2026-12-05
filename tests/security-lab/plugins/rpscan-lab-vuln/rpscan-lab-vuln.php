@@ -12,6 +12,8 @@
  *                 check and no nonce
  *   LAB-LFI-01    admin-ajax `lab_read` reads $_GET['file'] without an allowlist
  *   LAB-DESER-01  admin-ajax `lab_import` unserializes $_POST['payload']
+ *   LAB-NONCE-01  admin-ajax `lab_nonce_only` verifies a nonce but never checks
+ *                 a capability, so any logged-in user can change the option
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -23,6 +25,7 @@ add_action( 'wp_ajax_lab_import', 'rpscan_lab_import' );
 add_action( 'wp_ajax_lab_ping', 'rpscan_lab_ping' );
 add_action( 'admin_post_lab_set_flag', 'rpscan_lab_set_flag' );
 add_action( 'admin_post_lab_set_note', 'rpscan_lab_set_note' );
+add_action( 'wp_ajax_lab_nonce_only', 'rpscan_lab_nonce_only' );
 add_shortcode( 'lab_greet', 'rpscan_lab_greet' );
 
 function rpscan_lab_lookup() {
@@ -48,6 +51,12 @@ function rpscan_lab_set_note() {
 	}
 	update_option( 'rpscan_lab_note', sanitize_text_field( wp_unslash( $_POST['note'] ) ) );
 	exit;
+}
+
+function rpscan_lab_nonce_only() {
+	check_ajax_referer( 'lab_nonce_action' );
+	update_option( 'rpscan_lab_nonce_value', sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) ) );
+	wp_send_json( array( 'saved' => true ) );
 }
 
 function rpscan_lab_read() {

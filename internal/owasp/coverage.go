@@ -82,7 +82,7 @@ func Matrix() []Category {
 					Limitations: []string{
 						"Function-level heuristic: it cannot prove the handler is reachable by an unprivileged caller.",
 						"Capability checks written in forms other than a call statement or a simple if-guard are not recognised.",
-						"Missing-nonce-only gaps (capability present, nonce absent) are not reported yet.",
+						"Nonce-only handlers are outside this rule; the Connector check rpscan-access-nonce-only reports them for installed plugins.",
 					},
 				},
 				{
@@ -108,9 +108,9 @@ func Matrix() []Category {
 				{
 					ID: "rpscan-connector-capability-map", Title: "Plugin/theme capability surface",
 					Status: StatusHumanReview, Modes: []Mode{ModeLocal},
-					WhatItSays: "Capability and nonce logic in third-party PHP must be reviewed by a human.",
+					WhatItSays: "Capability and nonce logic in third-party PHP needs review; the Connector runs a nonce-without-capability check against installed plugin code.",
 					Limitations: []string{
-						"No automated authorization-logic analysis exists; static rules only flag injection-shaped data flow.",
+						"Automated authorization analysis exists only as the Connector check rpscan-access-nonce-only (nonce present, capability absent); object-level authorization is not evaluated.",
 					},
 				},
 			},

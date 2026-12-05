@@ -129,6 +129,63 @@ type Checks struct {
 	Limitations []string `json:"limitations"`
 }
 
+// ScanPlugin is the plugin identity block of a dashboard scan payload.
+type ScanPlugin struct {
+	PluginVersion    string `json:"plugin_version"`
+	WordPressVersion string `json:"wordpress_version"`
+	ReadOnly         bool   `json:"read_only"`
+}
+
+// ScanReport is the last dashboard scan as the plugin stores it. The scan
+// document itself is kept as raw JSON so the CLI never reshapes evidence.
+type ScanReport struct {
+	Scan       json.RawMessage `json:"scan"`
+	Inventory  Inventory       `json:"inventory"`
+	Plugin     ScanPlugin      `json:"plugin"`
+	ServerTime string          `json:"server_time"`
+}
+
+// ScanCounts summarises the scan document without changing it.
+type ScanCounts struct {
+	Total    int            `json:"total"`
+	Status   string         `json:"status"`
+	Mode     string         `json:"mode"`
+	ScanID   string         `json:"scan_id"`
+	Summary  map[string]int `json:"summary"`
+	Severity map[string]int `json:"severity"`
+}
+
+// Summarize extracts the counters a CI job needs. Unknown shapes yield zeros.
+func (r ScanReport) Summarize() ScanCounts {
+	out := ScanCounts{Summary: map[string]int{}, Severity: map[string]int{}}
+	var doc struct {
+		ScanID   string         `json:"scan_id"`
+		Status   string         `json:"status"`
+		Mode     string         `json:"mode"`
+		Total    int            `json:"total"`
+		Summary  map[string]int `json:"summary"`
+		Severity map[string]int `json:"severity"`
+	}
+	if err := json.Unmarshal(r.Scan, &doc); err != nil {
+		return out
+	}
+	out.ScanID, out.Status, out.Mode, out.Total = doc.ScanID, doc.Status, doc.Mode, doc.Total
+	if doc.Summary != nil {
+		out.Summary = doc.Summary
+	}
+	if doc.Severity != nil {
+		out.Severity = doc.Severity
+	}
+	return out
+}
+
+// Scan fetches the last dashboard scan (read-only).
+func (c *Client) Scan(ctx context.Context) (ScanReport, error) {
+	var out ScanReport
+	err := c.get(ctx, "scan", &out)
+	return out, err
+}
+
 func (c *Client) endpoint(path string) string {
 	return c.site.String() + "/wp-json/rpscan/v1/" + path
 }

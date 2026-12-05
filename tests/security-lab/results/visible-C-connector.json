@@ -1,6 +1,6 @@
 {
   "checks": {
-    "generated_at": "2026-12-05T17:42:00+00:00",
+    "generated_at": "2026-12-05T20:43:04+00:00",
     "checks": [
       {
         "id": "rpscan-wp-debug-enabled",
@@ -44,7 +44,7 @@
       "REST user enumeration is evaluated by an in-process anonymous dispatch of /wp/v2/users; server-level rules outside WordPress are not visible."
     ]
   },
-  "fetched_at": "2026-12-05T17:42:00.680576449Z",
+  "fetched_at": "2026-12-05T20:43:04.654428196Z",
   "inventory": {
     "wordpress_version": "7.1.5",
     "php_version": "8.5.4",
@@ -70,7 +70,7 @@
         "type": "plugin",
         "slug": "rpscan-connector",
         "name": "RPscan Connector",
-        "version": "0.2.1",
+        "version": "0.3.0",
         "active": true,
         "update_available": false
       },
@@ -133,7 +133,7 @@
         "update_available": false
       }
     ],
-    "generated_at": "2026-12-05T17:42:00+00:00",
+    "generated_at": "2026-12-05T20:43:04+00:00",
     "limitations": [
       "Inventory is what WordPress reports about itself; files are not read.",
       "Plugin versions are only as accurate as plugin headers.",
@@ -146,12 +146,12 @@
     "The connector performs read-only requests; it cannot change site files or settings."
   ],
   "plugin": {
-    "plugin_version": "0.2.1",
+    "plugin_version": "0.3.0",
     "wordpress_version": "7.1.5",
     "php_version": "8.5.4",
     "site_url": "http://127.0.0.1:18090",
     "read_only": true,
-    "server_time": "2026-12-05T17:42:00+00:00"
+    "server_time": "2026-12-05T20:43:04+00:00"
   },
   "site": "http://127.0.0.1:18090"
 }

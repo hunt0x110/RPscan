@@ -25,6 +25,7 @@ RPscan is a passive, scope-restricted **WordPress security scanner and vulnerabi
 15. [Testing and verification](#15-testing-and-verification)
 16. [Contributing](#16-contributing)
 17. [Responsible use and disclosure](#17-responsible-use-and-disclosure)
+18. [WordPress Connector guide](connector.md)
 
 ## 1. Safety and authorization
 

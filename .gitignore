@@ -1,5 +1,7 @@
 # Binaries and build output
 /rpscan
+/.build/
+/.build-rpscan
 /bin/
 /dist/
 *.exe

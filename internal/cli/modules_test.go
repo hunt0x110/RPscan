@@ -450,3 +450,99 @@ func TestAuditLocalRequiresPathOrZip(t *testing.T) {
 		t.Fatalf("exit=%d stderr=%s", code, stderr)
 	}
 }
+
+// TestConnectorScanFetchesDashboardReport covers the CI path: the CLI must
+// consume the exact report the WordPress administrator sees, keep evidence
+// untouched, never print the pairing token and gate on --fail-on.
+func TestConnectorScanFetchesDashboardReport(t *testing.T) {
+	dir := t.TempDir()
+	storePath := filepath.Join(dir, "connectors.json")
+	var gotAuth string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		switch r.URL.Path {
+		case "/wp-json/rpscan/v1/ping":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"plugin_version": "0.3.0", "wordpress_version": "7.1.5", "php_version": "8.5",
+				"site_url": "http://127.0.0.1", "read_only": true,
+			})
+		case "/wp-json/rpscan/v1/scan":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"scan": map[string]any{
+					"scan_id": "scan-test", "status": "completed", "mode": "full", "total": 3,
+					"summary":  map[string]int{"pass": 1, "warn": 2, "fail": 0, "not_run": 0, "not_applicable": 0, "error": 0},
+					"severity": map[string]int{"critical": 0, "high": 1, "medium": 1, "low": 0, "info": 0},
+					"checks": []map[string]any{{
+						"check_id": "rpscan-wp-file-edit", "status": "warn", "severity": "high",
+						"confidence": "high", "evidence": "DISALLOW_FILE_EDIT is not set",
+					}},
+				},
+				"inventory": map[string]any{"wordpress_version": "7.1.5", "plugins": []any{}, "themes": []any{}},
+				"plugin":    map[string]any{"plugin_version": "0.3.0", "wordpress_version": "7.1.5", "read_only": true},
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	code, stdout, stderr := runCLIWithEnv(t, map[string]string{"RPSCAN_CONNECTOR_STORE": storePath},
+		"connector", "pair", "--site", srv.URL, "--json")
+	if code != cli.ExitOK {
+		t.Fatalf("pair exit = %d (%s)", code, stderr)
+	}
+	var paired struct {
+		Token string `json:"token"`
+	}
+	if err := json.Unmarshal([]byte(stdout), &paired); err != nil {
+		t.Fatalf("pair output: %v", err)
+	}
+
+	outPath := filepath.Join(dir, "scan.json")
+	code, stdout, stderr = runCLIWithEnv(t, map[string]string{"RPSCAN_CONNECTOR_STORE": storePath},
+		"connector", "scan", "--site", srv.URL, "--allow-loopback-http", "--out", outPath, "--json")
+	if code != cli.ExitOK {
+		t.Fatalf("scan exit = %d\nstderr=%s", code, stderr)
+	}
+	if gotAuth != "Bearer "+paired.Token {
+		t.Fatalf("scan did not authenticate with the stored token")
+	}
+	data, err := os.ReadFile(outPath)
+	if err != nil {
+		t.Fatalf("read scan report: %v", err)
+	}
+	if strings.Contains(string(data), paired.Token) {
+		t.Fatalf("pairing token leaked into the scan report")
+	}
+	var payload struct {
+		Summary struct {
+			Total    int            `json:"total"`
+			Status   string         `json:"status"`
+			Summary  map[string]int `json:"summary"`
+			Severity map[string]int `json:"severity"`
+		} `json:"summary"`
+		Scan struct {
+			Checks []map[string]any `json:"checks"`
+		} `json:"scan"`
+	}
+	if err := json.Unmarshal(data, &payload); err != nil {
+		t.Fatalf("scan report is not JSON: %v", err)
+	}
+	if payload.Summary.Summary["warn"] != 2 || payload.Summary.Total != 3 || payload.Summary.Status != "completed" {
+		t.Fatalf("summary was reshaped: %+v", payload.Summary)
+	}
+	if payload.Summary.Severity["high"] != 1 {
+		t.Fatalf("severity counts missing: %+v", payload.Summary.Severity)
+	}
+	if len(payload.Scan.Checks) != 1 || payload.Scan.Checks[0]["evidence"] != "DISALLOW_FILE_EDIT is not set" {
+		t.Fatalf("scan evidence was altered: %+v", payload.Scan.Checks)
+	}
+
+	// Gating is opt-in and must fail the build on warnings.
+	code, _, _ = runCLIWithEnv(t, map[string]string{"RPSCAN_CONNECTOR_STORE": storePath},
+		"connector", "scan", "--site", srv.URL, "--allow-loopback-http",
+		"--out", filepath.Join(dir, "scan2.json"), "--fail-on", "warn", "--json")
+	if code == cli.ExitOK {
+		t.Fatalf("--fail-on warn must not return success with 2 warnings")
+	}
+}

@@ -1,0 +1,6 @@
+VALID scope.lab.yaml
+  engagement  rpscan-security-lab
+  reference   local-loopback-lab-only
+  expires     2099-01-01T00:00:00Z
+  targets     1
+  lab_mode    true

@@ -72,11 +72,35 @@ $RPSCAN audit-local --path runtime/wordpress --out results/local-audit-live.json
 
 # C. connector (the plugin must be active and paired)
 $RPSCAN connector inventory --site "$SITE" --allow-loopback-http \
-  --store runtime/connectors.json --out results/connector-inventory-live.json
+  --store runtime/connectors-v3.json --out results/connector-inventory-live.json
+$RPSCAN connector scan --site "$SITE" --allow-loopback-http \
+  --store runtime/connectors-v3.json --out results/connector-scan.json
 ```
 
-`bash run-lab.sh` runs A and B together; see `results/` for the JSON output and
-`../artifacts/security-lab/final-security-validation.md` for measured results.
+`bash run-lab.sh` runs A and B together and `bash run-visible-tests.sh` runs all
+stages (A, B, C, the invalid-token negative, the dashboard report and the AI
+stage when a key exists) in a visible terminal window. See `results/` for the
+JSON output and `../artifacts/security-lab/final-security-validation.md` for
+measured results.
+
+## Vulnerable fixture map
+
+| ID | Flaw | Where | Detected by |
+|---|---|---|---|
+| `LAB-SQLI-01` | `$_GET['name']` concatenated into SQL | `rpscan-lab-vuln` `lab_lookup` | B (`rpscan-php-tainted-input-to-sql`) |
+| `LAB-XSS-01` | `$_GET['q']` echoed unescaped | `[lab_greet]` shortcode | B (`rpscan-php-tainted-input-to-output`) |
+| `LAB-AC-01` | option write with no capability and no nonce | `admin_post_lab_set_flag` | B (capability rule) |
+| `LAB-AC-02` | capability present, nonce missing | `admin_post_lab_set_note` | documented false negative of the capability rule |
+| `LAB-LFI-01` | `file_get_contents($_GET['file'])` | `lab_read` | B (`rpscan-php-tainted-input-to-file-path`) |
+| `LAB-DESER-01` | `unserialize($_POST['payload'])` | `lab_import` | B (`rpscan-php-tainted-input-to-unserialize`) |
+| `LAB-CMD-01` | `shell_exec('ping -c 1 ' . $_GET['host'])` | `lab_ping` | B (`rpscan-php-tainted-input-to-command`) |
+| `LAB-NONCE-01` | nonce verified, capability never checked | `lab_nonce_only` | C (`rpscan-access-nonce-only`, evidence `file:line [hook]`) |
+
+`rpscan-lab-safe` contains a corrected twin of every flaw, including
+`lab_safe_nonce_only`, so the false-positive count can be measured (currently 0).
+
+**Never install these fixtures on a real site.** They are not part of the plugin
+package.
 
 ## Scope and safety
 

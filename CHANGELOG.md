@@ -2,9 +2,59 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
-## [0.3.1] - 2026-12-05
+## [0.3.1] - 2026-12-06
+
+### Added
+
+- **WordPress Connector 0.3.0** (ships from the same commit): an independent,
+  read-only check engine with **92 registered checks** across core/version,
+  configuration, access control, supply chain, files, HTTP, database and
+  performance. Every check returns `PASS`/`WARN`/`FAIL`/`NOT RUN`/`N/A`/`ERROR`
+  with a stable ID, evidence, remediation, verification steps, a finding ID, a
+  severity and a confidence; a check that did not execute is never a pass.
+- Dashboards and pages: security/health/performance verdicts, severity and status
+  counts, last-scan state, Start/Quick/Full/Re-scan-Failed/Export/JSON/Cancel,
+  live per-check progress, findings filters, finding detail with triage states,
+  history with new/resolved/still-open comparison, settings, AI, diagnostics and
+  help. Light/dark theme, responsive down to 390 px, RTL-safe tables.
+- `rpscan connector scan --site ... [--fail-on warn|fail] [--out FILE]`: fetches
+  the last dashboard scan (the same report the administrator sees) so CI can
+  consume or gate on it. Documented evidence is never reshaped; the pairing token
+  is not printed and not written into the report.
+- Check `rpscan-access-nonce-only`: a bounded tokenizer pass over installed
+  plugin code finds AJAX/admin-post handlers that verify a nonce, write state and
+  never check a capability, and reports `file:line [hook]`.
+- Lab fixture `LAB-NONCE-01` (nonce verified, capability absent) plus its safe
+  twin, so the new check has a positive and a negative case.
 
 ### Fixed
+
+- Connector REST probes no longer evaluate routes as the logged-in administrator
+  while claiming to be anonymous. The settings check reported a false `HIGH`
+  "REST settings exposure → HTTP 200" while real anonymous HTTP returns 401; all
+  in-process probes now drop to user 0 and restore the previous user.
+- The REST route check no longer reports WordPress core public routes (REST
+  index, batch, oEmbed, block editor, abilities) as missing authorization; only
+  non-core routes without a permission callback are reported.
+- `rpscan-upload-php-exec` no longer claims `critical` severity for a missing
+  guard file. It scans uploads for executable files (`FAIL`/high with evidence)
+  and otherwise reports a medium, medium-confidence hardening gap.
+- The first nonce-only heuristic flagged admin page callbacks whose capability is
+  enforced by the menu (akismet `display_start_page()`); the check is now limited
+  to AJAX/admin-post callbacks.
+
+### Verification (this commit)
+
+- Connector self-test inside real WordPress: **135 assertions, 0 failures**
+  (registry ≥60, no duplicate IDs, contract fields, authorization negatives,
+  anonymous-dispatch regression, severity honesty, fixture accuracy, escaping).
+- Visible Chrome run of the real admin UI: 26/26 UI checks, progress
+  `Running 54 / 92 checks`, screenshots under
+  `artifacts/security-lab/images/connector-0.3.0/`.
+- Read-only proof: SHA-256 over every site `.php`/`.htaccess` is identical before
+  and after a 92-check scan; the pairing token appears in no report.
+- Go suite, `-race`, `gofmt`, `go vet`, Semgrep fixtures and the plugin ZIP build
+  all pass.
 
 - Static audits are now reproducible. Semgrep's default parallel jobs (`-j 7`)
   let a complex file's taint analysis be skipped under load, so the same tree
@@ -30,7 +80,9 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
 
 ### Known limitations
 
-- Nonce-only gaps and most access-control logic are still not detected statically.
+- Nonce-only gaps and most access-control logic are still not detected by the
+  static rules; the Connector check `rpscan-access-nonce-only` covers nonce-only
+  handlers in installed plugins at runtime.
 - Remote checks report exposure, not exploitability; `debug.log` presence is only tested at its default path.
 - ZIP auditing does not install or execute the bundle and does not resolve Composer dependencies.
 

@@ -1,65 +1,131 @@
 === RPscan Connector ===
 Contributors: hunt0x110
-Tags: security, read-only, inventory, audit
+Tags: security, security-audit, wordpress-security, inventory, read-only
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Read-only evidence connector for the RPscan WordPress security scanner.
+Read-only WordPress security, health and performance dashboard, plus an authenticated evidence connector for the RPscan CLI.
 
 == Description ==
 
-RPscan Connector lets the local RPscan CLI (Go) collect inventory and
-configuration evidence from a WordPress installation over an authenticated,
-read-only REST surface.
+RPscan Connector gives a WordPress administrator a real security review from
+inside wp-admin, without installing anything on a laptop. It also exposes the
+same read-only evidence to the RPscan CLI over an authenticated REST surface.
 
-It is deliberately small:
+The plugin is read-only. It never edits files, settings, posts or users, and it
+never writes to the database outside its own options.
 
-* three GET endpoints (`ping`, `inventory`, `checks`)
-* token authentication with a keyed hash (the raw token is never stored)
-* fixed-window rate limiting and an audit trail of connector requests
-* no file editing, no shell, no PHP evaluation, no content or user data
+== What you get ==
 
-The plugin does not analyse code. Static analysis is performed locally by the
-RPscan CLI against a source copy you provide.
+* Dashboard with the last scan status, security / health / performance verdicts,
+  severity counts and the checks that need attention.
+* Quick Scan, Full Scan and "Re-scan failed checks" with real per-check progress,
+  a cancel button and a stored history.
+* 92 independent checks (WordPress 7.1 / PHP 8.5 lab): core and version state,
+  debug configuration, access control, REST route permissions, plugin/theme
+  supply chain, file exposure, upload handling, HTTP security headers, database
+  health, caching and performance observations.
+* Every check has a stable ID, a status (PASS, WARN, FAIL, NOT RUN, N/A, ERROR),
+  a separate severity and confidence, evidence, remediation and a verification
+  step. A check that did not execute is never reported as PASS.
+* Findings list with server-side filters (severity, status, category,
+  confidence, text) and a detail page with human triage
+  (open / needs review / confirmed / accepted).
+* History and a new / resolved / still-open comparison between the last two runs.
+* HTML and JSON export.
+* Optional AI assistance, configured from the CLI only. The plugin stores no key
+  and sends nothing to a provider.
+
+== REST surface ==
+
+All routes are authenticated with a bearer pairing token (HMAC stored, raw token
+never persisted), HTTPS-only except explicitly enabled loopback labs, rate
+limited, and excluded from the REST index:
+
+* `GET /wp-json/rpscan/v1/ping`
+* `GET /wp-json/rpscan/v1/inventory`
+* `GET /wp-json/rpscan/v1/checks`
+* `GET /wp-json/rpscan/v1/scan` — the last dashboard scan report, also
+  available as `rpscan connector scan --site ... --fail-on warn` for CI
+
+The dashboard scan itself runs through `POST /wp-json/rpscan/v1/admin/scan`,
+which requires the `manage_options` capability **and** a valid REST nonce.
+
+== Security model ==
+
+* Capability checks on every admin action; a nonce is required for state changes
+  but is never treated as authorization on its own.
+* Sanitized input, escaped output, prepared database access through WordPress
+  APIs, no shell, no `eval`, no caller-supplied URL.
+* The connector cannot be turned into an SSRF primitive: HTTP probes (when
+  available) only target the site's own `home_url()`.
+* Reports, exports and the audit trail never contain a token, key, password or
+  user record.
+* Rate limiting and bounded scan slices; a single concurrent scan with cancel.
+* Uninstall removes every option the plugin created.
 
 == Installation ==
 
-1. Upload `rpscan-connector.zip` through Plugins → Add New → Upload Plugin, or
-   copy the `rpscan-connector` directory into `wp-content/plugins/`.
-2. Activate the plugin.
-3. On the RPscan host run `rpscan connector pair --site https://your-site.example`.
-   The CLI prints a token once.
-4. Paste the token into Settings → RPscan Connector and save.
-5. Run `rpscan connector inventory --site https://your-site.example`.
+1. Upload `rpscan-connector-0.3.0.zip` through Plugins → Add New → Upload Plugin,
+   or copy the `rpscan-connector` directory into `wp-content/plugins/`.
+2. Activate the plugin. The RPscan menu appears in wp-admin.
+3. Optional CLI pairing: `rpscan connector pair --site https://your-site.example`
+   prints a token once; paste it into Settings → RPscan → Pairing and save.
+4. Run `rpscan connector inventory --site https://your-site.example --store store.json`.
 
 Remote sites must use HTTPS. Plain HTTP is refused unless the request is to a
 loopback host and "Local labs" is enabled on the settings page.
 
+== Limitations ==
+
+* Observations come from inside WordPress only. Server, edge and network
+  behaviour is outside this plugin; use the RPscan CLI external scan for it.
+* Response-header checks are NOT RUN on a single-threaded PHP server (the
+  self-request would deadlock). That is reported honestly, not as PASS.
+* No live vulnerability feed is queried. A version is evidence, not proof of
+  exploitability.
+* DDoS and login-throttling resistance cannot be proven with a few requests and
+  are never claimed.
+* The plugin does not analyse PHP source; use `rpscan audit-local` for that.
+
 == Frequently Asked Questions ==
 
-= Does this plugin change my site? =
+= Does it change my site? =
+No. Scans are read-only. The only database writes are the plugin's own
+non-autoloaded options (last scan, history, audit trail, settings).
 
-No. It registers read-only routes and stores two options: the token hash and a
-bounded audit trail. Nothing else is written.
+= Can a normal editor read the reports? =
+No. Every page and export requires `manage_options`.
 
-= Can RPscan read my PHP files through this plugin? =
+= Where is the AI key? =
+In a 0600 file on the scanner host, never in WordPress. Configure it with
+`rpscan ai configure --api-key-file ...`.
 
-No. The plugin reports metadata WordPress already knows. To analyse code, point
-`rpscan audit-local --path` at a copy of the installation.
-
-= How do I revoke access? =
-
-Settings → RPscan Connector → Revoke pairing. Then remove the local pairing with
-`rpscan connector forget --site https://your-site.example`.
+= What are the test fixtures in the repository? =
+`tests/security-lab/` contains deliberately vulnerable plugins used only to
+measure detection quality in an isolated lab. They are not part of the plugin
+package and must never be installed on a production site.
 
 == Changelog ==
 
+= 0.3.0 =
+* New: dashboard with security / health / performance verdicts, severity and
+  status metrics, last scan state and inventory summary.
+* New: 92-check read-only engine with an incremental, cancellable scan runner.
+* New: per-check evidence, remediation, verification, finding IDs and human
+  triage states.
+* New: findings filters, detail page, history and previous-run comparison.
+* New: HTML and JSON export, plus `GET /scan` for CI consumption.
+* New: AI settings page (non-secret settings only) and help/diagnostics pages.
+* New: light/dark theme, responsive layout, RTL-safe table alignment.
+* Security: REST controller requires capability + nonce + per-user rate limit.
+
 = 0.2.1 =
-* REST user-enumeration check now dispatches in-process instead of calling the site over HTTP.
+* Fix: in-process REST user enumeration check with no loopback dependency.
 
 = 0.2.0 =
-* Initial public release: authenticated read-only inventory and checks.
+* First release with the authenticated inventory and configuration checks.

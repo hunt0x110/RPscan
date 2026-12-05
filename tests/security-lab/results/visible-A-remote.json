@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "scan": {
-    "id": "scan-ca58987280c140702ee7735837758d70",
-    "started_at": "2026-12-05T17:41:12.190765556Z",
-    "finished_at": "2026-12-05T17:41:12.663149319Z",
+    "id": "scan-db29093fc86991658b549666e869f07d",
+    "started_at": "2026-12-05T20:42:24.304163998Z",
+    "finished_at": "2026-12-05T20:42:24.546779219Z",
     "mode": "passive",
     "status": "complete",
     "target": {
@@ -111,10 +111,10 @@
       "id": "ev-0001",
       "kind": "http_observation",
       "source": "http://127.0.0.1:18090/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
-      "excerpt": "GET http://127.0.0.1:18090/\nstatus: 200\n\ncontent-type: text/html; charset=UTF-8\ndate: Sat, 05 Dec 2026 17:41:12 GMT\nhost: 127.0.0.1:18090\nlink: <http://127.0.0.1:18090/wp-json/>; rel=\"https://api.w.org/\"\nx-powered-by: PHP/8.5.4\n\n type=\"application/rsd+xml\" title=\"RSD\" href=\"http://127.0.0.1:18090/xmlrpc.php?rsd\" />\n<meta name=\"generator\" content=\"WordPress 7.1.5\" />\n<script id=\"wp-importmap\" type=\"importmap\">\n{\"imports\":{\"@wordpress/interactivity\":\"http://127.0.0.1:18090/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9\"}}\n</script>\n<link rel=\"modulepreload\" href=\"http://127.0.0.1:1809",
-      "excerpt_sha256": "35b14495b880bd5cadd2c311e8f047d854a43d23b911adc9283f37bfeaf233c6",
+      "excerpt": "GET http://127.0.0.1:18090/\nstatus: 200\n\ncontent-type: text/html; charset=UTF-8\ndate: Sat, 05 Dec 2026 20:42:24 GMT\nhost: 127.0.0.1:18090\nlink: <http://127.0.0.1:18090/wp-json/>; rel=\"https://api.w.org/\"\nx-powered-by: PHP/8.5.4\n\n type=\"application/rsd+xml\" title=\"RSD\" href=\"http://127.0.0.1:18090/xmlrpc.php?rsd\" />\n<meta name=\"generator\" content=\"WordPress 7.1.5\" />\n<script id=\"wp-importmap\" type=\"importmap\">\n{\"imports\":{\"@wordpress/interactivity\":\"http://127.0.0.1:18090/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=6a43cba92ed701f32cd9\"}}\n</script>\n<link rel=\"modulepreload\" href=\"http://127.0.0.1:1809",
+      "excerpt_sha256": "af4f410225234d4369a9322cad32f2c48eba51662d2e1692763c516d760c445b",
       "redaction_applied": true,
       "integrity_hash": "834acf98b407984ce6835e39a4c90f2d272326bfc7c3da571f03fd9052f0fcfb",
       "limitations": [
@@ -125,7 +125,7 @@
       "id": "ev-0002",
       "kind": "component_observation",
       "source": "http://127.0.0.1:18090/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "observed asset path: http://127.0.0.1:18090/ -> /wp-content/themes/twentytwentyfive/style.min.css",
       "redaction_applied": true,
@@ -137,7 +137,7 @@
       "id": "ev-0003",
       "kind": "component_observation",
       "source": "http://127.0.0.1:18090/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "wp-includes asset version query reported 7.1.5",
       "redaction_applied": true,
@@ -149,7 +149,7 @@
       "id": "ev-0004",
       "kind": "configuration_check",
       "source": "http://127.0.0.1:18090/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "header inspection (GET)",
       "excerpt": "missing response headers: content-security-policy, x-content-type-options, x-frame-options, referrer-policy, permissions-policy",
       "redaction_applied": true,
@@ -161,7 +161,7 @@
       "id": "ev-0005",
       "kind": "configuration_check",
       "source": "http://127.0.0.1:18090/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "header inspection (GET)",
       "excerpt": "x-powered-by: PHP/8.5.4",
       "redaction_applied": true
@@ -170,7 +170,7 @@
       "id": "ev-0006",
       "kind": "http_observation",
       "source": "http://127.0.0.1:18090/wp-json/",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "REST API responded with HTTP 200; body bytes: 195679",
       "redaction_applied": true,
@@ -182,7 +182,7 @@
       "id": "ev-0007",
       "kind": "http_observation",
       "source": "http://127.0.0.1:18090/wp-json/wp/v2/users?per_page=1",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "anonymous GET returned HTTP 200 with 1 user record(s); values not stored",
       "redaction_applied": true,
@@ -194,7 +194,7 @@
       "id": "ev-0008",
       "kind": "http_observation",
       "source": "http://127.0.0.1:18090/readme.html",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "readme.html is publicly readable",
       "redaction_applied": true,
@@ -206,7 +206,7 @@
       "id": "ev-0009",
       "kind": "http_observation",
       "source": "http://127.0.0.1:18090/xmlrpc.php",
-      "observed_at": "2026-12-05T17:41:12.658206373Z",
+      "observed_at": "2026-12-05T20:42:24.544892935Z",
       "method": "GET",
       "excerpt": "xmlrpc.php answered HTTP 405 to a GET request",
       "redaction_applied": true,
@@ -217,7 +217,7 @@
   ],
   "findings": [
     {
-      "id": "fnd-56c5980b0209d7c82fb6f978d59da2b7",
+      "id": "fnd-cd8128f4ee6a30f1494cfc3044c4c71f",
       "fingerprint": "b4dc07c793a4408310a3602b5d69b9043452cf16c05aded1e50e5cd256bc95dd",
       "rule_id": "rpscan-rest-users-public",
       "title": "Anonymous REST user enumeration is possible",
@@ -232,13 +232,13 @@
       "remediation": [
         "Restrict /wp-json/wp/v2/users for anonymous users, or remove author enumeration if the site does not need it."
       ],
-      "first_seen_at": "2026-12-05T17:41:12.663126457Z",
+      "first_seen_at": "2026-12-05T20:42:24.546770907Z",
       "metadata": {
         "user_count": 1
       }
     },
     {
-      "id": "fnd-8e37779f0b344436313713e096639f85",
+      "id": "fnd-1d4c0d78b0ef6b649a1463a06087fd6e",
       "fingerprint": "1f4544959ac782df4e4ec133f853efa0752fb3942dc0073d8bde7184b8819590",
       "rule_id": "rpscan-config-missing-security-headers",
       "title": "Security response headers are missing",
@@ -253,7 +253,7 @@
       "remediation": [
         "Add the missing headers at the web server or CDN layer after testing application compatibility."
       ],
-      "first_seen_at": "2026-12-05T17:41:12.662900383Z",
+      "first_seen_at": "2026-12-05T20:42:24.546726951Z",
       "metadata": {
         "missing_headers": [
           "content-security-policy",
@@ -265,7 +265,7 @@
       }
     },
     {
-      "id": "fnd-3e2878a9a468ea10a75aeb1aa5526683",
+      "id": "fnd-78f107c9593b50d0c2c81897bd367415",
       "fingerprint": "df95a9686da330b513f9dcedbf1497c9eabe4de77f238bfd4ceceb501990e6fc",
       "rule_id": "rpscan-config-version-disclosure",
       "title": "Runtime version is disclosed in a response header",
@@ -277,13 +277,13 @@
         "ev-0005"
       ],
       "description": "X-Powered-By disclosed: PHP/8.5.4. Version disclosure eases targeted attacks but is not itself a vulnerability.",
-      "first_seen_at": "2026-12-05T17:41:12.663085184Z",
+      "first_seen_at": "2026-12-05T20:42:24.546761131Z",
       "metadata": {
         "value": "PHP/8.5.4"
       }
     },
     {
-      "id": "fnd-9825797dd1cfddc8365de5d50415fe95",
+      "id": "fnd-70ee57a68fc6ffdd9bfe6fb3f05c3b02",
       "fingerprint": "b31d7e7d98e1af769a6ea20bf893ff64fdf9122d5674e3a99c68ab13bcca51c7",
       "rule_id": "rpscan-readme-public",
       "title": "WordPress readme.html is publicly readable",
@@ -298,13 +298,13 @@
       "remediation": [
         "Remove readme.html from the web root as part of deployment, or block it at the edge."
       ],
-      "first_seen_at": "2026-12-05T17:41:12.663130527Z",
+      "first_seen_at": "2026-12-05T20:42:24.54677209Z",
       "metadata": {
         "version": ""
       }
     },
     {
-      "id": "fnd-2da98785b824751c2b99c866430d78c0",
+      "id": "fnd-c04ed0b4cdb420cef15701fa7b3f3ad7",
       "fingerprint": "5c7eb9590fd03a861437ff1048e13f61d389cb2e258fd12d183b62fb2380c621",
       "rule_id": "rpscan-rest-api-public",
       "title": "WordPress REST API index is publicly reachable",
@@ -316,10 +316,10 @@
         "ev-0006"
       ],
       "description": "The REST API index responded with HTTP 200. Public REST endpoints can disclose site metadata and users depending on configuration; this is not a vulnerability by itself.",
-      "first_seen_at": "2026-12-05T17:41:12.663117627Z"
+      "first_seen_at": "2026-12-05T20:42:24.546768696Z"
     },
     {
-      "id": "fnd-ebe6e706d5ff2b83363068a1d3370ee8",
+      "id": "fnd-dd99a736ebf37273cc3316ec9efca4f1",
       "fingerprint": "4ea2634f6b1c07bb2cd76e2a99bb2854c0d57dcbb9126fd2721b740b7f243ad2",
       "rule_id": "rpscan-xmlrpc-public",
       "title": "XML-RPC endpoint is reachable",
@@ -334,7 +334,7 @@
       "remediation": [
         "Disable XML-RPC if no integration requires it, or restrict it at the edge."
       ],
-      "first_seen_at": "2026-12-05T17:41:12.663137446Z"
+      "first_seen_at": "2026-12-05T20:42:24.546773909Z"
     }
   ],
   "errors": []

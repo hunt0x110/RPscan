@@ -271,7 +271,7 @@ never run in this session until now.
 | Regression guards | added | Go: ≥60 checks, single anonymous dispatch, no unproven critical, core allowlist; PHP self-test: fixture accuracy + escaping/capability/nonce counts |
 | Go gate | PASS | `gofmt -l .` empty, `go vet ./...` clean, `go test -count=1 ./...` 23 packages ok |
 | Semgrep fixtures | PASS | `scripts/test_semgrep_rules.sh`, `1/1` per fixture file |
-| Plugin ZIP | PASS | `dist/rpscan-connector-0.3.0.zip`, sha256 `89f2aae6…` |
+| Plugin ZIP | PASS | `dist/rpscan-connector-0.3.0.zip`, sha256 `ae251b42…` |
 | Docs | done | `docs/{en,fa,ru}/connector.md` (18 topics each), README EN/FA connector + limitation sections corrected to measured facts, OWASP matrix wording, lab READMEs with the fixture map |
 | Reports | done | `artifacts/security-lab/final-security-validation.md` §21; `docs/test-results.md` 2026-12-06 gate |
 

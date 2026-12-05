@@ -719,9 +719,13 @@ The plugin directory in the container was replaced with the 0.3.0 source
 | Evidence file | `tests/security-lab/results/connector-scan-0.3.0.json` |
 
 Categories: core 14, config 13, access 12, supply 15, files 15, http 10, db 8,
-perf 5. 16 checks report `NOT RUN` on purpose (HTTP headers on a single-threaded
+perf 5. 14–16 checks report `NOT RUN` on purpose (HTTP headers on a single-threaded
 `php -S`, checksum API, advisory feed, rate-limit/DDoS, response timing) and are
-never counted as passes.
+never counted as passes. The exact split moves by one or two checks between runs
+because the WordPress.org reachability of `rpscan-core-latest` and the update
+transients changes: a later run on the same code produced
+`pass 49 / warn 28 / not_run 14` with the same 92 checks and 0 errors. Both runs
+are stored, none is presented as the only truth.
 
 ### Defects found and fixed in this session
 

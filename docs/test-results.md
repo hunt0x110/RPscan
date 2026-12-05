@@ -17,7 +17,7 @@
 | Build | `go build -trimpath ./cmd/rpscan` | PASS | `RPscan 0.3.1`, schema 1.0.0 |
 | Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 7 fixture files, `1/1` each, likely no `fail`/`fix` cases |
 | WordPress lab | Docker `security-lab-web-1` | PASS | `Up (healthy)`, WordPress 7.1.5 / PHP 8.5.4, HTTP 200 on `127.0.0.1:18090` |
-| Connector engine | dashboard Full Scan (Chrome, visible) | PASS | 92 checks, `completed`, 0 errors, 2 s; pass 48 / warn 27 / fail 0 / not_run 16 / n/a 1 |
+| Connector engine | dashboard Full Scan (Chrome, visible) | PASS | 92 checks, `completed`, 0 errors, 2 s; pass 48 / warn 27 / fail 0 / not_run 16 / n/a 1 (a later offline/online-blend run gave 49/28/0/14/1 — the difference is only WordPress.org reachability) |
 | Connector self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | PASS | 135 assertions, 0 failures (incl. authorization negatives and regression tests) |
 | Read-only proof | SHA-256 of every site `.php`/`.htaccess` before/after a 92-check scan | PASS | identical hash `6afa7ad9…` |
 | Secret leak | pairing token searched in 5 reports | PASS | absent everywhere |
@@ -27,7 +27,7 @@
 | Authorization negatives (live) | self-test + `connector inventory` with a fake token | PASS | anonymous/subscriber/no-nonce → 403; bad token → HTTP 401 |
 | Three paths | A `scan`, B `audit-local`, C connector | PASS | A 6 requests / 6 findings; B 44 findings (7/7 planted, 0 safe-FP); C 92 checks / 7 plugins / 3 themes |
 | AI provider | `ai status --check`, `ai triage` | PASS | DeepSeek reachable; 2 requests; 12 annotations; 0 scanner-field changes; 0 fabricated IDs |
-| Plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.3.0.zip` sha256 `89f2aae6…` |
+| Plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.3.0.zip` sha256 `ae251b42…` |
 | OWASP matrix | `rpscan owasp coverage --json` | PASS | 28 checks: 12 implemented / 12 partial / 3 human / 1 not implemented, matches `docs/OWASP-COVERAGE.md` |
 | CI / Actions | — | NOT_RUN | workflow files still cannot be pushed with the available credential |
 | Multisite / real MariaDB / HTTPS | — | NOT_RUN | lab uses single-site SQLite over loopback HTTP |

@@ -70,11 +70,15 @@ which requires the `manage_options` capability **and** a valid REST nonce.
 
 == Installation ==
 
-1. Download `rpscan-connector-0.3.2.zip` from the [RPscan GitHub release](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) and upload it through Plugins → Add New → Upload Plugin, or copy the `rpscan-connector` directory into `wp-content/plugins/`.
-2. Activate the plugin. The RPscan menu appears in wp-admin.
-3. Optional CLI pairing: `rpscan connector pair --site https://your-site.example`
+1. In WordPress admin, go to Plugins → Add New, search for RPscan, then select Install and Activate.
+2. Open RPscan in wp-admin and run a Quick Scan or Full Scan.
+3. Optional: review the Privacy section before configuring an AI provider or starting AI Triage.
+4. Optional CLI pairing: `rpscan connector pair --site https://your-site.example`
    prints a token once; paste it into Settings → RPscan → Pairing and save.
-4. Run `rpscan connector inventory --site https://your-site.example --store store.json`.
+5. Run `rpscan connector inventory --site https://your-site.example --store store.json`.
+
+For manual ZIP installation, choose Plugins → Add New → Upload Plugin, select
+the downloaded `rpscan-connector-0.3.2.zip`, and activate it.
 
 Remote sites must use HTTPS. Plain HTTP is refused unless the request is to a
 loopback host and "Local labs" is enabled on the settings page.

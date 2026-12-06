@@ -7,7 +7,7 @@ a command line and never written into the repository.
 
 Usage: python3 scripts/release-0.3.2.py [--dry-run]
 """
-import json, os, pathlib, stat, subprocess, sys, urllib.request, urllib.error
+import json, os, pathlib, stat, subprocess, sys, tempfile, urllib.request, urllib.error
 
 REPO = "hunt0x110/RPscan"
 TAG = "v0.3.2"
@@ -50,17 +50,27 @@ def api(method, path, body=None, raw=False, ctype="application/json"):
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read() or b"{}")
 
+def redact(text):
+    return (text or "").replace(TOKEN, "***REDACTED***")
+
 def git(*args):
     env = dict(os.environ)
-    ask = ROOT / ".git-askpass-tmp.sh"
-    ask.write_text('#!/bin/sh\ncase "$1" in *Username*) echo x-access-token;; *) echo "$GITHUB_TOKEN";; esac\n')
-    ask.chmod(0o700)
-    env.update({"GITHUB_TOKEN": TOKEN, "GIT_ASKPASS": str(ask), "GIT_TERMINAL_PROMPT": "0"})
-    try:
-        return subprocess.run(["git", *args], cwd=ROOT, env=env, check=True,
-                              capture_output=True, text=True)
-    finally:
-        ask.unlink(missing_ok=True)
+    # The helper lives outside the repository and is removed in every path so
+    # nothing can be committed, and the value is only passed through the
+    # environment, never on a command line.
+    with tempfile.TemporaryDirectory(prefix="rpscan-git-") as tmp:
+        ask = pathlib.Path(tmp) / "askpass.sh"
+        ask.write_text('#!/bin/sh\ncase "$1" in *[Uu]sername*) echo x-access-token;; '
+                       '*) printf "%s" "$RPSCAN_GIT_TOKEN";; esac\n')
+        ask.chmod(0o700)
+        env.update({"RPSCAN_GIT_TOKEN": TOKEN, "GIT_ASKPASS": str(ask),
+                    "GIT_TERMINAL_PROMPT": "0"})
+        try:
+            return subprocess.run(["git", *args], cwd=ROOT, env=env, check=True,
+                                  capture_output=True, text=True)
+        except subprocess.CalledProcessError as e:
+            sys.exit(f"git {' '.join(args)} failed (exit {e.returncode})\n"
+                     f"{redact(e.stderr).strip()}\n{redact(e.stdout).strip()}")
 
 st, me = api("GET", "/user")
 if st != 200:
@@ -81,9 +91,21 @@ if DRY:
 git("push", "origin", BRANCH)
 st, refs = api("GET", f"/repos/{REPO}/git/ref/tags/{TAG}")
 if st == 200:
-    print("tag already exists:", refs.get("ref"))
+    print("tag already exists on remote:", refs.get("ref"))
 else:
-    git("tag", "-a", TAG, "-m", "RPscan 0.3.2")
+    local = subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/tags/{TAG}"],
+                           cwd=ROOT, capture_output=True, text=True)
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip()
+    if local.returncode == 0:
+        at = subprocess.run(["git", "rev-parse", f"refs/tags/{TAG}^{{commit}}"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip()
+        if at != head:
+            sys.exit(f"local tag {TAG} points at {at[:12]}, not HEAD {head[:12]}; "
+                     "refusing to rewrite a published tag")
+        print("local tag exists at HEAD, pushing it")
+    else:
+        git("tag", "-a", TAG, "-m", "RPscan 0.3.2")
     git("push", "origin", TAG)
 
 st, rel = api("GET", f"/repos/{REPO}/releases/tags/{TAG}")

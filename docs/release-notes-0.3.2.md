@@ -34,8 +34,13 @@ inside wp-admin. Detection works without any AI provider.
 - Connector self-test: 166/166 on SQLite, 162/162 on MariaDB 11.8.6.
 - Go: `gofmt`, `go vet`, `go test ./...` pass.
 - Read-only: file-tree and non-plugin option hashes unchanged across a scan.
-- Bundle: `rpscan-connector-0.3.2.zip` (24 files), sha256
-  `3177473957541ea987205e3fe663e75dbe1015ea2bd13339c63e964ae4bcdda8`.
+- Bundle: `rpscan-connector-0.3.2.zip` (25 archive entries: 21 files + 4
+directories), sha256
+  `4f5d4b43ea47f3186e733fb9211281d928cd58ef1b34d28d44d3d07cb53eee77`.
+- Assets published with `SHA256SUMS`:
+  - `rpscan_0.3.2_linux_amd64` — `3f780e382eef853be971452674f0b78057bd8e19effc3bcdfb8b60e796d2934c`
+  - `rpscan_0.3.2_linux_amd64.tar.gz` — `6300043edfe402c0e0ec60a9bafb910ab65454c709e3803bfbb631a129f449d9`
+  - `rpscan-connector-0.3.2.zip` — `4f5d4b43ea47f3186e733fb9211281d928cd58ef1b34d28d44d3d07cb53eee77`
 
 ## Known limitations
 

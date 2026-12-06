@@ -6,7 +6,7 @@
 **Source state:** 0.3.1 source (released tag `v0.3.0`); repository `hunt0x110/RPscan` (per-version evidence below)
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
 
-| Final release gate (0.3.2) | `go test ./...`, ZIP install, self-test, dataset verify | PASS | gofmt/vet clean, all Go packages ok; `rpscan-connector-0.3.2.zip` (24 files, sha256 `31774739…`) installed from the archive (0.3.2 active, 105 checks, 0 errors); connector self-test 166/166; dataset 694 unique CVEs, `verify_advisories.py` ok; UI name "RPscan", fa/ru switcher, Firefox opened for the operator's GitHub token action |
+| Final release gate (0.3.2) | `go test ./...`, ZIP install, self-test, dataset verify | PASS | gofmt/vet clean, all Go packages ok; `rpscan-connector-0.3.2.zip` (25 archive entries = 21 files + 4 directories, sha256 `4f5d4b43…`) installed from the archive (0.3.2 active, 105 checks, 0 errors); connector self-test 166/166; dataset 694 unique CVEs, `verify_advisories.py` ok; UI name "RPscan", fa/ru switcher; `go test ./...` re-run on the final packaging commit before publication |
 
 ## Connector 0.3.0 + full gate (2026-12-06)
 

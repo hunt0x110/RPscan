@@ -32,7 +32,7 @@ Findings carry one of these statuses: `confirmed_behavior`, `affected_version_ma
 - A **Semgrep candidate** means request-shaped data may reach a sink. It needs human confirmation.
 - `NOT_DETECTED` is not a statement of safety. Coverage and limitations are printed with every run.
 
-RPscan 0.3.1 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
+RPscan 0.3.2 does not brute-force credentials, does not send exploit payloads, does not modify targets and does not verify plugin/theme file integrity against upstream archives (core checksums only).
 
 ## Quick start
 
@@ -142,7 +142,7 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 
 ## Release
 
-- Current release: [`v0.3.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.0)
+- Current release: [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2)
 - Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 

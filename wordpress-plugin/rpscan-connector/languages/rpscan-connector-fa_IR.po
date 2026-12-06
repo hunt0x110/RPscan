@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RPscan Connector\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: rpscan-build-translations\n"
+
+msgid "RPscan Connector"
+msgstr "کانکتور RPscan"
+
+msgid "RPscan Security"
+msgstr "امنیت RPscan"
+
+msgid "Dashboard"
+msgstr "داشبورد"
+
+msgid "Findings"
+msgstr "یافته‌ها"
+
+msgid "History"
+msgstr "تاریخچه"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "AI"
+msgstr "هوش مصنوعی"
+
+msgid "Diagnostics"
+msgstr "عیب‌یابی"
+
+msgid "Help"
+msgstr "راهنما"
+
+msgid "Start Scan"
+msgstr "شروع اسکن"
+
+msgid "Quick Scan"
+msgstr "اسکن سریع"
+
+msgid "Full Scan"
+msgstr "اسکن کامل"
+
+msgid "Re-scan Failed Checks"
+msgstr "اسکن مجدد بررسی‌های ناموفق"
+
+msgid "Cancel Scan"
+msgstr "لغو اسکن"
+
+msgid "Export Report"
+msgstr "خروجی گزارش"
+
+msgid "Export JSON"
+msgstr "خروجی JSON"
+
+msgid "How this works"
+msgstr "این چگونه کار می‌کند"
+
+msgid "Dark mode"
+msgstr "حالت تاریک"
+
+msgid "Light mode"
+msgstr "حالت روشن"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Revoke pairing"
+msgstr "لغو اتصال"
+
+msgid "Security status"
+msgstr "وضعیت امنیت"
+
+msgid "WordPress health"
+msgstr "سلامت وردپرس"
+
+msgid "Performance & caching"
+msgstr "عملکرد و کش"
+
+msgid "Last scan"
+msgstr "آخرین اسکن"
+
+msgid "Findings by severity"
+msgstr "یافته‌ها بر اساس شدت"
+
+msgid "Check outcomes"
+msgstr "نتیجهٔ بررسی‌ها"
+
+msgid "Inventory"
+msgstr "فهرست مؤلفه‌ها"
+
+msgid "Findings needing attention"
+msgstr "یافته‌های نیازمند بررسی"
+
+msgid "Open all findings"
+msgstr "مشاهدهٔ همهٔ یافته‌ها"
+
+msgid "Changes since the previous scan"
+msgstr "تغییرات نسبت به اسکن قبلی"
+
+msgid "New"
+msgstr "جدید"
+
+msgid "Resolved"
+msgstr "رفع‌شده"
+
+msgid "Still open"
+msgstr "باز"
+
+msgid "Limitations"
+msgstr "محدودیت‌ها"
+
+msgid "Read-only"
+msgstr "فقط‌خواندنی"
+
+msgid "checks"
+msgstr "بررسی"
+
+msgid "check(s)"
+msgstr "بررسی"
+
+msgid "PASS"
+msgstr "موفق"
+
+msgid "WARN"
+msgstr "هشدار"
+
+msgid "FAIL"
+msgstr "ناموفق"
+
+msgid "NOT RUN"
+msgstr "اجرا نشد"
+
+msgid "N/A"
+msgstr "نامرتبط"
+
+msgid "ERROR"
+msgstr "خطا"
+
+msgid "Completed"
+msgstr "تکمیل‌شده"
+
+msgid "Partial"
+msgstr "ناقص"
+
+msgid "Failed"
+msgstr "ناموفق"
+
+msgid "Running"
+msgstr "در حال اجرا"
+
+msgid "Severity"
+msgstr "شدت"
+
+msgid "Confidence"
+msgstr "اطمینان"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Evidence"
+msgstr "شواهد"
+
+msgid "Remediation"
+msgstr "راهکار اصلاح"
+
+msgid "Verification"
+msgstr "روش تأیید"
+
+msgid "Check"
+msgstr "بررسی"
+
+msgid "Category"
+msgstr "دسته"
+
+msgid "Change monitoring"
+msgstr "پایش تغییرات"
+
+msgid "Needs scan"
+msgstr "نیازمند اسکن"
+
+msgid "Scan Now"
+msgstr "اکنون اسکن کن"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "English"
+msgstr "انگلیسی"
+
+msgid "Persian"
+msgstr "فارسی"
+
+msgid "Russian"
+msgstr "روسی"
+
+msgid "AI providers"
+msgstr "سرویس‌دهنده‌های هوش مصنوعی"
+
+msgid "Custom provider"
+msgstr "سرویس‌دهندهٔ سفارشی"
+
+msgid "Provider"
+msgstr "سرویس‌دهنده"
+
+msgid "Model"
+msgstr "مدل"
+
+msgid "Base URL"
+msgstr "آدرس پایه"
+
+msgid "API key"
+msgstr "کلید API"
+
+msgid "Timeout"
+msgstr "مهلت"
+
+msgid "Requests"
+msgstr "درخواست‌ها"
+
+msgid "Test connection"
+msgstr "آزمایش اتصال"
+
+msgid "Save provider"
+msgstr "ذخیرهٔ سرویس‌دهنده"
+
+msgid "Delete provider"
+msgstr "حذف سرویس‌دهنده"
+
+msgid "No API key stored"
+msgstr "هیچ کلید API ذخیره نشده"
+
+msgid "Connection OK"
+msgstr "اتصال برقرار است"
+
+msgid "Connection failed"
+msgstr "اتصال ناموفق"
+
+msgid "Install and activate"
+msgstr "نصب و فعال‌سازی"
+
+msgid "Pair the CLI (optional)"
+msgstr "اتصال CLI (اختیاری)"
+
+msgid "Reading a finding"
+msgstr "خواندن یک یافته"
+
+msgid "Evidence and remediation"
+msgstr "شواهد و راهکار اصلاح"
+
+msgid "Export and compare"
+msgstr "خروجی و مقایسه"
+
+msgid "AI and its limits"
+msgstr "هوش مصنوعی و محدودیت‌هایش"
+
+msgid "Security and privacy"
+msgstr "امنیت و حریم خصوصی"
+
+msgid "Troubleshooting"
+msgstr "عیب‌یابی"
+
+msgid "Revoke and clean up"
+msgstr "لغو اتصال و پاک‌سازی"

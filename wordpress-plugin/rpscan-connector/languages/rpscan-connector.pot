@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: plugin UI
+msgid "RPscan Connector"
+msgstr ""
+
+#: plugin UI
+msgid "RPscan Security"
+msgstr ""
+
+#: plugin UI
+msgid "Dashboard"
+msgstr ""
+
+#: plugin UI
+msgid "Findings"
+msgstr ""
+
+#: plugin UI
+msgid "History"
+msgstr ""
+
+#: plugin UI
+msgid "Settings"
+msgstr ""
+
+#: plugin UI
+msgid "AI"
+msgstr ""
+
+#: plugin UI
+msgid "Diagnostics"
+msgstr ""
+
+#: plugin UI
+msgid "Help"
+msgstr ""
+
+#: plugin UI
+msgid "Start Scan"
+msgstr ""
+
+#: plugin UI
+msgid "Quick Scan"
+msgstr ""
+
+#: plugin UI
+msgid "Full Scan"
+msgstr ""
+
+#: plugin UI
+msgid "Re-scan Failed Checks"
+msgstr ""
+
+#: plugin UI
+msgid "Cancel Scan"
+msgstr ""
+
+#: plugin UI
+msgid "Export Report"
+msgstr ""
+
+#: plugin UI
+msgid "Export JSON"
+msgstr ""
+
+#: plugin UI
+msgid "How this works"
+msgstr ""
+
+#: plugin UI
+msgid "Dark mode"
+msgstr ""
+
+#: plugin UI
+msgid "Light mode"
+msgstr ""
+
+#: plugin UI
+msgid "Save"
+msgstr ""
+
+#: plugin UI
+msgid "Revoke pairing"
+msgstr ""
+
+#: plugin UI
+msgid "Security status"
+msgstr ""
+
+#: plugin UI
+msgid "WordPress health"
+msgstr ""
+
+#: plugin UI
+msgid "Performance & caching"
+msgstr ""
+
+#: plugin UI
+msgid "Last scan"
+msgstr ""
+
+#: plugin UI
+msgid "Findings by severity"
+msgstr ""
+
+#: plugin UI
+msgid "Check outcomes"
+msgstr ""
+
+#: plugin UI
+msgid "Inventory"
+msgstr ""
+
+#: plugin UI
+msgid "Findings needing attention"
+msgstr ""
+
+#: plugin UI
+msgid "Open all findings"
+msgstr ""
+
+#: plugin UI
+msgid "Changes since the previous scan"
+msgstr ""
+
+#: plugin UI
+msgid "New"
+msgstr ""
+
+#: plugin UI
+msgid "Resolved"
+msgstr ""
+
+#: plugin UI
+msgid "Still open"
+msgstr ""
+
+#: plugin UI
+msgid "Limitations"
+msgstr ""
+
+#: plugin UI
+msgid "Read-only"
+msgstr ""
+
+#: plugin UI
+msgid "checks"
+msgstr ""
+
+#: plugin UI
+msgid "check(s)"
+msgstr ""
+
+#: plugin UI
+msgid "PASS"
+msgstr ""
+
+#: plugin UI
+msgid "WARN"
+msgstr ""
+
+#: plugin UI
+msgid "FAIL"
+msgstr ""
+
+#: plugin UI
+msgid "NOT RUN"
+msgstr ""
+
+#: plugin UI
+msgid "N/A"
+msgstr ""
+
+#: plugin UI
+msgid "ERROR"
+msgstr ""
+
+#: plugin UI
+msgid "Completed"
+msgstr ""
+
+#: plugin UI
+msgid "Partial"
+msgstr ""
+
+#: plugin UI
+msgid "Failed"
+msgstr ""
+
+#: plugin UI
+msgid "Running"
+msgstr ""
+
+#: plugin UI
+msgid "Severity"
+msgstr ""
+
+#: plugin UI
+msgid "Confidence"
+msgstr ""
+
+#: plugin UI
+msgid "Status"
+msgstr ""
+
+#: plugin UI
+msgid "Evidence"
+msgstr ""
+
+#: plugin UI
+msgid "Remediation"
+msgstr ""
+
+#: plugin UI
+msgid "Verification"
+msgstr ""
+
+#: plugin UI
+msgid "Check"
+msgstr ""
+
+#: plugin UI
+msgid "Category"
+msgstr ""
+
+#: plugin UI
+msgid "Change monitoring"
+msgstr ""
+
+#: plugin UI
+msgid "Needs scan"
+msgstr ""
+
+#: plugin UI
+msgid "Scan Now"
+msgstr ""
+
+#: plugin UI
+msgid "Language"
+msgstr ""
+
+#: plugin UI
+msgid "English"
+msgstr ""
+
+#: plugin UI
+msgid "Persian"
+msgstr ""
+
+#: plugin UI
+msgid "Russian"
+msgstr ""
+
+#: plugin UI
+msgid "AI providers"
+msgstr ""
+
+#: plugin UI
+msgid "Custom provider"
+msgstr ""
+
+#: plugin UI
+msgid "Provider"
+msgstr ""
+
+#: plugin UI
+msgid "Model"
+msgstr ""
+
+#: plugin UI
+msgid "Base URL"
+msgstr ""
+
+#: plugin UI
+msgid "API key"
+msgstr ""
+
+#: plugin UI
+msgid "Timeout"
+msgstr ""
+
+#: plugin UI
+msgid "Requests"
+msgstr ""
+
+#: plugin UI
+msgid "Test connection"
+msgstr ""
+
+#: plugin UI
+msgid "Save provider"
+msgstr ""
+
+#: plugin UI
+msgid "Delete provider"
+msgstr ""
+
+#: plugin UI
+msgid "No API key stored"
+msgstr ""
+
+#: plugin UI
+msgid "Connection OK"
+msgstr ""
+
+#: plugin UI
+msgid "Connection failed"
+msgstr ""
+
+#: plugin UI
+msgid "Install and activate"
+msgstr ""
+
+#: plugin UI
+msgid "Pair the CLI (optional)"
+msgstr ""
+
+#: plugin UI
+msgid "Reading a finding"
+msgstr ""
+
+#: plugin UI
+msgid "Evidence and remediation"
+msgstr ""
+
+#: plugin UI
+msgid "Export and compare"
+msgstr ""
+
+#: plugin UI
+msgid "AI and its limits"
+msgstr ""
+
+#: plugin UI
+msgid "Security and privacy"
+msgstr ""
+
+#: plugin UI
+msgid "Troubleshooting"
+msgstr ""
+
+#: plugin UI
+msgid "Revoke and clean up"
+msgstr ""

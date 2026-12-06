@@ -885,3 +885,21 @@ The temporary subscriber was deleted afterwards (1 user remains).
 | MariaDB image from registry | still blocked: `docker pull mariadb:11` → `403 Forbidden`; MariaDB installed from the Ubuntu archive instead |
 
 Lab definition for reproduction: `tests/security-lab/mariadb-lab/`.
+
+## 23. Productization pass — 105 checks, advisory data, AI providers, i18n, change monitoring (2026-12-06)
+
+| Area | Result | Evidence |
+|---|---|---|
+| Check engine | **105 checks registered and executed** (92 → 105) | new: auth keys/salts (hashed comparison, no value in evidence), expired transients, revisions, admin email domain, XML-RPC pingback, mu-plugins, unexpected root PHP (positive test plants a file), uploads guard contents, cache headers, compression, mixed content, bundled-advisory match, advisory dataset status |
+| Check honesty (review) | 4 false greens fixed | autoload `yes` trap, nopriv hook key, core-integrity stub → real 1582-file md5 check, header checks now NOT_RUN when unmeasured; robots/debug-display noise removed |
+| Advisory dataset | **100 unique real NVD records** | `data/advisories/wordpress.jsonl` (94 components), `data/manifest.json` sha256 `7faa57de…`, schema, source doc (public domain, attribution), `scripts/build_advisories.py`, `scripts/verify_advisories.py` → `ok: true`; plugin bundle `data/advisories.json` in sync |
+| Match semantics | range-based | `version_compare` over start/end bounds; evidence lists advisory id + range + severity; lab result: 0 matches over 6 plugins, 100 records (honest PASS) |
+| AI providers | server-side provider manager | 14 presets (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, Groq, Mistral, xAI, Azure, Bedrock *n/a*, Ollama, LM Studio, vLLM, custom), protocols openai/anthropic/gemini/ollama, key encrypted AES-256-GCM with AUTH_KEY-derived key, hex at rest, never displayed, replace/delete, capability+nonce, SSRF guard (HTTPS or loopback+lab opt-in), test connection validates real model text — lab mock returned `pong` in 6 ms |
+| i18n | fa_IR + ru_RU + en_US | POT/PO/MO generated and compiled (`scripts/build_plugin_translations.py`, `scripts/compile_mo.py`), language selector in Settings, plugin-scoped locale (site language untouched), `dir=rtl` for fa confirmed in Chrome |
+| RTL | PASS | fa dashboard rendered RTL with Persian labels in Chrome (`screenshots/fa-dashboard-rtl.png`); ru/en LTR |
+| Change monitoring | PASS | hooks (activate/deactivate/upgrade/switch_theme/save_post) mark pending changes, bounded 20 rows, dashboard red badge with item list + Scan Now, cleared by a completed scan (`pending_after_scan=0`); toggle in Settings; no cron job |
+| Self-test | **166 assertions, 0 failures** | includes positive test for unexpected root PHP, advisory dataset, nopriv/autoload/checksum/header honesty |
+| Visible UI | PASS | Chrome: 105/105 progress, 26/26 UI checks, screenshots `fa-dashboard-rtl.png`, `fa-ai-providers.png`, `ru-dashboard.png`, `change-monitoring-badge.png` |
+| Go gate | PASS | `gofmt` clean, `go vet` clean, connector + cli tests pass (after replacing base64 with hex in the key store) |
+
+Known limitations: Bedrock has no adapter (shown as n/a); AI triage still runs from the CLI (the plugin manages providers and tests them but does not send findings); plugin translations cover 86 UI strings (dashboard/menu/statuses/settings/help headings) and are not yet complete for every help paragraph; the large public dataset cannot be published because the GitHub credential is missing, so `data/` ships in-repo and the remote-download path is `BLOCKED`.

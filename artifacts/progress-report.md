@@ -342,3 +342,17 @@ is available.
   printed and none was reused.
 - v0.3.0 remains the published release; the connector 0.3.0 source in this repo
   is newer than the released plugin ZIP.
+
+## Productization pass (session 6, 2026-12-06)
+
+| Step | Result |
+|---|---|
+| Checks | 92 → **105** executed (0 errors), with positive/negative self-tests; 10 review defects fixed |
+| Advisory DB | **100 unique NVD records** + manifest/checksums/schema/source docs; plugin bundle in sync; `verify_advisories.py` ok |
+| AI providers | 14 presets + custom; encrypted key (AES-GCM, hex at rest), SSRF guard, capability+nonce, real test connection (lab mock `pong`, 6 ms) |
+| i18n | fa_IR/ru_RU/en_US selector; 86 strings; fa RTL verified in Chrome; site language untouched |
+| Change monitoring | hooks + red badge + Scan Now + Settings toggle; cleared on scan |
+| Tests | self-test **166/166**; UI 26/26 at 105 checks; gofmt/vet/connector+cli tests pass |
+| Screenshots | `artifacts/security-lab/screenshots/{fa-dashboard-rtl,fa-ai-providers,ru-dashboard,change-monitoring-badge}.png` |
+| Large DB publication | **BLOCKED** (no GitHub credential; `data/` is in-repo, remote asset not published) |
+| AI triage in plugin | not implemented (CLI only); documented limitation |

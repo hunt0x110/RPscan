@@ -26,6 +26,8 @@ require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-audit.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-inventory.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-checks.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-scanner.php';
+require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-monitor.php';
+require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-ai.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-rest.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-scan-rest.php';
 require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-admin.php';
@@ -35,7 +37,40 @@ require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-admin.php';
  *
  * @return void
  */
+/**
+ * Load the plugin translations and, on RPscan admin pages only, switch the
+ * request to the locale the administrator selected for this plugin. The site
+ * language itself is never changed.
+ *
+ * @return void
+ */
+function rpscan_connector_i18n() {
+	$locale = (string) get_option( 'rpscan_connector_locale', 'en_US' );
+	$file   = RPSCAN_CONNECTOR_DIR . 'languages/rpscan-connector-' . $locale . '.mo';
+	if ( in_array( $locale, array( 'fa_IR', 'ru_RU' ), true ) && is_readable( $file ) ) {
+		// Loading the .mo directly keeps the site language untouched while the
+		// plugin pages use the locale the administrator selected.
+		load_textdomain( 'rpscan-connector', $file );
+		return;
+	}
+	load_plugin_textdomain( 'rpscan-connector', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'rpscan_connector_i18n' );
+
+/**
+ * Whether the selected plugin locale is right-to-left.
+ *
+ * @return bool
+ */
+function rpscan_connector_is_rtl() {
+	$locale = (string) get_option( 'rpscan_connector_locale', 'en_US' );
+	return 'fa_IR' === $locale || ( function_exists( 'is_rtl' ) && is_rtl() );
+}
+add_action( 'init', 'rpscan_connector_i18n' );
+
 function rpscan_connector_boot() {
+	RPscan_Monitor::register_hooks();
+
 	$rest = new RPscan_REST();
 	add_action( 'rest_api_init', array( $rest, 'register_routes' ) );
 
@@ -51,6 +86,7 @@ function rpscan_connector_boot() {
 		add_action( 'admin_post_rpscan_export', array( $admin, 'handle_export' ) );
 		add_action( 'admin_post_rpscan_triage', array( $admin, 'handle_triage' ) );
 		add_action( 'admin_post_rpscan_ai_save', array( $admin, 'handle_ai_save' ) );
+		add_action( 'admin_post_rpscan_ai_provider', array( $admin, 'handle_ai_provider' ) );
 		add_action( 'admin_post_rpscan_perf_save', array( $admin, 'handle_perf_save' ) );
 	}
 }

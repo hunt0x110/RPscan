@@ -1,0 +1,266 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RPscan Connector\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: rpscan-build-translations\n"
+
+msgid "RPscan Connector"
+msgstr "Коннектор RPscan"
+
+msgid "RPscan Security"
+msgstr "Безопасность RPscan"
+
+msgid "Dashboard"
+msgstr "Панель"
+
+msgid "Findings"
+msgstr "Находки"
+
+msgid "History"
+msgstr "История"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "AI"
+msgstr "ИИ"
+
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Start Scan"
+msgstr "Запустить сканирование"
+
+msgid "Quick Scan"
+msgstr "Быстрое сканирование"
+
+msgid "Full Scan"
+msgstr "Полное сканирование"
+
+msgid "Re-scan Failed Checks"
+msgstr "Повторить неудачные проверки"
+
+msgid "Cancel Scan"
+msgstr "Отменить сканирование"
+
+msgid "Export Report"
+msgstr "Экспорт отчёта"
+
+msgid "Export JSON"
+msgstr "Экспорт JSON"
+
+msgid "How this works"
+msgstr "Как это работает"
+
+msgid "Dark mode"
+msgstr "Тёмная тема"
+
+msgid "Light mode"
+msgstr "Светлая тема"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Revoke pairing"
+msgstr "Отозвать подключение"
+
+msgid "Security status"
+msgstr "Статус безопасности"
+
+msgid "WordPress health"
+msgstr "Здоровье WordPress"
+
+msgid "Performance & caching"
+msgstr "Производительность и кеш"
+
+msgid "Last scan"
+msgstr "Последнее сканирование"
+
+msgid "Findings by severity"
+msgstr "Находки по важности"
+
+msgid "Check outcomes"
+msgstr "Результаты проверок"
+
+msgid "Inventory"
+msgstr "Инвентарь"
+
+msgid "Findings needing attention"
+msgstr "Находки, требующие внимания"
+
+msgid "Open all findings"
+msgstr "Открыть все находки"
+
+msgid "Changes since the previous scan"
+msgstr "Изменения с прошлого сканирования"
+
+msgid "New"
+msgstr "Новые"
+
+msgid "Resolved"
+msgstr "Исправлены"
+
+msgid "Still open"
+msgstr "Всё ещё открыты"
+
+msgid "Limitations"
+msgstr "Ограничения"
+
+msgid "Read-only"
+msgstr "Только чтение"
+
+msgid "checks"
+msgstr "проверок"
+
+msgid "check(s)"
+msgstr "проверка(и)"
+
+msgid "PASS"
+msgstr "ПРОЙДЕНО"
+
+msgid "WARN"
+msgstr "ВНИМАНИЕ"
+
+msgid "FAIL"
+msgstr "ОШИБКА"
+
+msgid "NOT RUN"
+msgstr "НЕ ЗАПУЩЕНО"
+
+msgid "N/A"
+msgstr "Н/П"
+
+msgid "ERROR"
+msgstr "ОШИБКА"
+
+msgid "Completed"
+msgstr "Завершено"
+
+msgid "Partial"
+msgstr "Частично"
+
+msgid "Failed"
+msgstr "Не удалось"
+
+msgid "Running"
+msgstr "Выполняется"
+
+msgid "Severity"
+msgstr "Важность"
+
+msgid "Confidence"
+msgstr "Уверенность"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Evidence"
+msgstr "Доказательства"
+
+msgid "Remediation"
+msgstr "Исправление"
+
+msgid "Verification"
+msgstr "Проверка"
+
+msgid "Check"
+msgstr "Проверка"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Change monitoring"
+msgstr "Мониторинг изменений"
+
+msgid "Needs scan"
+msgstr "Нужно сканирование"
+
+msgid "Scan Now"
+msgstr "Сканировать сейчас"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Persian"
+msgstr "Персидский"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "AI providers"
+msgstr "Провайдеры ИИ"
+
+msgid "Custom provider"
+msgstr "Свой провайдер"
+
+msgid "Provider"
+msgstr "Провайдер"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Base URL"
+msgstr "Базовый URL"
+
+msgid "API key"
+msgstr "Ключ API"
+
+msgid "Timeout"
+msgstr "Таймаут"
+
+msgid "Requests"
+msgstr "Запросы"
+
+msgid "Test connection"
+msgstr "Проверить подключение"
+
+msgid "Save provider"
+msgstr "Сохранить провайдера"
+
+msgid "Delete provider"
+msgstr "Удалить провайдера"
+
+msgid "No API key stored"
+msgstr "Ключ API не сохранён"
+
+msgid "Connection OK"
+msgstr "Подключение работает"
+
+msgid "Connection failed"
+msgstr "Ошибка подключения"
+
+msgid "Install and activate"
+msgstr "Установка и активация"
+
+msgid "Pair the CLI (optional)"
+msgstr "Подключение CLI (необязательно)"
+
+msgid "Reading a finding"
+msgstr "Как читать находку"
+
+msgid "Evidence and remediation"
+msgstr "Доказательства и исправление"
+
+msgid "Export and compare"
+msgstr "Экспорт и сравнение"
+
+msgid "AI and its limits"
+msgstr "ИИ и его ограничения"
+
+msgid "Security and privacy"
+msgstr "Безопасность и приватность"
+
+msgid "Troubleshooting"
+msgstr "Устранение неполадок"
+
+msgid "Revoke and clean up"
+msgstr "Отзыв и очистка"

@@ -59,6 +59,26 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
   are still untouched. Covered by `TestTriageBatchesFindings`,
   `TestTriageRetriesTruncatedBatch` and `TestTriageReportsBudgetTruncation`.
 
+### Added — productization pass (connector 0.3.1)
+
+- **105 checks** (92 → 105): auth keys/salts (hashed evidence), expired
+  transients, revisions, admin email domain, XML-RPC pingback, mu-plugins,
+  unexpected root PHP files, uploads guard contents, cache headers, compression,
+  mixed content, bundled-advisory matching and dataset status.
+- **Bundled advisory dataset**: 100 unique real NVD records with schema,
+  manifest, SHA-256 checksums, source attribution and build/verify scripts.
+  Matching uses CPE version ranges; the lab reports 0 matches for 6 plugins
+  (honest PASS, not a safety guarantee).
+- **AI provider manager** (settings page): 14 presets plus a custom
+  OpenAI-compatible endpoint; protocols openai/anthropic/gemini/ollama; key
+  encrypted with AES-256-GCM using a site-derived key and never displayed;
+  replace/delete; SSRF guard; "Test connection" verifies real model text.
+- **fa_IR / ru_RU / en_US** selector with RTL layout for Persian and compiled
+  MO files; only RPscan pages switch locale.
+- **Change monitoring**: hooks mark plugin/theme/core/post changes, a red
+  "Needs scan" badge lists them with a Scan Now button, and a completed scan
+  clears the list. Toggle in Settings, no cron.
+
 ### Fixed — check honesty (review pass)
 
 - `rpscan-access-ajax-count` counted the hook `wp_ajax_nopriv`, which does not

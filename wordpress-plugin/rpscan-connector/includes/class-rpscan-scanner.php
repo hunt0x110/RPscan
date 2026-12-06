@@ -951,6 +951,160 @@ class RPscan_Scanner {
 			return self::result( 'rpscan-supply-plugin-writable', 'supply', 'Plugin directory writability', $w ? 'warn' : 'pass', 'high', 'medium', $w ? 'the plugin directory is writable by the PHP user (web-shell writes are possible if WordPress is compromised)' : 'the plugin directory is not writable by the PHP user', $w ? 'Harden filesystem permissions; keep DISALLOW_FILE_MODS on production.' : '' );
 		} );
 
+		$d[] = array( 'id' => 'rpscan-supply-plugins-advisories', 'category' => 'supply', 'title' => 'Installed plugins vs bundled advisories', 'severity' => 'high', 'quick' => true, 'run' => function () {
+			$data = self::advisory_dataset();
+			if ( null === $data ) {
+				return self::result( 'rpscan-supply-plugins-advisories', 'supply', 'Installed plugins vs bundled advisories', 'not_run', 'high', 'low', 'bundled advisory dataset is missing or unreadable; no version was compared' );
+			}
+			$matches = array();
+			$checked = 0;
+			foreach ( (array) get_plugins() as $file => $meta ) {
+				$slug = strtolower( str_replace( '_', '-', dirname( $file ) ) );
+				if ( '.' === $slug ) { continue; }
+				$version = isset( $meta['Version'] ) ? (string) $meta['Version'] : '';
+				if ( '' === $version ) { continue; }
+				$checked++;
+				foreach ( $data['records'] as $rec ) {
+					if ( ! isset( $rec['component']['slug'] ) || $rec['component']['slug'] !== $slug ) { continue; }
+					if ( self::in_range( $version, isset( $rec['vulnerable'] ) ? $rec['vulnerable'] : array() ) ) {
+						$rng = self::range_label( $rec['vulnerable'] );
+						$matches[] = $rec['id'] . ' (' . $rng . ', ' . $rec['severity'] . ')';
+					}
+				}
+			}
+			if ( $matches ) {
+				return self::result( 'rpscan-supply-plugins-advisories', 'supply', 'Installed plugins vs bundled advisories', 'warn', 'high', 'medium', count( $matches ) . ' installed version(s) fall inside a bundled advisory range: ' . implode( ', ', array_slice( $matches, 0, 6 ) ), 'Update the affected plugin/theme; confirm the advisory before acting.', 'Advisory IDs above' );
+			}
+			return self::result( 'rpscan-supply-plugins-advisories', 'supply', 'Installed plugins vs bundled advisories', 'pass', 'high', 'medium', 'no installed plugin version matches a bundled advisory range (' . $checked . ' plugin(s) compared, ' . count( $data['records'] ) . ' record(s))' );
+		} );
+		$d[] = array( 'id' => 'rpscan-supply-advisory-data', 'category' => 'supply', 'title' => 'Bundled advisory dataset', 'severity' => 'info', 'quick' => true, 'run' => function () {
+			$data = self::advisory_dataset();
+			if ( null === $data ) {
+				return self::result( 'rpscan-supply-advisory-data', 'supply', 'Bundled advisory dataset', 'fail', 'high', 'high', 'the bundled advisory dataset is missing; version matching is unavailable' );
+			}
+			return self::result( 'rpscan-supply-advisory-data', 'supply', 'Bundled advisory dataset', 'pass', 'info', 'high', count( $data['records'] ) . ' advisory record(s) loaded, sha256 ' . substr( $data['sha256'], 0, 16 ) . '… (NVD source, offline)' );
+		} );
+
+		// ---- Review pass 2: additional real observations (target 100+) ----
+		$d[] = array( 'id' => 'rpscan-core-security-keys', 'category' => 'core', 'title' => 'Authentication keys and salts', 'severity' => 'high', 'quick' => true, 'run' => function () {
+			$names  = array( 'AUTH_KEY', 'SECURE_AUTH_KEY', 'LOGGED_IN_KEY', 'NONCE_KEY', 'AUTH_SALT', 'SECURE_AUTH_SALT', 'LOGGED_IN_SALT', 'NONCE_SALT' );
+			$missing = array();
+			$short   = array();
+			$values  = array();
+			foreach ( $names as $name ) {
+				$v = defined( $name ) ? (string) constant( $name ) : '';
+				if ( '' === $v ) { $missing[] = $name; continue; }
+				if ( strlen( $v ) < 32 ) { $short[] = $name; }
+				// Store a hash only: the value itself never reaches evidence.
+				$values[ $name ] = md5( $v );
+			}
+			$reused = array();
+			foreach ( $values as $name => $hash ) {
+				foreach ( $values as $other => $otherHash ) {
+					if ( $name !== $other && $hash === $otherHash ) { $reused[ $name ] = true; }
+				}
+			}
+			if ( $missing ) {
+				return self::result( 'rpscan-core-security-keys', 'core', 'Authentication keys and salts', 'fail', 'high', 'high', count( $missing ) . ' key(s) undefined: ' . implode( ', ', $missing ), 'Define all eight keys from the WordPress.org secret-key service.', 'https://api.wordpress.org/secret-key/1.1/salt/' );
+			}
+			if ( $reused ) {
+				return self::result( 'rpscan-core-security-keys', 'core', 'Authentication keys and salts', 'fail', 'high', 'high', count( $reused ) . ' key(s) reuse the value of another key: ' . implode( ', ', array_keys( $reused ) ), 'Generate eight independent values.' );
+			}
+			if ( $short ) {
+				return self::result( 'rpscan-core-security-keys', 'core', 'Authentication keys and salts', 'warn', 'high', 'high', count( $short ) . ' key(s) shorter than 32 characters: ' . implode( ', ', $short ), 'Regenerate short keys with at least 32 random characters.' );
+			}
+			return self::result( 'rpscan-core-security-keys', 'core', 'Authentication keys and salts', 'pass', 'high', 'high', 'all eight keys are defined, at least 32 characters and distinct' );
+		} );
+		$d[] = array( 'id' => 'rpscan-db-transient-bloat', 'category' => 'db', 'title' => 'Expired transients', 'severity' => 'low', 'quick' => true, 'run' => function () {
+			global $wpdb;
+			$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_timeout\\_%' AND option_value < " . time() );
+			return self::result( 'rpscan-db-transient-bloat', 'db', 'Expired transients', $n > 2000 ? 'warn' : 'pass', 'low', 'medium', $n . ' expired transient(s) still stored', $n > 2000 ? 'Clean expired transients (wp transient delete --expired on a schedule).' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-db-post-revisions', 'category' => 'db', 'title' => 'Post revisions', 'severity' => 'info', 'quick' => true, 'run' => function () {
+			global $wpdb;
+			$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" );
+			return self::result( 'rpscan-db-post-revisions', 'db', 'Post revisions', 'pass', 'info', 'high', $n . ' revision row(s) stored' );
+		} );
+		$d[] = array( 'id' => 'rpscan-config-admin-email', 'category' => 'config', 'title' => 'Administration email domain', 'severity' => 'low', 'quick' => true, 'run' => function () {
+			$email = (string) get_option( 'admin_email' );
+			$domain = strtolower( (string) substr( strrchr( $email, '@' ), 1 ) );
+			$free = array( 'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'example.com', 'example.org' );
+			if ( '' === $domain ) {
+				return self::result( 'rpscan-config-admin-email', 'config', 'Administration email domain', 'warn', 'low', 'high', 'admin_email is empty' );
+			}
+			$bad = in_array( $domain, $free, true ) || 'example.invalid' === $domain;
+			return self::result( 'rpscan-config-admin-email', 'config', 'Administration email domain', $bad ? 'warn' : 'pass', 'low', 'medium', $bad ? 'admin_email uses a public/placeholder domain (' . sanitize_text_field( $domain ) . '), so password resets can be lost or spoofed' : 'admin_email uses a site-specific domain', $bad ? 'Use an address on a domain you control.' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-wp-xmlrpc-pingback', 'category' => 'config', 'title' => 'XML-RPC pingback', 'severity' => 'medium', 'quick' => true, 'run' => function () {
+			$methods = (array) apply_filters( 'xmlrpc_methods', array() );
+			$on = isset( $methods['pingback.ping'] ) || isset( $methods['pingback.extensions.getPingbacks'] );
+			return self::result( 'rpscan-wp-xmlrpc-pingback', 'config', 'XML-RPC pingback', $on ? 'warn' : 'pass', 'medium', 'medium', $on ? 'pingback.ping is registered (usable for reflective requests and XML-RPC abuse)' : 'pingback methods are not registered', $on ? 'Disable pingbacks if XML-RPC is not required.' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-supply-mu-plugins', 'category' => 'supply', 'title' => 'Must-use plugins', 'severity' => 'medium', 'quick' => true, 'run' => function () {
+			$dir = defined( 'WPMU_PLUGIN_DIR' ) ? WPMU_PLUGIN_DIR : WP_CONTENT_DIR . '/mu-plugins';
+			$files = array();
+			if ( is_dir( $dir ) ) {
+				foreach ( (array) glob( $dir . '/*.php' ) as $file ) {
+					$files[] = basename( $file );
+				}
+			}
+			return self::result( 'rpscan-supply-mu-plugins', 'supply', 'Must-use plugins', $files ? 'warn' : 'pass', 'medium', 'high', $files ? count( $files ) . ' must-use plugin(s) load automatically and cannot be deactivated: ' . implode( ', ', array_slice( $files, 0, 5 ) ) : 'no must-use plugins installed', $files ? 'Review mu-plugins; remove unknown ones.' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-files-unexpected-root-php', 'category' => 'files', 'title' => 'Unexpected PHP files in the WordPress root', 'severity' => 'high', 'quick' => false, 'run' => function () {
+			$cache = get_site_transient( 'rpscan_core_checksums' );
+			if ( ! is_array( $cache ) || ! isset( $cache['map'] ) ) {
+				return self::result( 'rpscan-files-unexpected-root-php', 'files', 'Unexpected PHP files in the WordPress root', 'not_run', 'high', 'low', 'core checksum map is not available, so unexpected root files cannot be classified' );
+			}
+			$known = array();
+			foreach ( array_keys( $cache['map'] ) as $rel ) {
+				if ( false === strpos( $rel, '/' ) ) { $known[ strtolower( $rel ) ] = true; }
+			}
+			$ignore  = array( 'wp-config.php' ); // installation file, never in core checksums
+			$unknown = array();
+			foreach ( (array) glob( ABSPATH . '*.php' ) as $file ) {
+				$name = strtolower( basename( $file ) );
+				if ( ! isset( $known[ $name ] ) && ! in_array( $name, $ignore, true ) ) { $unknown[] = basename( $file ); }
+			}
+			return self::result( 'rpscan-files-unexpected-root-php', 'files', 'Unexpected PHP files in the WordPress root', $unknown ? 'warn' : 'pass', 'high', 'medium', $unknown ? count( $unknown ) . ' root PHP file(s) are not part of WordPress core: ' . implode( ', ', array_slice( $unknown, 0, 5 ) ) : 'every root PHP file matches the WordPress core file list', $unknown ? 'Review each unexpected root file; remove anything you did not install deliberately.' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-files-uploads-htaccess-content', 'category' => 'files', 'title' => 'Uploads execution guard contents', 'severity' => 'medium', 'quick' => true, 'run' => function () {
+			$base = wp_upload_dir();
+			$dir  = isset( $base['basedir'] ) ? $base['basedir'] : '';
+			$file = $dir ? $dir . '/.htaccess' : '';
+			if ( ! $file || ! is_file( $file ) ) {
+				return self::result( 'rpscan-files-uploads-htaccess-content', 'files', 'Uploads execution guard contents', 'warn', 'medium', 'medium', 'no uploads/.htaccess; PHP execution blocking must be confirmed at the web server' );
+			}
+			$body = strtolower( (string) @file_get_contents( $file, false, null, 0, 8192 ) );
+			$deny = ( false !== strpos( $body, 'php_flag engine off' ) ) || ( false !== strpos( $body, 'require all denied' ) ) || ( false !== strpos( $body, 'deny from all' ) ) || ( false !== strpos( $body, '<files *.php>' ) );
+			return self::result( 'rpscan-files-uploads-htaccess-content', 'files', 'Uploads execution guard contents', $deny ? 'pass' : 'warn', 'medium', 'medium', $deny ? 'uploads/.htaccess contains a PHP execution / access guard' : 'uploads/.htaccess exists but contains no recognisable PHP execution guard', $deny ? '' : 'Add an explicit PHP deny rule for the uploads directory.' );
+		} );
+		$d[] = array( 'id' => 'rpscan-http-cache-headers', 'category' => 'http', 'title' => 'Cache headers on the home page', 'severity' => 'info', 'quick' => false, 'run' => function () {
+			if ( ! self::probe() ) { return self::not_run_http( 'rpscan-http-cache-headers', 'http', 'Cache headers on the home page', 'info' ); }
+			$cc = self::header( 'cache-control' );
+			$ex = self::header( 'expires' );
+			$has = ( $cc && '' !== $cc ) || ( $ex && '' !== $ex );
+			$priv = $cc && false !== stripos( (string) $cc, 'private' );
+			return self::result( 'rpscan-http-cache-headers', 'http', 'Cache headers on the home page', $has && ! $priv ? 'pass' : 'warn', 'info', 'medium', 'cache-control=' . ( $cc ? $cc : '-' ) . ' expires=' . ( $ex ? $ex : '-' ) . ' (performance observation)', $priv ? 'Private caching is correct for logged-in pages but reduces edge cacheability.' : '' );
+		} );
+		$d[] = array( 'id' => 'rpscan-http-compression', 'category' => 'http', 'title' => 'HTTP compression', 'severity' => 'info', 'quick' => false, 'run' => function () {
+			if ( ! self::self_http_allowed() || ! function_exists( 'wp_remote_get' ) ) { return self::not_run_http( 'rpscan-http-compression', 'http', 'HTTP compression', 'info' ); }
+			$r = wp_remote_get( home_url( '/' ), array( 'timeout' => 6, 'redirection' => 0, 'headers' => array( 'Accept-Encoding' => 'gzip, deflate, br' ) ) );
+			if ( is_wp_error( $r ) ) { return self::not_run_http( 'rpscan-http-compression', 'http', 'HTTP compression', 'info' ); }
+			$enc = (string) wp_remote_retrieve_header( $r, 'content-encoding' );
+			return self::result( 'rpscan-http-compression', 'http', 'HTTP compression', '' !== $enc ? 'pass' : 'warn', 'info', 'medium', '' !== $enc ? 'content-encoding=' . sanitize_text_field( $enc ) : 'no content-encoding on the home page response (performance observation)', '' !== $enc ? '' : 'Enable gzip/brotli compression at the web server or edge.' );
+		} );
+		$d[] = array( 'id' => 'rpscan-seo-mixed-content', 'category' => 'perf', 'title' => 'Mixed content on the home page', 'severity' => 'medium', 'quick' => false, 'run' => function () {
+			if ( ! is_ssl() ) {
+				return self::result( 'rpscan-seo-mixed-content', 'perf', 'Mixed content on the home page', 'not_applicable', 'medium', 'high', 'the site is served over HTTP, so mixed content cannot occur (and HTTPS is separately reported)' );
+			}
+			$r = wp_remote_get( home_url( '/' ), array( 'timeout' => 8, 'redirection' => 0 ) );
+			if ( is_wp_error( $r ) ) { return self::not_run_http( 'rpscan-seo-mixed-content', 'perf', 'Mixed content on the home page', 'medium' ); }
+			$body = (string) wp_remote_retrieve_body( $r );
+			if ( '' === $body ) { return self::not_run_http( 'rpscan-seo-mixed-content', 'perf', 'Mixed content on the home page', 'medium' ); }
+			$n = preg_match_all( '#(?:src|href)=["\']http://#i', substr( $body, 0, 500000 ) );
+			return self::result( 'rpscan-seo-mixed-content', 'perf', 'Mixed content on the home page', $n > 0 ? 'warn' : 'pass', 'medium', 'medium', $n . ' http:// subresource reference(s) in the first 500 KB of the home page', $n ? 'Serve subresources over https.' : '' );
+		} );
+
 		return $d;
 	}
 
@@ -960,6 +1114,75 @@ class RPscan_Scanner {
 	 * @param string $mode full|quick.
 	 * @return array
 	 */
+	/**
+	 * Bundled advisory dataset (offline seed). Values are real NVD records.
+	 *
+	 * @return array|null {records: array, sha256: string}
+	 */
+	private static function advisory_dataset() {
+		static $cache = false;
+		if ( false !== $cache ) {
+			return $cache;
+		}
+		$dir  = defined( 'RPSCAN_CONNECTOR_DIR' ) ? RPSCAN_CONNECTOR_DIR : dirname( __DIR__ ) . '/';
+		$file = $dir . 'data/advisories.json';
+		if ( ! is_readable( $file ) ) {
+			$cache = null;
+			return null;
+		}
+		$raw  = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- local bundled data.
+		$rows = json_decode( $raw, true );
+		if ( ! is_array( $rows ) || ! $rows ) {
+			$cache = null;
+			return null;
+		}
+		$cache = array( 'records' => $rows, 'sha256' => hash( 'sha256', $raw ) );
+		return $cache;
+	}
+
+	/**
+	 * Version-in-range check using the dataset range fields.
+	 *
+	 * @param string $version Installed version.
+	 * @param array  $range   Range definition.
+	 * @return bool
+	 */
+	private static function in_range( $version, $range ) {
+		$version = (string) $version;
+		if ( '' === $version ) {
+			return false;
+		}
+		if ( ! empty( $range['start_including'] ) || ! empty( $range['start_excluding'] ) ) {
+			$start = ! empty( $range['start_including'] ) ? (string) $range['start_including'] : (string) $range['start_excluding'];
+			$cmp   = version_compare( $version, $start, '<' );
+			if ( $cmp || ( ! empty( $range['start_excluding'] ) && 0 === version_compare( $version, $start ) ) ) {
+				return false;
+			}
+		}
+		if ( ! empty( $range['end_excluding'] ) && version_compare( $version, (string) $range['end_excluding'], '>=' ) ) {
+			return false;
+		}
+		if ( ! empty( $range['end_including'] ) && version_compare( $version, (string) $range['end_including'], '>' ) ) {
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Human-readable range label for evidence.
+	 *
+	 * @param array $range Range definition.
+	 * @return string
+	 */
+	private static function range_label( $range ) {
+		$parts = array();
+		if ( ! empty( $range['start_including'] ) ) { $parts[] = '>= ' . $range['start_including']; }
+		if ( ! empty( $range['start_excluding'] ) ) { $parts[] = '> ' . $range['start_excluding']; }
+		if ( ! empty( $range['end_excluding'] ) ) { $parts[] = '< ' . $range['end_excluding']; }
+		if ( ! empty( $range['end_including'] ) ) { $parts[] = '<= ' . $range['end_including']; }
+		return $parts ? implode( ' ', $parts ) : 'any version';
+	}
+
 	public static function run( $mode = 'full' ) {
 		self::start( $mode );
 		$guard = 0;
@@ -1145,6 +1368,9 @@ class RPscan_Scanner {
 			),
 		);
 		update_option( self::OPT_LAST, $scan, false );
+		if ( class_exists( 'RPscan_Monitor' ) ) {
+			RPscan_Monitor::store_baseline();
+		}
 
 		$hist = get_option( self::OPT_HISTORY, array() );
 		if ( ! is_array( $hist ) ) { $hist = array(); }

@@ -1,0 +1,21 @@
+{
+ "schema_version": "1.0.0",
+ "dataset": "wordpress",
+ "records": 100,
+ "unique_advisories": 100,
+ "components": 94,
+ "sources": [
+  "NVD CVE API 2.0"
+ ],
+ "license": "NVD data is a U.S. Government work in the public domain",
+ "generated_at": "2026-12-06T04:41:46Z",
+ "files": {
+  "wordpress.jsonl": "7faa57de26a7c411e903a27b66014d1bb22243d7ed7074fc75d55438446fb1ba"
+ },
+ "match_semantics": "version ranges use start_including/start_excluding/end_excluding/end_including; a record matches when the installed version falls inside the range",
+ "limitations": [
+  "NVD enrichment is incomplete for 2025-2026 records; this seed is built from CPE-enriched records and is not a live feed.",
+  "Record count is not a claim about how many issues exist on any site.",
+  "Affected-version ranges come from NVD CPE configurations; consult the advisory before acting."
+ ]
+}

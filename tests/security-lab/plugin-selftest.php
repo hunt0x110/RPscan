@@ -172,6 +172,27 @@ if ( isset( $autoload['evidence'] ) && preg_match( '/(\d+) autoloaded options/',
 }
 t( 'autoloaded options are counted with modern autoload values', $autoload_n > 10, 'count=' . $autoload_n . ' evidence=' . substr( isset( $autoload['evidence'] ) ? $autoload['evidence'] : '', 0, 60 ) );
 
+// New checks (review pass 2).
+$keys = isset( $by_id['rpscan-core-security-keys'] ) ? $by_id['rpscan-core-security-keys'] : array();
+t( 'auth keys are evaluated without exposing values', isset( $keys['status'] ) && 'pass' === $keys['status'] && false === strpos( $keys['evidence'], md5( AUTH_KEY ) ), isset( $keys['status'] ) ? $keys['status'] : 'missing' );
+$root = isset( $by_id['rpscan-files-unexpected-root-php'] ) ? $by_id['rpscan-files-unexpected-root-php'] : array();
+t( 'wp-config.php is not reported as unexpected root code', ! isset( $root['evidence'] ) || false === strpos( (string) $root['evidence'], 'wp-config.php' ), isset( $root['status'] ) ? $root['status'] : 'missing' );
+
+// Positive test: plant a marker file in the WordPress root, expect it to be found.
+$marker = ABSPATH . 'rpscan-selftest-marker.php';
+file_put_contents( $marker, "<?php // lab marker\n" );
+delete_site_transient( 'rpscan_core_checksums' );
+$planted = RPscan_Scanner::run( 'full' );
+$found   = false;
+foreach ( $planted['checks'] as $chk ) {
+	if ( 'rpscan-files-unexpected-root-php' === $chk['check_id'] ) {
+		$found = 'warn' === $chk['status'] && false !== strpos( $chk['evidence'], 'rpscan-selftest-marker.php' );
+	}
+}
+@unlink( $marker );
+delete_site_transient( 'rpscan_core_checksums' );
+t( 'unexpected root PHP file is detected', $found );
+
 // Debug display is only meaningful while WP_DEBUG is on.
 $dd = isset( $by_id['rpscan-core-debug-display'] ) ? $by_id['rpscan-core-debug-display'] : array();
 if ( ! ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ) {

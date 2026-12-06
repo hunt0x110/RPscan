@@ -192,6 +192,11 @@ class RPscan_Admin {
 		check_admin_referer( 'rpscan_perf_save' );
 		$keep = isset( $_POST['rpscan_keep_history'] ) ? (int) $_POST['rpscan_keep_history'] : 10;
 		update_option( 'rpscan_connector_history_limit', max( 1, min( 25, $keep ) ), false );
+		$locale = isset( $_POST['rpscan_locale'] ) ? (string) wp_unslash( $_POST['rpscan_locale'] ) : '';
+		if ( in_array( $locale, array( 'en_US', 'fa_IR', 'ru_RU' ), true ) ) {
+			update_option( 'rpscan_connector_locale', $locale, false );
+		}
+		update_option( 'rpscan_connector_monitor', isset( $_POST['rpscan_monitor'] ) ? '1' : '0', false );
 		RPscan_Audit::record( 'admin', 'scan_settings', (string) $keep );
 		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGE, 'rpscan_notice' => 'settings_saved' ), admin_url( 'admin.php' ) ) );
 		exit;
@@ -231,6 +236,53 @@ class RPscan_Admin {
 		RPscan_Auth::revoke_token();
 		RPscan_Audit::record( 'admin', 'token_revoked', '' );
 		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGE, 'rpscan_notice' => 'revoked' ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+
+	/**
+	 * Save, test or delete an AI provider. Capability + nonce, never key echo.
+	 *
+	 * @return void
+	 */
+	public function handle_ai_provider() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to change AI settings.', 'rpscan-connector' ), 403 );
+		}
+		check_admin_referer( 'rpscan_ai_provider' );
+		$op = isset( $_POST['rpscan_ai_op'] ) ? sanitize_key( wp_unslash( $_POST['rpscan_ai_op'] ) ) : 'save';
+		$notice = 'ai_saved';
+		if ( 'delete' === $op ) {
+			RPscan_AI::delete_provider();
+			RPscan_Audit::record( 'admin', 'ai_provider_deleted', '' );
+			$notice = 'ai_deleted';
+		} else {
+			$ok = RPscan_AI::save(
+				array(
+					'provider' => isset( $_POST['rpscan_ai_provider'] ) ? sanitize_key( wp_unslash( $_POST['rpscan_ai_provider'] ) ) : 'custom',
+					'base_url' => isset( $_POST['rpscan_ai_base'] ) ? esc_url_raw( wp_unslash( $_POST['rpscan_ai_base'] ) ) : '',
+					'model'    => isset( $_POST['rpscan_ai_model'] ) ? sanitize_text_field( wp_unslash( $_POST['rpscan_ai_model'] ) ) : '',
+					'timeout'  => isset( $_POST['rpscan_ai_timeout'] ) ? (int) $_POST['rpscan_ai_timeout'] : 30,
+					'requests' => isset( $_POST['rpscan_ai_requests'] ) ? (int) $_POST['rpscan_ai_requests'] : 4,
+				)
+			);
+			if ( ! $ok ) {
+				$notice = 'ai_invalid';
+			}
+			$new_key = isset( $_POST['rpscan_ai_key'] ) ? trim( (string) wp_unslash( $_POST['rpscan_ai_key'] ) ) : '';
+			if ( '' !== $new_key ) {
+				if ( ! RPscan_AI::store_key( $new_key ) ) {
+					$notice = 'ai_nocrypto';
+				}
+			}
+			if ( 'test' === $op ) {
+				$out = RPscan_AI::test_connection();
+				set_transient( 'rpscan_ai_test_' . get_current_user_id(), $out, 120 );
+				$notice = $out['ok'] ? 'ai_test_ok' : 'ai_test_fail';
+			}
+			RPscan_Audit::record( 'admin', 'ai_provider_' . $op, '' );
+		}
+		wp_safe_redirect( add_query_arg( array( 'page' => 'rpscan-connector-ai', 'rpscan_notice' => $notice ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -546,7 +598,7 @@ class RPscan_Admin {
 		$this->styles();
 		$this->script();
 		?>
-		<div class="wrap rpscan-wrap" id="rpscan-scan">
+		<div class="wrap rpscan-wrap<?php echo rpscan_connector_is_rtl() ? ' rpscan-rtl' : ''; ?>" id="rpscan-scan" dir="<?php echo rpscan_connector_is_rtl() ? 'rtl' : 'ltr'; ?>">
 			<h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 				<?php esc_html_e( 'RPscan Security', 'rpscan-connector' ); ?>
 				<button type="button" class="button rpscan-theme-toggle" id="rpscan-theme" aria-pressed="false"><?php esc_html_e( 'Dark mode', 'rpscan-connector' ); ?></button>
@@ -557,6 +609,21 @@ class RPscan_Admin {
 
 			<?php if ( 'scanned' === $notice ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Scan finished. Findings below reflect this run.', 'rpscan-connector' ); ?></p></div>
+			<?php endif; ?>
+			<?php
+			$pending = class_exists( 'RPscan_Monitor' ) ? RPscan_Monitor::pending() : array();
+			if ( $pending && RPscan_Monitor::enabled() ) :
+				?>
+				<div class="rpscan-card rpscan-pending" id="rpscan-pending" style="border-inline-start:4px solid #b32d2e;margin:12px 0" role="alert">
+					<h2 style="margin-top:0;color:#b32d2e"><?php esc_html_e( 'Needs scan', 'rpscan-connector' ); ?> <span class="rpscan-badge" style="background:#b32d2e;color:#fff;border-radius:10px;padding:2px 8px"><?php echo (int) count( $pending ); ?></span></h2>
+					<p><?php esc_html_e( 'These components or posts changed since the last completed scan. Review the change, then run a scan when you are ready.', 'rpscan-connector' ); ?></p>
+					<ul class="rpscan-meta">
+						<?php foreach ( array_slice( $pending, 0, 8 ) as $row ) : ?>
+							<li><code><?php echo esc_html( $row['type'] . ':' . $row['label'] ); ?></code> — <?php echo esc_html( gmdate( 'Y-m-d H:i', (int) $row['time'] ) ); ?> UTC</li>
+						<?php endforeach; ?>
+					</ul>
+					<button type="button" class="button button-primary" data-mode="full"><?php esc_html_e( 'Scan Now', 'rpscan-connector' ); ?></button>
+				</div>
 			<?php endif; ?>
 
 			<div class="rpscan-actions">
@@ -1153,6 +1220,48 @@ class RPscan_Admin {
 						<td><input type="number" min="1" max="25" id="rpscan_ai_requests" name="rpscan_ai_requests" value="<?php echo esc_attr( (string) $reqs ); ?>" class="small-text" /></td></tr>
 				</table>
 				<?php submit_button( __( 'Save AI settings', 'rpscan-connector' ), 'secondary' ); ?>
+			</form>
+
+			<?php
+			$provider = RPscan_AI::settings();
+			$catalog  = RPscan_AI::providers();
+			$current  = isset( $provider['provider'] ) ? $provider['provider'] : 'custom';
+			$pbase    = isset( $provider['base_url'] ) ? $provider['base_url'] : '';
+			$pmodel   = isset( $provider['model'] ) ? $provider['model'] : '';
+			$ptimeout = isset( $provider['timeout'] ) ? (int) $provider['timeout'] : 30;
+			$ptest    = get_transient( 'rpscan_ai_test_' . get_current_user_id() );
+			if ( $ptest ) { delete_transient( 'rpscan_ai_test_' . get_current_user_id() ); }
+			?>
+			<h2><?php esc_html_e( 'AI providers', 'rpscan-connector' ); ?></h2>
+			<p><?php esc_html_e( 'Choose a provider or a custom OpenAI-compatible endpoint. The key is stored encrypted with a site-derived key, never shown again, and never written to a report.', 'rpscan-connector' ); ?></p>
+			<?php if ( $ptest ) : ?>
+				<div class="notice <?php echo $ptest['ok'] ? 'notice-success' : 'notice-error'; ?>"><p><?php echo esc_html( $ptest['ok'] ? __( 'Connection OK', 'rpscan-connector' ) . ': ' . $ptest['message'] : __( 'Connection failed', 'rpscan-connector' ) . ': ' . $ptest['message'] ); ?></p></div>
+			<?php endif; ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="rpscan_ai_provider" />
+				<?php wp_nonce_field( 'rpscan_ai_provider' ); ?>
+				<table class="form-table" role="presentation">
+					<tr><th scope="row"><label for="rpscan_ai_provider"><?php esc_html_e( 'Provider', 'rpscan-connector' ); ?></label></th>
+						<td><select id="rpscan_ai_provider" name="rpscan_ai_provider">
+							<?php foreach ( $catalog as $id => $meta ) : ?>
+								<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $current, $id ); ?>><?php echo esc_html( $meta['label'] ); ?><?php echo 'none' === $meta['protocol'] ? ' — n/a' : ''; ?></option>
+							<?php endforeach; ?>
+						</select></td></tr>
+					<tr><th scope="row"><label for="rpscan_ai_base"><?php esc_html_e( 'Base URL', 'rpscan-connector' ); ?></label></th>
+						<td><input type="url" class="regular-text" id="rpscan_ai_base" name="rpscan_ai_base" value="<?php echo esc_attr( $pbase ); ?>" placeholder="https://api.openai.com/v1" /></td></tr>
+					<tr><th scope="row"><label for="rpscan_ai_model"><?php esc_html_e( 'Model', 'rpscan-connector' ); ?></label></th>
+						<td><input type="text" class="regular-text" id="rpscan_ai_model" name="rpscan_ai_model" value="<?php echo esc_attr( $pmodel ); ?>" placeholder="gpt-4o-mini" /></td></tr>
+					<tr><th scope="row"><label for="rpscan_ai_key"><?php esc_html_e( 'API key', 'rpscan-connector' ); ?></label></th>
+						<td><input type="password" class="regular-text" id="rpscan_ai_key" name="rpscan_ai_key" autocomplete="new-password" spellcheck="false" />
+						<p class="description"><?php echo RPscan_AI::has_key() ? esc_html__( 'A key is stored (encrypted). Leave blank to keep it, or type a new value to replace it.', 'rpscan-connector' ) : esc_html__( 'No API key stored', 'rpscan-connector' ); ?></p></td></tr>
+					<tr><th scope="row"><label for="rpscan_ai_timeout"><?php esc_html_e( 'Timeout', 'rpscan-connector' ); ?></label></th>
+						<td><input type="number" min="5" max="120" id="rpscan_ai_timeout" name="rpscan_ai_timeout" value="<?php echo esc_attr( (string) $ptimeout ); ?>" class="small-text" /> s</td></tr>
+				</table>
+				<p>
+					<button type="submit" name="rpscan_ai_op" value="save" class="button button-primary"><?php esc_html_e( 'Save provider', 'rpscan-connector' ); ?></button>
+					<button type="submit" name="rpscan_ai_op" value="test" class="button"><?php esc_html_e( 'Test connection', 'rpscan-connector' ); ?></button>
+					<button type="submit" name="rpscan_ai_op" value="delete" class="button button-link-delete" onclick="return confirm('Delete this provider connection?')"><?php esc_html_e( 'Delete provider', 'rpscan-connector' ); ?></button>
+				</p>
 			</form>
 
 			<h2><?php esc_html_e( 'Run it on the scanner host', 'rpscan-connector' ); ?></h2>

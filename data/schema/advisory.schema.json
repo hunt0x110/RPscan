@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "RPscan advisory record",
+ "type": "object",
+ "required": [
+  "id",
+  "source",
+  "component",
+  "vulnerable",
+  "severity"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^(CVE|GHSA|WPVULN)-"
+  },
+  "source": {
+   "type": "string"
+  },
+  "source_url": {
+   "type": "string",
+   "format": "uri"
+  },
+  "component": {
+   "type": "object",
+   "required": [
+    "type",
+    "slug"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "plugin",
+      "theme",
+      "core"
+     ]
+    },
+    "slug": {
+     "type": "string"
+    },
+    "vendor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "vulnerable": {
+   "type": "object",
+   "properties": {
+    "start_including": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "start_excluding": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "end_excluding": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "end_including": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "cvss": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "severity": {
+   "enum": [
+    "critical",
+    "high",
+    "medium",
+    "low",
+    "info",
+    "unknown"
+   ]
+  },
+  "cwe": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "title": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "published": {
+   "type": "string"
+  },
+  "modified": {
+   "type": "string"
+  },
+  "license": {
+   "type": "string"
+  },
+  "provenance": {
+   "type": "string"
+  }
+ }
+}

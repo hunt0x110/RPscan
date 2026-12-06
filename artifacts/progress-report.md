@@ -369,3 +369,8 @@ is available.
 | Tests | rate limit 29×200 + 6×429 + recovery; anon API 401; MariaDB self-test 162/162 with header checks; main self-test 166/166; gofmt/vet/go tests pass |
 | ZIP | rebuilt (`28efa164…`, 24 files), installed from archive via wp-cli, 0.3.1 active, 105 checks after install |
 | Release | BLOCKED (no credential) |
+
+### Final state (session 7)
+- Local HEAD `613e64c`, remote `3145cf6` (ahead), worktree clean.
+- Release: **BLOCKED** — no GitHub credential in this environment; no token printed or reused.
+- Supported checks: **105**; unique advisory records: **694** (plugin seed 100); AI triage: implemented in-plugin (advisory, additive) and CLI.

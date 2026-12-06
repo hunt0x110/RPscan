@@ -480,3 +480,18 @@ then the release can run without the value ever appearing in the chat.
 - Firefox opened at https://github.com/settings/personal-access-tokens/new.
 - GitHub release: **BLOCKED** (no credential with `Contents: write`).
   WordPress.org: untouched.
+
+## Release attempt 7 (session 15, 2026-12-06) — token authenticated, write scope missing
+
+- The supplied fine-grained token authenticates as `hunt0x110` and can read the
+  repository, but it is **metadata-only**: creating a test ref returned
+  `403 Resource not accessible by personal access token`
+  (`X-Accepted-GitHub-Permissions: metadata=read`), and `git push` failed with
+  `remote: Permission to hunt0x110/RPscan.git denied` (HTTP 403).
+- No branch, commit, tag, release or asset was created by the attempts; remote
+  `main` is still `3145cf6`.
+- Required fix: edit the token (or create a new one) with
+  **Repository permissions → Contents: Read and write** (and Metadata: Read).
+  The token stays in `~/.config/rpscan/github.token` (0600) for the retry and
+  must be revoked and deleted after the release.
+- Publisher script/dry-run reviewed and working up to the write step.

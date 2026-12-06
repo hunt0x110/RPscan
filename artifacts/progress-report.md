@@ -398,3 +398,27 @@ is available.
 | WordPress.org | **NOT STARTED** — requires explicit user approval after GitHub review |
 | Release notes | `docs/release-notes-0.3.2.md` ready for the GitHub release body |
 | Operator action | Firefox opened on https://github.com/settings/tokens; secure local handoff documented in the chat message |
+
+## Release attempt 2 (session 10, 2026-12-06) — BLOCKED (no credential)
+
+Pre-release checks all passed locally, but no GitHub credential exists in the
+environment, so nothing was pushed or released:
+
+| Check | Result |
+|---|---|
+| Working tree / HEAD | clean, `7b1d2d4` (0.3.2) |
+| Remote main / latest tag | `3145cf6` / `v0.3.0` (no `v0.3.2`) |
+| Credential discovery | no `GITHUB_TOKEN`/`GH_TOKEN`, no `~/.config/rpscan/github.token`, no `.netrc`, no `.git-credentials`, no SSH key (`git@github.com` → publickey denied), no `gh` |
+| Exposed token | **not used** (policy: any token shown in chat is treated as compromised) |
+| Plugin metadata | `Plugin Name: RPscan`, Version 0.3.2, GPL-2.0-or-later, Stable tag 0.3.2, CHANGELOG `[0.3.2]` |
+| CLI version | `RPscan 0.3.2` |
+| ZIP vs source | identical (`unzip` + `diff -rq`), 24 files; sha256 `31774739…` = `.sha256` |
+| Secret scan | no token/key patterns in tracked files |
+| Go | gofmt clean, vet clean, all tests pass |
+| Semgrep fixtures | 7/7 `All tests passed` |
+| GitHub release | **BLOCKED**, not attempted |
+| WordPress.org | not started (awaiting explicit approval) |
+
+Required operator action: place a fresh token (after revoking the exposed one)
+in `~/.config/rpscan/github.token` with mode 0600 using a hidden local prompt;
+then the release can run without the value ever appearing in the chat.

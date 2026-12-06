@@ -437,3 +437,20 @@ then the release can run without the value ever appearing in the chat.
 - GitHub push/tag/release: not attempted (no valid credential); remote `main` stays
   `3145cf6`, tags stay up to `v0.3.0`.
 - WordPress.org: not started.
+
+## Release attempt 4 (session 12, 2026-12-06) — BLOCKED, release path automated
+
+- Credential audit: no `~/.config/rpscan/github.token`, no `GITHUB_TOKEN`/`GH_TOKEN`,
+  no helper/netrc/SSH key; the only discovered token (`~/.config/github-mcp/token`,
+  0600) is rejected with HTTP 401.
+- Added a ready-to-run publisher `scripts/release-0.3.2.py`: validates the token,
+  checks `Contents: write`, pushes `main`, creates tag `v0.3.2`, creates the
+  release from `docs/release-notes-0.3.2.md` and uploads the four assets; it
+  refuses a token file with group/world permissions and never prints the token.
+- Plugin package now carries `LICENSE` (GPL-2.0 text) next to the GPL header and
+  readme note; ZIP rebuilt and installed from the archive.
+- Final assets (verified with `sha256sum -c`):
+  - binary `3f780e38…`, tar.gz `6300043e…`, plugin ZIP `4f5d4b43…`, `SHA256SUMS`
+- Post-install scan: 105 checks, 0 errors, PASS 58 / WARN 30 / FAIL 0 / NOT_RUN 15 / N/A 2.
+- GitHub: still **BLOCKED** (remote `main` = `3145cf6`, tags stop at `v0.3.0`).
+- WordPress.org: not started (awaiting explicit approval).

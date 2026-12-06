@@ -8,6 +8,10 @@ Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
+This plugin is distributed under the GNU General Public License v2 or later; the
+full text ships as LICENSE inside the plugin directory. The Go CLI in the same
+repository keeps its own MIT license (see the repository root LICENSE).
+
 Read-only WordPress security, health and performance dashboard, plus an authenticated evidence connector for the RPscan CLI.
 
 == Description ==

@@ -383,3 +383,18 @@ is available.
 - Public tree cleaned: internal agent doc removed, lab password from env, credential narration and absolute paths removed.
 - Go gate: gofmt clean, vet clean, `go test ./...` all packages ok.
 - Firefox opened on GitHub token settings for the operator; **GitHub release BLOCKED**, **WordPress.org SUBMISSION_BLOCKED** (account action needed).
+
+## Final release attempt (session 9, 2026-12-06) — BLOCKED on credential
+
+| Check | Result |
+|---|---|
+| Working tree | clean, local HEAD `933fec8` (0.3.2) |
+| Remote | `main` at `3145cf6`; latest tag `v0.3.0` (unchanged) |
+| Version consistency | CLI 0.3.2, plugin 0.3.2, `readme.txt` stable tag 0.3.2, CHANGELOG `[0.3.2]` |
+| ZIP vs source | `unzip` + `diff -r` → identical; sha256 `31774739…` matches the `.sha256` file |
+| Secret scan (published files) | no token/key patterns; lab token never in reports |
+| Auth tools | no `gh`, no credential helper, `GITHUB_TOKEN`/`GH_TOKEN` unset, no local token file |
+| GitHub release | **BLOCKED** — not attempted, nothing pretended |
+| WordPress.org | **NOT STARTED** — requires explicit user approval after GitHub review |
+| Release notes | `docs/release-notes-0.3.2.md` ready for the GitHub release body |
+| Operator action | Firefox opened on https://github.com/settings/tokens; secure local handoff documented in the chat message |

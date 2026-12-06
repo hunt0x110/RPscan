@@ -2,7 +2,7 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
-## [Unreleased]
+## [0.3.3] - 2026-12-06
 
 ### Fixed
 

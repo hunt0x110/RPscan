@@ -4,7 +4,7 @@ Tags: security, security-audit, wordpress-security, inventory, read-only
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,7 @@ which requires the `manage_options` capability **and** a valid REST nonce.
 5. Run `rpscan connector inventory --site https://your-site.example --store store.json`.
 
 For manual ZIP installation, choose Plugins → Add New → Upload Plugin, select
-the downloaded `rpscan-connector-0.3.2.zip`, and activate it.
+the downloaded `rpscan-connector-0.3.3.zip`, and activate it.
 
 Remote sites must use HTTPS. Plain HTTP is refused unless the request is to a
 loopback host and "Local labs" is enabled on the settings page.
@@ -108,6 +108,9 @@ AI Triage.
   hours. No findings, site URLs or user data leave the site through these calls.
 
 == Upgrade Notice ==
+
+= 0.3.3 =
+Text domain alignment for WordPress.org; no data, pairing or settings change.
 
 = 0.3.2 =
 Security, health and performance checks with clearer read-only wording, optional
@@ -153,6 +156,12 @@ measure detection quality in an isolated lab. They are not part of the plugin
 package and must never be installed on a production site.
 
 == Changelog ==
+
+= 0.3.3 =
+* Fix: the text domain now matches the WordPress.org slug (`rpscan`), so
+  translations load from the directory and the directory scanner no longer
+  reports TextDomainMismatch.
+* The bundled fa_IR/ru_RU catalogues ship as `rpscan-<locale>.po/.mo`.
 
 = 0.3.2 =
 * The plugin is presented as **RPscan** (header, menu, page titles, help).

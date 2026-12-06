@@ -454,3 +454,17 @@ then the release can run without the value ever appearing in the chat.
 - Post-install scan: 105 checks, 0 errors, PASS 58 / WARN 30 / FAIL 0 / NOT_RUN 15 / N/A 2.
 - GitHub: still **BLOCKED** (remote `main` = `3145cf6`, tags stop at `v0.3.0`).
 - WordPress.org: not started (awaiting explicit approval).
+
+## Release attempt 5 (session 13, 2026-12-06) — credential still absent
+
+- Re-checked once (no loop): `~/.config/rpscan/github.token` missing, `GITHUB_TOKEN`/`GH_TOKEN`
+  unset; remote `v0.3.2` absent; remote `main` = `3145cf6`.
+- Final local package re-verified: ZIP identical to source (`diff -rq` empty),
+  `sha256sum -c dist/SHA256SUMS` OK for binary/tarball/plugin, plugin header
+  `RPscan` 0.3.2, CLI `RPscan 0.3.2`.
+- Publisher `scripts/release-0.3.2.py` reviewed: reads the token from env or a
+  0600 file, never prints it, uses a temporary askpass helper that is deleted
+  after use, validates `Contents: write` before pushing, and refuses a
+  group/world-readable token file.
+- No further credential retries will be attempted; the release is **BLOCKED**
+  until the operator provides the token. WordPress.org remains untouched.

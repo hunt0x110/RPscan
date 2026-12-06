@@ -332,3 +332,13 @@ Limitations after this session:
 
 First remaining action: publish when a credential with `repo` + `workflow` scope
 is available.
+
+### Final state of session 5
+
+- Local HEAD: `fec0b05` (5 commits ahead of the published `main` at `3145cf6`).
+- Worktree clean after commit.
+- Remote push and `v0.3.1`: **BLOCKED** — `GITHUB_TOKEN`/`GH_TOKEN` unset, `gh`
+  absent, `git push --dry-run` fails with "could not read Username". No token was
+  printed and none was reused.
+- v0.3.0 remains the published release; the connector 0.3.0 source in this repo
+  is newer than the released plugin ZIP.

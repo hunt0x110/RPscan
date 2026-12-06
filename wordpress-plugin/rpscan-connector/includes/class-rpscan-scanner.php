@@ -947,7 +947,7 @@ class RPscan_Scanner {
 
 		$d[] = array( 'id' => 'rpscan-supply-plugin-writable', 'category' => 'supply', 'title' => 'Plugin directory writability', 'severity' => 'high', 'quick' => true, 'run' => function () {
 			$dir = defined( 'WP_PLUGIN_DIR' ) ? WP_PLUGIN_DIR : WP_CONTENT_DIR . '/plugins';
-			$w = is_dir( $dir ) && is_writable( $dir );
+			$w = is_dir( $dir ) && wp_is_writable( $dir );
 			return self::result( 'rpscan-supply-plugin-writable', 'supply', 'Plugin directory writability', $w ? 'warn' : 'pass', 'high', 'medium', $w ? 'the plugin directory is writable by the PHP user (web-shell writes are possible if WordPress is compromised)' : 'the plugin directory is not writable by the PHP user', $w ? 'Harden filesystem permissions; keep DISALLOW_FILE_MODS on production.' : '' );
 		} );
 
@@ -1017,7 +1017,7 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-db-transient-bloat', 'category' => 'db', 'title' => 'Expired transients', 'severity' => 'low', 'quick' => true, 'run' => function () {
 			global $wpdb;
-			$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_timeout\\_%' AND option_value < " . time() );
+			$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value < %d", $wpdb->esc_like( '_transient_timeout_' ) . '%', time() ) );
 			return self::result( 'rpscan-db-transient-bloat', 'db', 'Expired transients', $n > 2000 ? 'warn' : 'pass', 'low', 'medium', $n . ' expired transient(s) still stored', $n > 2000 ? 'Clean expired transients (wp transient delete --expired on a schedule).' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-db-post-revisions', 'category' => 'db', 'title' => 'Post revisions', 'severity' => 'info', 'quick' => true, 'run' => function () {

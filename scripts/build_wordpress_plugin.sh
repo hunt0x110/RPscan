@@ -23,13 +23,18 @@ mkdir -p "${OUT_DIR}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
 cp -r "${SRC}" "${TMP}/rpscan-connector"
-# Never ship editor or OS noise.
+# Never ship editor or OS noise, and never ship hidden files: the WordPress.org
+# plugin checker rejects them, and .translations.json is build metadata for
+# scripts/compile_mo.py rather than a runtime file.
 find "${TMP}/rpscan-connector" -name '.DS_Store' -delete
 find "${TMP}/rpscan-connector" -name '*.swp' -delete
+find "${TMP}/rpscan-connector" -name '.*' -delete
+# Fixed timestamps keep the archive byte-identical between identical builds.
+find "${TMP}/rpscan-connector" -exec touch -t 198001010000 {} +
 
 ARCHIVE="${OUT_DIR}/rpscan-connector-${VERSION}.zip"
 rm -f "${ARCHIVE}"
-( cd "${TMP}" && zip -qr "${ARCHIVE}" rpscan-connector )
+( cd "${TMP}" && zip -qrX "${ARCHIVE}" rpscan-connector )
 
 echo "built ${ARCHIVE}"
 ( cd "${OUT_DIR}" && sha256sum "rpscan-connector-${VERSION}.zip" > "rpscan-connector-${VERSION}.zip.sha256" )

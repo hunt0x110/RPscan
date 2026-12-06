@@ -4,7 +4,7 @@ Tags: security, security-audit, wordpress-security, inventory, read-only
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 

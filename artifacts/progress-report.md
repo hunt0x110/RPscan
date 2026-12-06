@@ -356,3 +356,5 @@ is available.
 | Screenshots | `artifacts/security-lab/screenshots/{fa-dashboard-rtl,fa-ai-providers,ru-dashboard,change-monitoring-badge}.png` |
 | Large DB publication | **BLOCKED** (no GitHub credential; `data/` is in-repo, remote asset not published) |
 | AI triage in plugin | not implemented (CLI only); documented limitation |
+- Plugin bumped to **0.3.1** for the new checks/AI/i18n/monitoring (rebuilt ZIP `dist/rpscan-connector-0.3.1.zip`).
+- Final state: 105 checks, 6 plugins, translation selector, AI provider test (lab mock), change badge; self-test 166/166.

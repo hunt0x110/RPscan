@@ -130,11 +130,11 @@ func TestAdminActionsUseCapabilityAndNonce(t *testing.T) {
 func TestPluginMetadataMatchesRelease(t *testing.T) {
 	files := readAll(t, pluginDir(t))
 	main := files["rpscan-connector.php"]
-	if !strings.Contains(main, "Version:           0.3.0") {
-		t.Fatalf("plugin header version must be 0.3.0")
+	if !strings.Contains(main, "Version:           0.3.1") {
+		t.Fatalf("plugin header version must be 0.3.1")
 	}
-	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.3.0' );") {
-		t.Fatalf("plugin constant version must be 0.3.0")
+	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.3.1' );") {
+		t.Fatalf("plugin constant version must be 0.3.1")
 	}
 	if !strings.Contains(main, "defined( 'ABSPATH' ) || exit;") {
 		t.Fatalf("plugin must block direct access")
@@ -143,8 +143,8 @@ func TestPluginMetadataMatchesRelease(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readme.txt missing: %v", err)
 	}
-	if !strings.Contains(string(readme), "Stable tag: 0.3.0") {
-		t.Fatalf("readme stable tag must be 0.3.0")
+	if !strings.Contains(string(readme), "Stable tag: 0.3.1") {
+		t.Fatalf("readme stable tag must be 0.3.1")
 	}
 	uninstall := files["uninstall.php"]
 	for _, option := range []string{"rpscan_connector_token_hash", "rpscan_connector_audit", "rpscan_connector_allow_insecure_local"} {

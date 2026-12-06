@@ -113,7 +113,7 @@ authorized to test.
 ## Normal-user connector flow (what was actually run)
 
 1. Open `http://127.0.0.1:18090/wp-admin/` and log in with the **lab-only** admin
-   account `labadmin` (fake password `LabPass!2026`; reset with
+   account `labadmin` (fake password `${LAB_PASS}`; reset with
    `wp user update labadmin --user_pass=...`). These credentials are disposable
    and must never be reused on a real site.
 2. Settings → **RPscan Connector** shows pairing status, transport and the audit log.

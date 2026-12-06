@@ -8,7 +8,7 @@ const Name = "rpscan"
 const Product = "RPscan"
 
 // Version is the release version.
-var Version = "0.3.1"
+var Version = "0.3.2"
 
 // Commit is set with -ldflags at release build time.
 var Commit = ""

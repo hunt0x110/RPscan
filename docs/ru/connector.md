@@ -193,7 +193,7 @@ rm -rf tests/security-lab/runtime tests/security-lab/results
 
 ## Поддерживаемые проверки
 
-Движок регистрирует и выполняет 92 проверки (Quick Scan — 75 «дешёвых»).
+Движок регистрирует и выполняет 105 проверок (Quick Scan — 75 «дешёвых»).
 Категории: `core`, `config`, `access`, `supply`, `files`, `http`, `db`, `perf`.
 Страница Diagnostics печатает живое число проверок, self-test на дубликаты ID и
 факты окружения.

@@ -2,6 +2,30 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.3.2] - 2026-12-06
+
+### Changed
+
+- The Connector is now presented as **RPscan** everywhere a user sees it: plugin
+  header, admin menu, page titles, help heading and `readme.txt`. The directory,
+  text domain and REST namespace stay `rpscan-connector`/`rpscan/v1` so existing
+  pairings and CLI stores keep working.
+- Plugin license switched to **GPL-2.0-or-later** (the repository keeps its MIT
+  license for the Go tooling) so the plugin header and `readme.txt` satisfy the
+  WordPress.org directory requirement.
+- Removed the internal agent onboarding document from the public tree and took
+  the disposable lab password out of documentation and scripts (`LAB_PASS` is
+  read from the environment now).
+- Public reports no longer narrate credential incidents; they state the
+  operator-managed secret handling only.
+
+### Fixed
+
+- `RPscan_AI::triage()` now requires an API key for non-loopback providers and
+  allows keyless local endpoints (LM Studio, vLLM, Ollama).
+- Header checks no longer conclude "header absent" from a failed self-probe;
+  they return `NOT_RUN` (regression covered by the connector self-test).
+
 ## [0.3.1] - 2026-12-06
 
 ### Added

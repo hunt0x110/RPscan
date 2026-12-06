@@ -106,7 +106,7 @@ $RPSCAN connector scan --site "$SITE" --allow-loopback-http \
 ## روند کاربر عادی برای Connector (آنچه واقعاً اجرا شد)
 
 ۱. `http://127.0.0.1:18090/wp-admin/` را باز کن و با حساب **فقط‌آزمایشگاهی**
-   `labadmin` (رمز ساختگی `LabPass!2026`) وارد شو. این رمز یک‌بارمصرف است و
+   `labadmin` (رمز ساختگی `${LAB_PASS}`) وارد شو. این رمز یک‌بارمصرف است و
    هرگز روی سایت واقعی استفاده نشود.
 ۲. Settings → **RPscan Connector** وضعیت Pairing، Transport و Audit Log را نشان می‌دهد.
 ۳. توکن را یک‌بار بساز: `rpscan connector pair --site http://127.0.0.1:18090 --store store.json`.

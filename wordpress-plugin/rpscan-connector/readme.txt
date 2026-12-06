@@ -1,12 +1,12 @@
-=== RPscan Connector ===
+=== RPscan ===
 Contributors: hunt0x110
 Tags: security, security-audit, wordpress-security, inventory, read-only
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.1
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+Stable tag: 0.3.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Read-only WordPress security, health and performance dashboard, plus an authenticated evidence connector for the RPscan CLI.
 
@@ -92,6 +92,14 @@ loopback host and "Local labs" is enabled on the settings page.
   are never claimed.
 * The plugin does not analyse PHP source; use `rpscan audit-local` for that.
 
+== Screenshots ==
+
+1. Dashboard after a full scan: verdicts, severity counts and the finding table.
+2. Findings with server-side filters and per-finding evidence.
+3. AI provider settings with the encrypted key field and Test connection.
+4. Persian dashboard (RTL) after switching the plugin language.
+5. Change monitoring badge listing components that need a rescan.
+
 == Frequently Asked Questions ==
 
 = Does it change my site? =
@@ -111,6 +119,16 @@ measure detection quality in an isolated lab. They are not part of the plugin
 package and must never be installed on a production site.
 
 == Changelog ==
+
+= 0.3.2 =
+* The plugin is presented as **RPscan** (header, menu, page titles, help).
+* License switched to GPLv2 or later for the WordPress.org directory.
+* New: optional in-plugin AI triage of the last scan (advisory notes only),
+  provider manager with an encrypted key and a real test connection.
+* New: Persian (fa_IR) and Russian (ru_RU) UI with RTL, change monitoring with a
+  "Needs scan" badge, and a bundled 100-record advisory seed.
+* Fixed: 10 check-quality defects (AJAX counter, autoload query, real core
+  checksums, update-state honesty, header NOT_RUN honesty).
 
 = 0.3.0 =
 * New: dashboard with security / health / performance verdicts, severity and

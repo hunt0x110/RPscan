@@ -89,7 +89,7 @@ Rules the implementation enforces:
 
 ## Optional: WordPress connector plugin
 
-The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin. It gives a WordPress administrator a read-only security, health and performance dashboard inside wp-admin (92 registered checks with evidence, remediation and verification per check), and it exposes the same evidence to the CLI through four authenticated routes: `ping`, `inventory`, `checks` and `scan`.
+The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin. It gives a WordPress administrator a read-only security, health and performance dashboard inside wp-admin (105 registered checks with evidence, remediation and verification per check), and it exposes the same evidence to the CLI through four authenticated routes: `ping`, `inventory`, `checks` and `scan`.
 
 ```bash
 ./rpscan connector pair --site https://your-authorized-site.example
@@ -157,7 +157,7 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - A passive scan sees only what an unauthenticated visitor sees.
 - Provider coverage is incomplete; live advisory lookups are not exercised in offline test runs.
 - Semgrep rules cover six taint patterns (SQL, output/XSS, command, unserialize, file path, outbound HTTP/SSRF) plus a capability check, not the whole injection space.
-- The connector plugin runs in real WordPress labs: WordPress 7.1.5 / PHP 8.5.4 on SQLite (92 checks, visible admin UI) and on **MariaDB 11.8.6** including a **multisite** conversion (92 checks, 0 errors, `rpscan-core-multisite` PASS). HTTP-header checks execute in the plugin when the server can answer a self-probe (`PHP_CLI_SERVER_WORKERS>=2`). HTTPS/TLS is still `NOT_RUN` (loopback HTTP lab), and DoS resistance is never claimed.
+- The connector plugin runs in real WordPress labs: WordPress 7.1.5 / PHP 8.5.4 on SQLite (105 checks, visible admin UI) and on **MariaDB 11.8.6** including a **multisite** conversion (105 checks, 0 errors, `rpscan-core-multisite` PASS). HTTP-header checks execute in the plugin when the server can answer a self-probe (`PHP_CLI_SERVER_WORKERS>=2`). HTTPS/TLS is still `NOT_RUN` (loopback HTTP lab), and DoS resistance is never claimed.
 - AI output is machine-generated prose. It is never treated as a finding.
 - Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.3.0 rules produced 30 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; the Connector covers nonce-without-capability handlers in installed plugins, while other access-control logic still needs a human. `--zip` extraction rejects traversal, links and oversized archives.
 - A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis, while the static rules detected all six as candidates. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).

@@ -85,7 +85,7 @@ ollama pull qwen2.5:7b
 
 ## اختیاری: افزونهٔ اتصال وردپرس
 
-پوشهٔ `wordpress-plugin/rpscan-connector` یک افزونهٔ واقعی و مستقل است: یک داشبورد امنیت/سلامت/عملکرد فقط‌خواندنی داخل wp-admin با ۹۲ بررسی ثبت‌شده (هر بررسی با Evidence، راهکار و روش Verification)، و همان شواهد از طریق چهار مسیر احراز‌هویت‌شده برای CLI: `ping`، `inventory`، `checks` و `scan`.
+پوشهٔ `wordpress-plugin/rpscan-connector` یک افزونهٔ واقعی و مستقل است: یک داشبورد امنیت/سلامت/عملکرد فقط‌خواندنی داخل wp-admin با ۱۰۵ بررسی ثبت‌شده (هر بررسی با Evidence، راهکار و روش Verification)، و همان شواهد از طریق چهار مسیر احراز‌هویت‌شده برای CLI: `ping`، `inventory`، `checks` و `scan`.
 
 ```bash
 ./rpscan connector pair --site https://your-authorized-site.example
@@ -150,7 +150,7 @@ GitHub Actions برای این مخزن **فعال نیست**: توکن انتش
 - اسکن منفعل فقط چیزی را می‌بیند که یک بازدیدکنندهٔ بدون احراز هویت می‌بیند.
 - پوشش provider کامل نیست و بررسی زندهٔ advisory در محیط آفلاین اجرا نشده است.
 - قواعد Semgrep شش الگوی جریان دادهٔ آلوده (SQL، خروجی/XSS، دستور، unserialize، مسیر فایل، درخواست HTTP بیرونی/SSRF) به‌همراه یک قاعدهٔ Capability را پوشش می‌دهند، نه تمام فضای injection را.
-- افزونهٔ Connector در آزمایشگاه‌های واقعی وردپرس اجرا شده است: WordPress 7.1.5 / PHP 8.5.4 روی SQLite (۹۲ بررسی، UI واقعی ادمین) و روی **MariaDB 11.8.6** شامل تبدیل به **Multisite** (۹۲ بررسی، ۰ خطا، `rpscan-core-multisite` برابر PASS). بررسی‌های Headerهای HTTP در افزونه وقتی اجرا می‌شوند که سرور بتواند به خودش پاسخ دهد (`PHP_CLI_SERVER_WORKERS>=2`). HTTPS/TLS هنوز `NOT_RUN` است (آزمایشگاه loopback روی HTTP) و دربارهٔ مقاومت DDoS هیچ ادعایی نمی‌شود.
+- افزونهٔ Connector در آزمایشگاه‌های واقعی وردپرس اجرا شده است: WordPress 7.1.5 / PHP 8.5.4 روی SQLite (۱۰۵ بررسی، UI واقعی ادمین) و روی **MariaDB 11.8.6** شامل تبدیل به **Multisite** (۱۰۵ بررسی، ۰ خطا، `rpscan-core-multisite` برابر PASS). بررسی‌های Headerهای HTTP در افزونه وقتی اجرا می‌شوند که سرور بتواند به خودش پاسخ دهد (`PHP_CLI_SERVER_WORKERS>=2`). HTTPS/TLS هنوز `NOT_RUN` است (آزمایشگاه loopback روی HTTP) و دربارهٔ مقاومت DDoS هیچ ادعایی نمی‌شود.
 - خروجی AI متن ماشینی است و هرگز به‌عنوان یافته در نظر گرفته نمی‌شود.
 - یک provider زندهٔ سازگار با OpenAI (DeepSeek) با کلید محلی ۰۶۰۰ آزمایش شده است: `ai status --check` دسترس‌پذیری endpoint را تأیید می‌کند و `ai triage` روی گزارش واقعی ۴۴ یافته فقط توضیح اضافه می‌کند و هیچ فیلد متعلق به اسکنر را تغییر نمی‌دهد. هزینه و دسترس‌پذیری provider بر عهدهٔ اپراتور است.
 

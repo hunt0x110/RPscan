@@ -199,7 +199,7 @@ and `rpscan-lab-nometa` through Plugins.
 
 ## Supported checks
 
-92 checks are registered and executed by the engine (Quick Scan runs the subset
+105 checks are registered and executed by the engine (Quick Scan runs the subset
 marked cheap: 75 checks). Categories: `core`, `config`, `access`, `supply`,
 `files`, `http`, `db`, `perf`. The Diagnostics page prints the live count, the
 duplicate-ID self-test and the environment facts. Treat any number in this

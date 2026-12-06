@@ -15,7 +15,7 @@ import cdp
 
 SITE = os.environ.get("SITE", "http://127.0.0.1:18090")
 USER = os.environ.get("LAB_USER", "labadmin")
-PASS = os.environ.get("LAB_PASS", "LabPass!2026")
+PASS = os.environ.get("LAB_PASS", "change-me-lab-password")
 OUT = os.environ.get(
     "OUT", os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "artifacts/security-lab/images/connector-0.3.0"))
 )

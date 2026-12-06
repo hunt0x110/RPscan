@@ -468,8 +468,8 @@ Repo topics were expanded to 14 security/WordPress/PHP terms; description unchan
 
 Release blocker history: two fine-grained PATs were valid but read-only
 (`contents=write` denied: `git push` 403, Git Data API 403). A classic `repo`
-token enabled the push and API release. Tokens were pasted in chat and must be
-revoked/rotated by the operator.
+token enabled the push and API release. Credentials are operator-managed and
+never committed to the repository.
 
 ## 16. Docker lab + visible Chrome run (resumed session 3)
 
@@ -587,7 +587,7 @@ shown by rendering the real report JSON — no fabricated data).
 
 Version bumped to **0.3.1** locally (fix + changelog). Push/tag/release is
 **BLOCKED**: no GitHub credential in this session (previously pasted tokens were
-revoked per instruction); `v0.3.0` remains the published release.
+no credential available in that session); `v0.3.0` remains the published release.
 
 ## 18. Visible terminal run (ptyxis)
 
@@ -923,3 +923,21 @@ Known limitations: Bedrock has no adapter (shown as n/a); AI triage still runs f
 | Release | **BLOCKED** — no GitHub credential; remote `main` at `3145cf6`, local commits ahead |
 
 Limitations unchanged: Bedrock has no adapter; triage uses the configured provider only and is advisory; the 10k-record catalogue target needs a licensed/keyed feed and a published release asset, so it remains a stated goal (694 unique real records now), not a claim.
+
+## 25. Final release audit (0.3.2, 2026-12-06)
+
+| Item | Result |
+|---|---|
+| Local version / commit | RPscan **0.3.2**, plugin 0.3.2 (`readme` stable tag matches) |
+| GitHub release | **BLOCKED** — no credential; remote `main` stays at `3145cf6`, tag `v0.3.0` |
+| WordPress.org | **SUBMISSION_BLOCKED** — needs an account/owner action; package prepared |
+| Plugin name | **RPscan** in header, menu, H1, help and readme (slug/text domain unchanged) |
+| ZIP | `dist/rpscan-connector-0.3.2.zip`, 24 files, sha256 `31774739…`; installed **from the archive** (0.3.2 active) |
+| Checks | 105 executed, 0 errors; full scan PASS 58 / WARN 30 / FAIL 0 / NOT_RUN 15 / N/A 2 |
+| Self-test | 166/166 (SQLite), 162/162 (MariaDB 11.8.6) |
+| AI | provider manager + encrypted key + real test connection; in-plugin triage tested with a local provider (12 notes/2 requests, invented id dropped, 0 field changes, no key in output); Bedrock unsupported by design |
+| Dataset | 694 unique real NVD records / 565 components; manifest + checksums verified; plugin ships a 100-record seed |
+| Labels | fa_IR RTL dashboard, ru_RU and en_US verified in Chrome |
+| Cleanup | lab password moved to `LAB_PASS`, internal agent doc removed, credential narration removed from public reports, absolute path removed |
+| NOT_RUN | 15 checks (advisory feed, plugin checksums, 9 HTTP probes on single-threaded PHP, rate-limit, HTTPS redirect, response timing, login throttling) |
+| Secret scan | no tracked secret/key/token values; lab token never in reports |

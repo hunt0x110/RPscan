@@ -56,8 +56,8 @@ class RPscan_Admin {
 
 		// Keep the original Settings → RPscan Connector entry working.
 		add_options_page(
-			__( 'RPscan Connector', 'rpscan-connector' ),
-			__( 'RPscan Connector', 'rpscan-connector' ),
+			__( 'RPscan', 'rpscan-connector' ),
+			__( 'RPscan', 'rpscan-connector' ),
 			self::CAPABILITY,
 			self::PAGE,
 			array( $this, 'render_settings' )
@@ -655,7 +655,7 @@ class RPscan_Admin {
 		?>
 		<div class="wrap rpscan-wrap<?php echo rpscan_connector_is_rtl() ? ' rpscan-rtl' : ''; ?>" id="rpscan-scan" dir="<?php echo rpscan_connector_is_rtl() ? 'rtl' : 'ltr'; ?>">
 			<h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-				<?php esc_html_e( 'RPscan Security', 'rpscan-connector' ); ?>
+				<?php esc_html_e( 'RPscan', 'rpscan-connector' ); ?>
 				<button type="button" class="button rpscan-theme-toggle" id="rpscan-theme" aria-pressed="false"><?php esc_html_e( 'Dark mode', 'rpscan-connector' ); ?></button>
 			</h1>
 			<p class="rpscan-meta">
@@ -1146,7 +1146,7 @@ class RPscan_Admin {
 		$this->styles();
 		?>
 		<div class="wrap rpscan-wrap">
-			<h1><?php esc_html_e( 'RPscan Connector settings', 'rpscan-connector' ); ?></h1>
+			<h1><?php esc_html_e( 'RPscan settings', 'rpscan-connector' ); ?></h1>
 			<p class="rpscan-meta"><?php esc_html_e( 'The plugin is read-only. Pairing authorizes the RPscan CLI; the dashboard scan runs entirely inside WordPress.', 'rpscan-connector' ); ?></p>
 			<?php if ( 'saved' === $notice ) : ?>
 				<div class="notice notice-success"><p><?php esc_html_e( 'Pairing token stored as a hash.', 'rpscan-connector' ); ?></p></div>
@@ -1446,7 +1446,7 @@ rpscan ai triage --input audit.json --out audit.ai.json</pre>
 		$this->styles();
 		?>
 		<div class="wrap rpscan-wrap rpscan-help">
-			<h1><?php esc_html_e( 'RPscan Connector — Help', 'rpscan-connector' ); ?></h1>
+			<h1><?php esc_html_e( 'RPscan — Help', 'rpscan-connector' ); ?></h1>
 			<h2><?php esc_html_e( '1. Install and activate', 'rpscan-connector' ); ?></h2>
 			<p><?php esc_html_e( 'Upload the connector ZIP under Plugins → Add New → Upload Plugin, then activate it. The plugin makes no outbound request until you start a scan.', 'rpscan-connector' ); ?></p>
 			<h2><?php esc_html_e( '2. Pair the CLI (optional)', 'rpscan-connector' ); ?></h2>

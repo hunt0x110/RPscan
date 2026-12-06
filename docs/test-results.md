@@ -6,6 +6,8 @@
 **Source state:** 0.3.1 source (released tag `v0.3.0`); repository `hunt0x110/RPscan` (per-version evidence below)
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
 
+| Final release gate (0.3.2) | `go test ./...`, ZIP install, self-test, dataset verify | PASS | gofmt/vet clean, all Go packages ok; `rpscan-connector-0.3.2.zip` (24 files, sha256 `31774739…`) installed from the archive (0.3.2 active, 105 checks, 0 errors); connector self-test 166/166; dataset 694 unique CVEs, `verify_advisories.py` ok; UI name "RPscan", fa/ru switcher, Firefox opened for the operator's GitHub token action |
+
 ## Connector 0.3.0 + full gate (2026-12-06)
 
 | Check | Command | Status | Evidence |
@@ -59,7 +61,7 @@
 | Report schema validation | `rpscan validate-report` inside CLI tests and the docs lab | PASS | reports validate against `report.v1.schema.json` |
 | Report comparison | `go test ./internal/report/ ./internal/cli/` | PASS | fingerprint diff: same report → 0 new / 0 resolved / 36 persistent; 0.2.2→0.3.0 → 1 new / 9 resolved / 35 persistent; duplicates collapse; no-fingerprint fallback |
 | Secret pattern scan | `grep -rInE 'ghp_|github_pat_|sk-|AKIA|BEGIN .*PRIVATE KEY|xox[baprs]-'` | PASS | no matches in tracked text files |
-| Local path scan | `grep -rIn '/home/amn\|/Users/'` | PASS | no matches in tracked text files |
+| Local path scan | `grep -rIn '/home/<user>\|/Users/'` | PASS | no matches in tracked text files |
 | WordPress plugin ZIP | `bash scripts/build_wordpress_plugin.sh` | PASS | `dist/rpscan-connector-0.2.0.zip`, 11 files, 28,971 bytes uncompressed |
 | Documentation images | `python3 scripts/generate_docs_images.py` | PASS | 22 PNGs per language (66 total) captured from the 0.2.0 binary |
 

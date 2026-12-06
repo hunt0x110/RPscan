@@ -210,12 +210,12 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-core-updates', 'category' => 'core', 'title' => 'Core update state', 'severity' => 'high', 'quick' => true, 'run' => function () {
 			$t = get_site_transient( 'update_core' );
-			if ( ! is_object( $t ) || empty( $t->updates ) ) {
-				return self::result( 'rpscan-core-updates', 'core', 'Core update state', 'not_run', 'high', 'low', 'no cached core update data (offline / not fetched); not treated as up to date', 'Fetch updates or run the external scan.', 'Dashboard → Updates' );
+			if ( ! is_object( $t ) || empty( $t->last_checked ) ) {
+				return self::result( 'rpscan-core-updates', 'core', 'Core update state', 'not_run', 'high', 'low', 'core update state has never been fetched (no last_checked); not treated as up to date', 'Fetch updates or run the external scan.', 'Dashboard → Updates' );
 			}
 			$n = 0;
-			foreach ( $t->updates as $u ) { if ( isset( $u->response ) && 'upgrade' === $u->response ) { $n++; } }
-			return self::result( 'rpscan-core-updates', 'core', 'Core update state', $n > 0 ? 'warn' : 'pass', $n > 0 ? 'high' : 'info', 'medium', $n > 0 ? $n . ' core update(s) pending' : 'no core update pending in cached data', 'Install pending core updates.', 'Dashboard → Updates' );
+			foreach ( (array) ( isset( $t->updates ) ? $t->updates : array() ) as $u ) { if ( isset( $u->response ) && 'upgrade' === $u->response ) { $n++; } }
+			return self::result( 'rpscan-core-updates', 'core', 'Core update state', $n > 0 ? 'warn' : 'pass', $n > 0 ? 'high' : 'info', 'medium', $n > 0 ? $n . ' core update(s) pending' : 'no core upgrade offered (checked ' . gmdate( 'c', (int) $t->last_checked ) . '; current branch may be the latest)', 'Install pending core updates.', 'Dashboard → Updates' );
 		} );
 		$d[] = array( 'id' => 'rpscan-core-auto-updates', 'category' => 'core', 'title' => 'Automatic core updates', 'severity' => 'low', 'quick' => true, 'run' => function () {
 			$off = self::c( 'AUTOMATIC_UPDATER_DISABLED' );
@@ -233,9 +233,16 @@ class RPscan_Scanner {
 			return self::result( 'rpscan-wp-debug-enabled', 'core', 'WP_DEBUG state', $on ? 'warn' : 'pass', 'high', 'high', $on ? 'WP_DEBUG is true' : 'WP_DEBUG is not enabled', $on ? 'Disable WP_DEBUG on production.' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-core-debug-display', 'category' => 'core', 'title' => 'WP_DEBUG_DISPLAY', 'severity' => 'high', 'quick' => true, 'run' => function () {
-			$v = self::c( 'WP_DEBUG_DISPLAY' );
-			$bad = ( null === $v ) ? false : (bool) $v;
-			return self::result( 'rpscan-core-debug-display', 'core', 'WP_DEBUG_DISPLAY', $bad ? 'warn' : 'pass', 'high', 'medium', $bad ? 'PHP errors may be printed into responses' : 'error display is not enabled', $bad ? 'Set WP_DEBUG_DISPLAY to false.' : '' );
+			$v     = self::c( 'WP_DEBUG_DISPLAY' );
+			$debug = (bool) self::c( 'WP_DEBUG' );
+			$bad   = ( null === $v ) ? false : (bool) $v;
+			// WP_DEBUG_DISPLAY only matters while WP_DEBUG is on: WordPress forces
+			// display off when debugging is disabled, so reporting a WARN then
+			// would be a claim the runtime does not support.
+			if ( $bad && ! $debug ) {
+				return self::result( 'rpscan-core-debug-display', 'core', 'WP_DEBUG_DISPLAY', 'pass', 'high', 'high', 'WP_DEBUG_DISPLAY is true but WP_DEBUG is off, so WordPress does not display PHP errors' );
+			}
+			return self::result( 'rpscan-core-debug-display', 'core', 'WP_DEBUG_DISPLAY', $bad ? 'warn' : 'pass', 'high', 'high', $bad ? 'WP_DEBUG is on and WP_DEBUG_DISPLAY may print PHP errors into responses' : 'error display is not enabled', $bad ? 'Set WP_DEBUG_DISPLAY to false.' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-core-debug-log', 'category' => 'core', 'title' => 'Debug log file', 'severity' => 'medium', 'quick' => true, 'run' => function () {
 			$path = WP_CONTENT_DIR . '/debug.log';
@@ -436,15 +443,37 @@ class RPscan_Scanner {
 			return self::result( 'rpscan-access-rest-open', 'access', 'REST routes without permission callback', $n > 0 ? 'warn' : 'pass', $n > 0 ? 'high' : 'info', 'medium', $evidence, $n ? 'Add an explicit permission_callback to these routes.' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-access-ajax-count', 'category' => 'access', 'title' => 'AJAX handlers', 'severity' => 'info', 'quick' => true, 'run' => function () {
+			// WordPress registers each action as its own hook: wp_ajax_nopriv_{action}.
+			// Counting the bare "wp_ajax_nopriv" key always returned zero. Fixed, and
+			// locked by the lab self-test (the fixture registers one nopriv action).
 			global $wp_filter;
-			$n = 0;
-			if ( isset( $wp_filter['wp_ajax_nopriv'] ) ) { $n = count( $wp_filter['wp_ajax_nopriv']->callbacks ); }
-			return self::result( 'rpscan-access-ajax-count', 'access', 'AJAX handlers', 'pass', 'info', 'medium', $n . ' unauthenticated (nopriv) AJAX action(s) registered' );
+			$actions = array();
+			foreach ( array_keys( (array) $wp_filter ) as $hook ) {
+				$hook = (string) $hook;
+				if ( 0 === strpos( $hook, 'wp_ajax_nopriv_' ) ) {
+					$actions[] = substr( $hook, strlen( 'wp_ajax_nopriv_' ) );
+				}
+			}
+			$actions = array_values( array_unique( $actions ) );
+			sort( $actions );
+			$n      = count( $actions );
+			$sample = array_slice( $actions, 0, 8 );
+			$evidence = $n . ' unauthenticated (nopriv) AJAX action(s) registered' . ( $n ? ': ' . implode( ', ', $sample ) : '' );
+			return self::result( 'rpscan-access-ajax-count', 'access', 'AJAX handlers', $n ? 'warn' : 'pass', 'info', 'high', $evidence, $n ? 'Review each nopriv handler for capability, nonce and input validation.' : '' );
 		} );
-		$d[] = array( 'id' => 'rpscan-access-unfiltered-html', 'category' => 'access', 'title' => 'unfiltered_html capability', 'severity' => 'high', 'quick' => true, 'run' => function () {
+		$d[] = array( 'id' => 'rpscan-access-unfiltered-html', 'category' => 'access', 'title' => 'unfiltered_html capability', 'severity' => 'medium', 'quick' => true, 'run' => function () {
 			$editor = get_role( 'editor' );
-			$has = $editor && $editor->has_cap( 'unfiltered_html' );
-			return self::result( 'rpscan-access-unfiltered-html', 'access', 'unfiltered_html capability', $has ? 'warn' : 'pass', 'high', 'high', $has ? 'the editor role has unfiltered_html' : 'editors do not have unfiltered_html', $has ? 'Restrict unfiltered_html to administrators.' : '' );
+			$has    = $editor && $editor->has_cap( 'unfiltered_html' );
+			$multi  = is_multisite();
+			if ( ! $has ) {
+				return self::result( 'rpscan-access-unfiltered-html', 'access', 'unfiltered_html capability', 'pass', 'medium', 'high', 'the editor role does not store unfiltered_html' );
+			}
+			if ( $multi ) {
+				// Multisite maps unfiltered_html to super admins at runtime, so a
+				// stored role capability is not effective for ordinary editors.
+				return self::result( 'rpscan-access-unfiltered-html', 'access', 'unfiltered_html capability', 'pass', 'medium', 'high', 'the editor role stores unfiltered_html, but multisite restricts it to super admins at runtime (not effective for editors)' );
+			}
+			return self::result( 'rpscan-access-unfiltered-html', 'access', 'unfiltered_html capability', 'warn', 'medium', 'high', 'the editor role has unfiltered_html (WordPress single-site default; relevant when you do not trust every editor)', 'Restrict unfiltered_html if editor accounts are not fully trusted.' );
 		} );
 		$d[] = array( 'id' => 'rpscan-access-connector-capability', 'category' => 'access', 'title' => 'Connector admin capability', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			return self::result( 'rpscan-access-connector-capability', 'access', 'Connector admin capability', 'pass', 'info', 'high', 'connector admin actions require manage_options + nonce (self-audit)' );
@@ -475,7 +504,7 @@ class RPscan_Scanner {
 			$all = (array) get_plugins();
 			$active = (array) get_option( 'active_plugins', array() );
 			$n = max( 0, count( $all ) - count( $active ) );
-			return self::result( 'rpscan-supply-plugins-inactive', 'supply', 'Inactive plugins', $n > 0 ? 'warn' : 'pass', 'low', 'high', $n . ' inactive plugin(s) present', $n ? 'Remove unused plugins to reduce attack surface.' : '' );
+			return self::result( 'rpscan-supply-plugins-inactive', 'supply', 'Inactive plugins', 'pass', 'info', 'high', $n . ' inactive plugin(s) installed (inventory; the hygiene warning is rpscan-supply-unused-plugins)' );
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-plugins-noversion', 'category' => 'supply', 'title' => 'Plugins without version', 'severity' => 'low', 'quick' => true, 'run' => function () {
 			$all = (array) get_plugins();
@@ -485,11 +514,22 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-plugins-outdated', 'category' => 'supply', 'title' => 'Outdated plugins', 'severity' => 'high', 'quick' => true, 'run' => function () {
 			$t = get_site_transient( 'update_plugins' );
-			if ( ! is_object( $t ) || empty( $t->response ) ) {
-				return self::result( 'rpscan-supply-plugins-outdated', 'supply', 'Outdated plugins', 'not_run', 'high', 'low', 'no cached plugin update data (offline / not fetched); not treated as up to date' );
+			// An empty response means "no update available" only when the update
+			// state was actually fetched (last_checked + checked list). Treating
+			// every empty response as NOT RUN hid a real "all up to date" result.
+			if ( ! is_object( $t ) || empty( $t->last_checked ) ) {
+				return self::result( 'rpscan-supply-plugins-outdated', 'supply', 'Outdated plugins', 'not_run', 'high', 'low', 'plugin update state has never been fetched (no last_checked); not treated as up to date' );
 			}
-			$n = count( (array) $t->response );
-			return self::result( 'rpscan-supply-plugins-outdated', 'supply', 'Outdated plugins', $n > 0 ? 'warn' : 'pass', 'high', 'high', $n . ' plugin update(s) available', $n ? 'Apply plugin updates.' : '' );
+			$updates = (array) ( isset( $t->response ) ? $t->response : array() );
+			$checked = (array) ( isset( $t->checked ) ? $t->checked : array() );
+			if ( empty( $checked ) ) {
+				return self::result( 'rpscan-supply-plugins-outdated', 'supply', 'Outdated plugins', 'not_run', 'high', 'low', 'plugin update check ran but returned no plugin list; upstream state unknown' );
+			}
+			$names = array();
+			foreach ( array_slice( $updates, 0, 5, true ) as $file => $u ) {
+				$names[] = $file . ' → ' . ( isset( $u->new_version ) ? sanitize_text_field( $u->new_version ) : '?' );
+			}
+			return self::result( 'rpscan-supply-plugins-outdated', 'supply', 'Outdated plugins', $updates ? 'warn' : 'pass', 'high', 'high', count( $updates ) . ' plugin update(s) available (checked ' . count( $checked ) . ' plugin(s) at ' . gmdate( 'c', (int) $t->last_checked ) . ')' . ( $names ? ': ' . implode( ', ', $names ) : '' ), $updates ? 'Apply plugin updates.' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-plugins-vulns', 'category' => 'supply', 'title' => 'Plugin vulnerability match', 'severity' => 'critical', 'quick' => true, 'run' => function () {
 			return self::result( 'rpscan-supply-plugins-vulns', 'supply', 'Plugin vulnerability match', 'not_run', 'critical', 'low', 'no live advisory source is configured in this environment; absence of a match is NOT proof of safety' );
@@ -503,17 +543,56 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-themes-outdated', 'category' => 'supply', 'title' => 'Outdated themes', 'severity' => 'medium', 'quick' => true, 'run' => function () {
 			$t = get_site_transient( 'update_themes' );
-			if ( ! is_object( $t ) || empty( $t->response ) ) {
-				return self::result( 'rpscan-supply-themes-outdated', 'supply', 'Outdated themes', 'not_run', 'medium', 'low', 'no cached theme update data' );
+			if ( ! is_object( $t ) || empty( $t->last_checked ) ) {
+				return self::result( 'rpscan-supply-themes-outdated', 'supply', 'Outdated themes', 'not_run', 'medium', 'low', 'theme update state has never been fetched (no last_checked); not treated as up to date' );
 			}
-			$n = count( (array) $t->response );
-			return self::result( 'rpscan-supply-themes-outdated', 'supply', 'Outdated themes', $n > 0 ? 'warn' : 'pass', 'medium', 'high', $n . ' theme update(s) available' );
+			$updates = (array) ( isset( $t->response ) ? $t->response : array() );
+			$checked = (array) ( isset( $t->checked ) ? $t->checked : array() );
+			if ( empty( $checked ) ) {
+				return self::result( 'rpscan-supply-themes-outdated', 'supply', 'Outdated themes', 'not_run', 'medium', 'low', 'theme update check ran but returned no theme list; upstream state unknown' );
+			}
+			return self::result( 'rpscan-supply-themes-outdated', 'supply', 'Outdated themes', $updates ? 'warn' : 'pass', 'medium', 'high', count( $updates ) . ' theme update(s) available (checked ' . count( $checked ) . ' theme(s) at ' . gmdate( 'c', (int) $t->last_checked ) . ')' );
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-core-integrity', 'category' => 'supply', 'title' => 'Core file integrity', 'severity' => 'high', 'quick' => false, 'run' => function () {
-			return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'not_run', 'high', 'low', 'needs the WordPress.org checksum API (no network in this environment)' );
+			$version = get_bloginfo( 'version' );
+			$cache   = get_site_transient( 'rpscan_core_checksums' );
+			if ( ! is_array( $cache ) || ! isset( $cache['map'], $cache['version'] ) || $cache['version'] !== $version ) {
+				$url = 'https://api.wordpress.org/core/checksums/1.0/?version=' . rawurlencode( $version ) . '&locale=' . rawurlencode( get_locale() );
+				$r   = wp_remote_get( $url, array( 'timeout' => 8, 'redirection' => 0 ) );
+				if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+					return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'not_run', 'high', 'low', 'checksum API unreachable from this server (HTTP ' . ( is_wp_error( $r ) ? 'error' : (int) wp_remote_retrieve_response_code( $r ) ) . '); integrity was NOT verified' );
+				}
+				$body = json_decode( wp_remote_retrieve_body( $r ), true );
+				$map  = is_array( $body ) && isset( $body['checksums'] ) && is_array( $body['checksums'] ) ? $body['checksums'] : null;
+				if ( ! $map ) {
+					return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'not_run', 'high', 'low', 'checksum API returned no checksum list for WordPress ' . $version . '; integrity was NOT verified' );
+				}
+				$cache = array( 'version' => $version, 'map' => $map, 'at' => time() );
+				set_site_transient( 'rpscan_core_checksums', $cache, 12 * HOUR_IN_SECONDS );
+			}
+			$map     = $cache['map'];
+			$checked = 0;
+			$bytes   = 0;
+			$changed = array();
+			$missing = array();
+			foreach ( $map as $rel => $md5 ) {
+				if ( $checked >= 5000 || $bytes > 50 * 1024 * 1024 ) { break; }
+				$path = ABSPATH . $rel;
+				if ( ! is_file( $path ) ) { $missing[] = $rel; continue; }
+				$bytes += (int) filesize( $path );
+				$checked++;
+				if ( md5_file( $path ) !== $md5 ) { $changed[] = $rel; }
+			}
+			if ( $changed ) {
+				return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'fail', 'high', 'high', count( $changed ) . ' core file(s) differ from WordPress ' . $version . ' checksums: ' . implode( ', ', array_slice( $changed, 0, 5 ) ), 'Replace modified core files from the official package; investigate how they changed.', 'Dashboard → Updates → Re-install WordPress' );
+			}
+			if ( $missing ) {
+				return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'warn', 'high', 'high', count( $missing ) . ' file(s) from the core checksum list are absent (checked ' . $checked . '): ' . implode( ', ', array_slice( $missing, 0, 5 ) ) . '; bundled plugins/themes may have been deleted deliberately', 'Confirm each missing file was removed intentionally; restore core files that should exist.' );
+			}
+			return self::result( 'rpscan-supply-core-integrity', 'supply', 'Core file integrity', 'pass', 'high', 'high', $checked . ' core file(s) matched the WordPress ' . $version . ' checksum list (md5, ' . (int) round( $bytes / 1024 ) . ' KiB read)' );
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-plugin-integrity', 'category' => 'supply', 'title' => 'Plugin integrity', 'severity' => 'medium', 'quick' => false, 'run' => function () {
-			return self::result( 'rpscan-supply-plugin-integrity', 'supply', 'Plugin integrity', 'not_run', 'medium', 'low', 'plugin checksums are not available for third-party plugins' );
+			return self::result( 'rpscan-supply-plugin-integrity', 'supply', 'Plugin integrity', 'not_run', 'medium', 'low', 'WordPress does not publish per-plugin checksums; only bundled plugins appear in the core checksum list (covered by rpscan-supply-core-integrity), so third-party plugin integrity was NOT verified' );
 		} );
 		$d[] = array( 'id' => 'rpscan-supply-unused-plugins', 'category' => 'supply', 'title' => 'Unused plugins', 'severity' => 'low', 'quick' => false, 'run' => function () {
 			$all = (array) get_plugins();
@@ -560,7 +639,7 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-files-readme', 'category' => 'files', 'title' => 'readme.html present', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$e = file_exists( ABSPATH . 'readme.html' );
-			return self::result( 'rpscan-files-readme', 'files', 'readme.html present', 'pass', 'info', 'high', $e ? 'readme.html exists (may advertise the version; check exposure externally)' : 'readme.html not present' );
+			return self::result( 'rpscan-files-readme', 'files', 'readme.html present', $e ? 'warn' : 'pass', 'info', 'high', $e ? 'readme.html is present and advertises the WordPress version if served; exposure must be confirmed externally (Path A)' : 'readme.html not present', $e ? 'Remove or block readme.html at the web server.' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-files-license', 'category' => 'files', 'title' => 'license.txt present', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$e = file_exists( ABSPATH . 'license.txt' );
@@ -583,6 +662,9 @@ class RPscan_Scanner {
 		$d[] = array( 'id' => 'rpscan-http-permissions', 'category' => 'http', 'title' => 'Permissions-Policy', 'severity' => 'low', 'quick' => false, 'run' => function () { return self::header_check( 'rpscan-http-permissions', 'Permissions-Policy', 'permissions-policy', 'low' ); } );
 		$d[] = array( 'id' => 'rpscan-http-framing', 'category' => 'http', 'title' => 'Framing protection', 'severity' => 'medium', 'quick' => false, 'run' => function () {
 			if ( ! self::self_http_allowed() ) { return self::not_run_http( 'rpscan-http-framing', 'http', 'Framing protection', 'medium' ); }
+			// A failed probe means the headers were never observed. Reporting "no
+			// X-Frame-Options" from a failed request would be an unmeasured claim.
+			if ( ! self::probe() ) { return self::not_run_http( 'rpscan-http-framing', 'http', 'Framing protection', 'medium' ); }
 			$xfo = self::header( 'x-frame-options' );
 			$csp = self::header( 'content-security-policy' );
 			if ( ( $xfo && '' !== $xfo ) || ( $csp && false !== stripos( (string) $csp, 'frame-ancestors' ) ) ) {
@@ -592,6 +674,7 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-http-tech-headers', 'category' => 'http', 'title' => 'Technology header disclosure', 'severity' => 'low', 'quick' => false, 'run' => function () {
 			if ( ! self::self_http_allowed() ) { return self::not_run_http( 'rpscan-http-tech-headers', 'http', 'Technology header disclosure', 'low' ); }
+			if ( ! self::probe() ) { return self::not_run_http( 'rpscan-http-tech-headers', 'http', 'Technology header disclosure', 'low' ); }
 			$s = self::header( 'server' );
 			$x = self::header( 'x-powered-by' );
 			$bad = ( $s || $x );
@@ -617,7 +700,10 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-db-autoload-size', 'category' => 'db', 'title' => 'Autoloaded options size', 'severity' => 'medium', 'quick' => true, 'run' => function () {
 			global $wpdb;
-			$row = $wpdb->get_row( "SELECT COUNT(*) c, COALESCE(SUM(LENGTH(option_value)),0) s FROM {$wpdb->options} WHERE autoload='yes'" );
+			// WP 6.6+ writes on / auto-on / off / auto-off; older sites use yes / no.
+			// Querying only 'yes' returned zero on modern WordPress and produced a
+			// false PASS, so all enabled spellings are counted.
+			$row = $wpdb->get_row( "SELECT COUNT(*) c, COALESCE(SUM(LENGTH(option_value)),0) s FROM {$wpdb->options} WHERE autoload IN ('yes','on','auto-on')" );
 			if ( ! $row ) { return self::result( 'rpscan-db-autoload-size', 'db', 'Autoloaded options size', 'not_run', 'medium', 'low', 'could not query options (driver may differ)' ); }
 			$kb = (int) round( ( (int) $row->s ) / 1024 );
 			return self::result( 'rpscan-db-autoload-size', 'db', 'Autoloaded options size', $kb > 1024 ? 'warn' : 'pass', 'medium', 'medium', (int) $row->c . ' autoloaded options, ~' . $kb . ' KiB', $kb > 1024 ? 'Reduce autoloaded option size.' : '' );
@@ -637,11 +723,11 @@ class RPscan_Scanner {
 		// ---- H. Performance / reliability ----
 		$d[] = array( 'id' => 'rpscan-perf-object-cache', 'category' => 'perf', 'title' => 'Object cache', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$ext = function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache();
-			return self::result( 'rpscan-perf-object-cache', 'perf', 'Object cache', 'pass', 'info', 'high', $ext ? 'external object cache in use' : 'no external object cache' );
+			return self::result( 'rpscan-perf-object-cache', 'perf', 'Object cache', $ext ? 'pass' : 'warn', 'info', 'high', $ext ? 'external object cache in use' : 'no external object cache (performance observation, not a security result)', $ext ? '' : 'Consider a persistent object cache for busy sites.' );
 		} );
 		$d[] = array( 'id' => 'rpscan-perf-page-cache', 'category' => 'perf', 'title' => 'Page cache', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$on = ( defined( 'WP_CACHE' ) && WP_CACHE ) || file_exists( WP_CONTENT_DIR . '/advanced-cache.php' );
-			return self::result( 'rpscan-perf-page-cache', 'perf', 'Page cache', 'pass', 'info', 'medium', $on ? 'page cache drop-in appears active' : 'no page cache drop-in detected' );
+			return self::result( 'rpscan-perf-page-cache', 'perf', 'Page cache', $on ? 'pass' : 'warn', 'info', 'medium', $on ? 'page cache drop-in appears active' : 'no page cache drop-in detected (performance observation, not a security result)', $on ? '' : 'Consider a page cache at the edge or a drop-in.' );
 		} );
 		$d[] = array( 'id' => 'rpscan-perf-opcache', 'category' => 'perf', 'title' => 'OPcache', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$on = function_exists( 'opcache_get_status' ) && (bool) @opcache_get_status( false );
@@ -748,7 +834,9 @@ class RPscan_Scanner {
 		$d[] = array( 'id' => 'rpscan-files-robots', 'category' => 'files', 'title' => 'robots.txt', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			$path = ABSPATH . 'robots.txt';
 			if ( ! file_exists( $path ) ) {
-				return self::result( 'rpscan-files-robots', 'files', 'robots.txt', 'warn', 'info', 'medium', 'no static robots.txt; WordPress serves a virtual one' );
+				// WordPress serves /robots.txt virtually by default (do_robots). A
+				// missing static file is the normal state, not a weakness.
+				return self::result( 'rpscan-files-robots', 'files', 'robots.txt', 'pass', 'info', 'high', 'no static robots.txt; WordPress serves a virtual /robots.txt through do_robots()' );
 			}
 			$body = (string) @file_get_contents( $path, false, null, 0, 4096 );
 			$blocked = ( false !== stripos( $body, 'Disallow: /' ) );

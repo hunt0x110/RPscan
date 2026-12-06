@@ -117,3 +117,10 @@ $RPSCAN connector scan --site "$SITE" --allow-loopback-http \
 
 Connector فقط‌خواندنی است: Inventory (افزونه/پوسته/نسخه) و بررسی‌های پیکربندی.
 تحلیل کد انجام نمی‌دهد؛ برای آن از `audit-local` استفاده کن.
+
+## آزمایشگاه MariaDB / Multisite
+
+پوشهٔ `mariadb-lab/` همان درخت وردپرس را روی MariaDB واقعی ۱۱.۸ اجرا می‌کند
+(`127.0.0.1:18091`). تنها راه تست Multisite در این محیط است و با
+`PHP_CLI_SERVER_WORKERS=4` بررسی‌های Header در Connector به‌جای `NOT RUN` واقعاً
+اجرا می‌شوند. جزئیات: `mariadb-lab/README.md`.

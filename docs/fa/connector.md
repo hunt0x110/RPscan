@@ -204,7 +204,7 @@ rm -rf tests/security-lab/runtime tests/security-lab/results
 
 | حوزه | چرا داخل وردپرس `NOT RUN` است |
 |---|---|
-| Headerهای HTTP، HSTS، CSP، Framing، Referrer/Permissions-Policy | نیاز به پاسخ HTTP بیرونی دارد؛ روی `php -S` تک‌رشته‌ای قابل اندازه‌گیری نیست |
+| Headerهای HTTP، HSTS، CSP، Framing، Referrer/Permissions-Policy | نیاز به پاسخ HTTP بیرونی دارد؛ اگر سرور داخلی PHP با `PHP_CLI_SERVER_WORKERS>=2` (چند‑worker) اجرا شود خودکار اندازه‌گیری می‌شود، وگرنه `NOT RUN` |
 | یکپارچگی فایل هسته/افزونه | نیاز به API Checksum وردپرس دارد |
 | فید آسیب‌پذیری افزونه‌ها | منبع Advisory فعالی تنظیم نشده است |
 | مقاومت Rate Limit / DDoS | نیاز به بار کنترل‌شدهٔ بیرونی دارد؛ با چند درخواست ادعا نمی‌شود |

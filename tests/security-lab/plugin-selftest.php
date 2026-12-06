@@ -18,9 +18,11 @@ if ( ! is_file( $root . '/wp-load.php' ) ) {
 	exit( 2 );
 }
 
-$_SERVER['HTTP_HOST']   = '127.0.0.1:18090';
-$_SERVER['REQUEST_URI'] = '/';
-$_SERVER['SERVER_NAME'] = '127.0.0.1';
+// LAB_HOST lets the same script run against another lab (MariaDB/multisite).
+$lab_host                = getenv( 'LAB_HOST' ) ? getenv( 'LAB_HOST' ) : '127.0.0.1:18090';
+$_SERVER['HTTP_HOST']    = $lab_host;
+$_SERVER['REQUEST_URI']  = '/';
+$_SERVER['SERVER_NAME']  = explode( ':', $lab_host )[0];
 $_SERVER['REQUEST_METHOD'] = 'GET';
 define( 'WP_USE_THEMES', false );
 require $root . '/wp-load.php';
@@ -153,6 +155,46 @@ foreach ( $scan['checks'] as $chk ) {
 }
 t( 'no critical result without evidence and confidence', empty( $soft_critical ), $soft_critical ? implode( ',', $soft_critical ) : 'none' );
 t( 'clean lab produced no critical result', 0 === (int) $scan['severity']['critical'], 'critical=' . (int) $scan['severity']['critical'] );
+
+// Regression: the AJAX counter used the bare "wp_ajax_nopriv" hook key, which
+// never exists, so it always reported zero nopriv actions (a false PASS). The lab
+// registers lab_lookup/lab_safe_lookup as wp_ajax_nopriv_* actions.
+$ajax = isset( $by_id['rpscan-access-ajax-count'] ) ? $by_id['rpscan-access-ajax-count'] : array();
+$ajax_ev = isset( $ajax['evidence'] ) ? $ajax['evidence'] : '';
+t( 'nopriv AJAX actions are counted', 'warn' === $ajax['status'] && false !== strpos( $ajax_ev, 'lab_lookup' ), substr( $ajax_ev, 0, 90 ) );
+
+// Regression: autoload was queried as autoload='yes' only, which is zero on
+// WordPress 6.6+ (on/auto-on), producing a false PASS with "0 autoloaded options".
+$autoload = isset( $by_id['rpscan-db-autoload-size'] ) ? $by_id['rpscan-db-autoload-size'] : array();
+$autoload_n = 0;
+if ( isset( $autoload['evidence'] ) && preg_match( '/(\d+) autoloaded options/', $autoload['evidence'], $m ) ) {
+	$autoload_n = (int) $m[1];
+}
+t( 'autoloaded options are counted with modern autoload values', $autoload_n > 10, 'count=' . $autoload_n . ' evidence=' . substr( isset( $autoload['evidence'] ) ? $autoload['evidence'] : '', 0, 60 ) );
+
+// Debug display is only meaningful while WP_DEBUG is on.
+$dd = isset( $by_id['rpscan-core-debug-display'] ) ? $by_id['rpscan-core-debug-display'] : array();
+if ( ! ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ) {
+	t( 'WP_DEBUG_DISPLAY does not warn while WP_DEBUG is off', isset( $dd['status'] ) && 'pass' === $dd['status'], isset( $dd['status'] ) ? $dd['status'] : 'missing' );
+}
+// A missing static robots.txt is the WordPress default, not a finding.
+$robots = isset( $by_id['rpscan-files-robots'] ) ? $by_id['rpscan-files-robots'] : array();
+t( 'virtual robots.txt is not reported as a warning', ! isset( $robots['status'] ) || 'pass' === $robots['status'], isset( $robots['status'] ) ? $robots['status'] : 'missing' );
+
+// Header checks must never conclude "absent" from an unmeasured response.
+if ( (int) getenv( 'PHP_CLI_SERVER_WORKERS' ) < 2 ) {
+	foreach ( array( 'rpscan-http-hsts', 'rpscan-http-csp', 'rpscan-http-framing', 'rpscan-http-tech-headers' ) as $hdr ) {
+		$c = isset( $by_id[ $hdr ] ) ? $by_id[ $hdr ] : array();
+		t( 'header check is NOT_RUN without a probe: ' . $hdr, isset( $c['status'] ) && 'not_run' === $c['status'] && false !== strpos( $c['evidence'], 'not measured' ), isset( $c['status'] ) ? $c['status'] : 'missing' );
+	}
+}
+
+// Core integrity must be a real checksum comparison, never a blanket NOT_RUN.
+$integrity = isset( $by_id['rpscan-supply-core-integrity'] ) ? $by_id['rpscan-supply-core-integrity'] : array();
+$int_status = isset( $integrity['status'] ) ? $integrity['status'] : '';
+$int_ev     = isset( $integrity['evidence'] ) ? $integrity['evidence'] : '';
+t( 'core integrity compares real checksums', in_array( $int_status, array( 'pass', 'warn', 'fail' ), true ) && ( false !== strpos( $int_ev, 'checksum' ) || false !== strpos( $int_ev, 'matched' ) ), $int_status . ': ' . substr( $int_ev, 0, 80 ) );
+t( 'core integrity explains an unverified result', 'not_run' !== $int_status || false !== strpos( $int_ev, 'NOT verified' ) || false !== strpos( $int_ev, 'unreachable' ), $int_status );
 
 // LAB-REST-01: an anonymous route must be reported, its protected twin must not.
 $open_ev = isset( $open['evidence'] ) ? $open['evidence'] : '';

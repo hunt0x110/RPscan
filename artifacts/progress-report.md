@@ -291,3 +291,44 @@ Known limits after this session:
 First remaining action: publish `v0.3.1`/connector `0.3.0` when a credential with
 `repo` + `workflow` scope is available; otherwise the local commit is the
 deliverable.
+
+## Review pass — evidence audit, MariaDB/Multisite, check honesty (session 5, 2026-12-06)
+
+Started from the four local commits (`79273c9` HEAD) with the Docker lab
+`Up 6 hours (healthy)` and the connector 0.3.0 active. Nothing was accepted from
+the previous report without re-running it.
+
+| Task | Result | Evidence |
+|---|---|---|
+| 43 vs 44 findings | explained | +1 genuinely new `rpscan-wp-request-write-without-capability` at `rpscan-lab-vuln.php:77` (`rpscan_lab_nonce_only`); the other six fixture findings only moved line numbers; 0 removed, 0 duplicates (`artifacts/security-lab/final-security-validation.md` §22.1) |
+| 92-check review | done | `artifacts/security-lab/checks-0.3.0.md`: every check with status/severity/confidence/evidence; 49 pass, 29 warn, 0 fail, 13 NOT RUN, 1 N/A, 0 error |
+| Check defects | 10 fixed | ajax-nopriv counter, autoload values, core-integrity stub → real checksums (1582 files; tamper FAIL → restore PASS), update-state NOT_RUN, header honesty (probe fail → NOT_RUN), robots, debug-display, duplicate inactive/unused, multisite unfiltered_html, perf-cache semantics |
+| Self-test | **150/150** SQLite, **146/146** MariaDB | `plugin-selftest.php` incl. new regressions for every defect |
+| Connector negatives (HTTP) | PASS | anonymous 401; token absent from the REST index; invalid token 401 + exit 3; admin 200 with nonce, 403 without, 403 with bad nonce; subscriber with a *valid* nonce 403; 75 requests → 28×200 + 47×429 then recovery |
+| Audit log | PASS | 200-row ring buffer with allowed/unauthorized/rate_limited and scan events; no token-like strings |
+| Read-only | PASS | file-tree SHA-256 `1fb552d6…` and non-plugin option md5 identical before/after a full scan; temp subscriber removed |
+| AI (real provider) | PASS | 30 annotations of 44 in 4 requests, all real IDs, 0 scanner-field changes; injection test dropped `fnd-INVENTED-XYZ`, severity unchanged; key 0600 never printed |
+| Headers | resolved for Path C | MariaDB lab with `PHP_CLI_SERVER_WORKERS=4` executed all six header checks with real evidence (WARN per absent header, `x-powered-by=PHP/8.5.4`, 32 ms); broken URL → NOT_RUN |
+| MariaDB | PASS | MariaDB 11.8.6 container: 92 checks, 0 errors, `driver mysqli`; `docker pull mariadb:11` still 403 |
+| Multisite | PASS | converted network: `is_multisite()=true`, 92 checks, 0 errors, `rpscan-core-multisite` PASS, 144/144 self-test |
+| Regression gate | PASS | gofmt clean, vet clean, `go test ./...` 23 packages, `-race` on cli/connector/ai/owasp, 7/7 Semgrep fixtures, plugin ZIP `0718004f…`, secret/path/token scans clean |
+| Visible run | PASS | Chrome 158 UI 26/26 with live progress; ptyxis terminal stages A (6/6), B (44 findings, 7 fixture hits, 0 safe FP), C inventory, C2 401, C3 dashboard scan, D1 AI status, D2 AI triage |
+| Final scan | `scan-20261206022536-9fc765` | 92/92, 3 s, 0 errors; 49 pass / 29 warn / 0 fail / 13 not_run / 1 n/a; severity 0 critical / 6 high / 9 medium / 9 low |
+
+New files: `artifacts/security-lab/checks-0.3.0.md` (92-row matrix),
+`tests/security-lab/mariadb-lab/` (Dockerfile, entry, wp-config, README).
+
+Limitations after this session:
+
+- 13 checks remain `NOT_RUN` in the connector on the healthy lab: no advisory
+  feed, no per-plugin checksums, seven HTTP probes on a single-threaded server,
+  destructive rate-limit probing, HTTPS redirect, response timing, login
+  throttling (no in-WP limiter; WAF unknown).
+- DoS resistance is not tested (and not claimed).
+- `docker pull mariadb:11` is still blocked by registry 403; MariaDB comes from
+  the Ubuntu archive.
+- Workflow publication/CI remains blocked by credential scope.
+- Release `v0.3.1` is not published; `v0.3.0` remains the published tag.
+
+First remaining action: publish when a credential with `repo` + `workflow` scope
+is available.

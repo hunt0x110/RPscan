@@ -209,7 +209,7 @@ Checks that need something the plugin cannot see are reported honestly:
 
 | Area | Why it is `NOT RUN` inside WordPress |
 |---|---|
-| HTTP response headers, HSTS, CSP, framing, Referrer/Permissions-Policy | need an external HTTP response; not measurable on a single-threaded `php -S` |
+| HTTP response headers, HSTS, CSP, framing, Referrer/Permissions-Policy | need an external HTTP response; measured automatically when the PHP built-in server runs with `PHP_CLI_SERVER_WORKERS>=2` (multi-worker), otherwise `NOT RUN` |
 | Core/plugin file integrity | needs the WordPress.org checksum API |
 | Plugin vulnerability feed | no live advisory source is configured |
 | Rate-limit / DDoS resistance | needs controlled external load; never claimed from a few requests |

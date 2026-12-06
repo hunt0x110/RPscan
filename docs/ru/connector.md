@@ -202,7 +202,7 @@ rm -rf tests/security-lab/runtime tests/security-lab/results
 
 | Область | Почему `NOT RUN` внутри WordPress |
 |---|---|
-| HTTP-заголовки, HSTS, CSP, framing, Referrer/Permissions-Policy | нужен внешний HTTP-ответ; на однопоточном `php -S` не измеряется |
+| HTTP-заголовки, HSTS, CSP, framing, Referrer/Permissions-Policy | нужен внешний HTTP-ответ; измеряется автоматически, если встроенный сервер PHP запущен с `PHP_CLI_SERVER_WORKERS>=2`, иначе `NOT RUN` |
 | Целостность ядра/плагинов | нужен API checksum WordPress.org |
 | Лента уязвимостей плагинов | живой источник advisory не настроен |
 | Устойчивость к rate limit / DDoS | нужна контролируемая внешняя нагрузка; не заявляется по нескольким запросам |

@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "scan": {
-    "id": "scan-29661410f6b34ae5a9fdd6a5c16c12be",
-    "started_at": "2026-12-05T21:24:53.727627535Z",
-    "finished_at": "2026-12-05T21:25:34.481366259Z",
+    "id": "scan-fd7eb9ec322b5158a4ff04812b598052",
+    "started_at": "2026-12-06T02:26:13.83376504Z",
+    "finished_at": "2026-12-06T02:26:55.632424657Z",
     "mode": "local-audit",
     "status": "complete",
     "target": {
@@ -235,7 +235,7 @@
       "id": "ev-0001",
       "kind": "local_file_hash",
       "source": "wp-includes/version.php",
-      "observed_at": "2026-12-05T21:24:53.752760104Z",
+      "observed_at": "2026-12-06T02:26:13.853598896Z",
       "method": "local file read",
       "excerpt": "wp_version = 7.1.5",
       "redaction_applied": true
@@ -244,7 +244,7 @@
       "id": "ev-0002",
       "kind": "component_observation",
       "source": "wp-content/plugins/akismet/akismet.php",
-      "observed_at": "2026-12-05T21:24:53.752933543Z",
+      "observed_at": "2026-12-06T02:26:13.853854095Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: Akismet Anti-spam: Spam Protection\nVersion: 5.7.2",
       "redaction_applied": true
@@ -253,7 +253,7 @@
       "id": "ev-0003",
       "kind": "component_observation",
       "source": "wp-content/plugins/rpscan-connector/rpscan-connector.php",
-      "observed_at": "2026-12-05T21:24:53.753080167Z",
+      "observed_at": "2026-12-06T02:26:13.854074667Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: RPscan Connector\nVersion: 0.3.0",
       "redaction_applied": true
@@ -262,7 +262,7 @@
       "id": "ev-0004",
       "kind": "component_observation",
       "source": "wp-content/plugins/rpscan-lab-nometa/rpscan-lab-nometa.php",
-      "observed_at": "2026-12-05T21:24:53.753232078Z",
+      "observed_at": "2026-12-06T02:26:13.85425195Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: RPscan Lab No Metadata",
       "redaction_applied": true
@@ -271,7 +271,7 @@
       "id": "ev-0005",
       "kind": "component_observation",
       "source": "wp-content/plugins/rpscan-lab-safe/rpscan-lab-safe.php",
-      "observed_at": "2026-12-05T21:24:53.753563838Z",
+      "observed_at": "2026-12-06T02:26:13.854455865Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: RPscan Lab Safe\nVersion: 1.0.1",
       "redaction_applied": true
@@ -280,7 +280,7 @@
       "id": "ev-0006",
       "kind": "component_observation",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:24:53.75378857Z",
+      "observed_at": "2026-12-06T02:26:13.854641981Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: RPscan Lab Vulnerable\nVersion: 1.0.0",
       "redaction_applied": true
@@ -289,7 +289,7 @@
       "id": "ev-0007",
       "kind": "component_observation",
       "source": "wp-content/plugins/sqlite-database-integration/load.php",
-      "observed_at": "2026-12-05T21:24:53.756584578Z",
+      "observed_at": "2026-12-06T02:26:13.856408219Z",
       "method": "local plugin header read",
       "excerpt": "plugin metadata: SQLite Database Integration\nVersion: 3.1.3",
       "redaction_applied": true
@@ -298,7 +298,7 @@
       "id": "ev-0008",
       "kind": "component_observation",
       "source": "wp-content/themes/twentytwentyfive/style.css",
-      "observed_at": "2026-12-05T21:24:53.756753703Z",
+      "observed_at": "2026-12-06T02:26:13.85674332Z",
       "method": "local theme header read",
       "excerpt": "theme metadata: Twenty Twenty-Five\nVersion: 1.5",
       "redaction_applied": true
@@ -307,7 +307,7 @@
       "id": "ev-0009",
       "kind": "component_observation",
       "source": "wp-content/themes/twentytwentyfour/style.css",
-      "observed_at": "2026-12-05T21:24:53.756878676Z",
+      "observed_at": "2026-12-06T02:26:13.856920278Z",
       "method": "local theme header read",
       "excerpt": "theme metadata: Twenty Twenty-Four\nVersion: 1.6",
       "redaction_applied": true
@@ -316,7 +316,7 @@
       "id": "ev-0010",
       "kind": "component_observation",
       "source": "wp-content/themes/twentytwentythree/style.css",
-      "observed_at": "2026-12-05T21:24:53.756994647Z",
+      "observed_at": "2026-12-06T02:26:13.857100368Z",
       "method": "local theme header read",
       "excerpt": "theme metadata: Twenty Twenty-Three\nVersion: 1.7",
       "redaction_applied": true
@@ -325,7 +325,7 @@
       "id": "ev-0011",
       "kind": "static_analysis",
       "source": "wp-admin/admin.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/admin.php:296\n\t\t\tinclude WPMU_PLUGIN_DIR . \"/$plugin_page\";",
       "redaction_applied": true,
@@ -337,7 +337,7 @@
       "id": "ev-0012",
       "kind": "static_analysis",
       "source": "wp-admin/admin.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/admin.php:298\n\t\t\tinclude WP_PLUGIN_DIR . \"/$plugin_page\";",
       "redaction_applied": true,
@@ -349,7 +349,7 @@
       "id": "ev-0013",
       "kind": "static_analysis",
       "source": "wp-admin/async-upload.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/async-upload.php:175\n\techo apply_filters( \"async_upload_{$type}\", $id );",
       "redaction_applied": true,
@@ -361,7 +361,7 @@
       "id": "ev-0014",
       "kind": "static_analysis",
       "source": "wp-admin/includes/ajax-actions.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/ajax-actions.php:176\n\techo implode( \"\\n\", $results );",
       "redaction_applied": true,
@@ -373,7 +373,7 @@
       "id": "ev-0015",
       "kind": "static_analysis",
       "source": "wp-admin/includes/ajax-actions.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/ajax-actions.php:2479\n\t\techo \"deleted:$widget_id\";",
       "redaction_applied": true,
@@ -385,7 +385,7 @@
       "id": "ev-0016",
       "kind": "static_analysis",
       "source": "wp-admin/includes/ajax-actions.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/ajax-actions.php:3999\n\techo $parsed;",
       "redaction_applied": true,
@@ -397,7 +397,7 @@
       "id": "ev-0017",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:623\n\techo \"<div id='{$_tab}-title' class='{$_with_banner}'><div class='vignette'></div><h2>{$api->name}</h2></div>\";",
       "redaction_applied": true,
@@ -409,7 +409,7 @@
       "id": "ev-0018",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:656\n\t\t\t\t<li><strong><?php _e( 'Version:' ); ?></strong> <?php echo $api->version; ?></li>",
       "redaction_applied": true,
@@ -421,7 +421,7 @@
       "id": "ev-0019",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:658\n\t\t\t\t<li><strong><?php _e( 'Author:' ); ?></strong> <?php echo links_add_target( $api->author, '_blank' ); ?></li>",
       "redaction_applied": true,
@@ -433,7 +433,7 @@
       "id": "ev-0020",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:675\n\t\t\t\t<li><strong><?php _e( 'Compatible up to:' ); ?></strong> <?php echo $api->tested; ?></li>",
       "redaction_applied": true,
@@ -445,7 +445,7 @@
       "id": "ev-0021",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:766\n\t\t\t\t\t\t\t<span class=\"counter-bar\" style=\"width: <?php echo 92 * $_rating; ?>px;\"></span>",
       "redaction_applied": true,
@@ -457,7 +457,7 @@
       "id": "ev-0022",
       "kind": "static_analysis",
       "source": "wp-admin/includes/plugin-install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/includes/plugin-install.php:866\n\t\techo $content;",
       "redaction_applied": true,
@@ -469,7 +469,7 @@
       "id": "ev-0023",
       "kind": "static_analysis",
       "source": "wp-admin/install.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/install.php:460\n\t\t\t<p><?php echo $result['password_message']; ?></p>",
       "redaction_applied": true,
@@ -481,7 +481,7 @@
       "id": "ev-0024",
       "kind": "static_analysis",
       "source": "wp-admin/load-scripts.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/load-scripts.php:76\necho $out;",
       "redaction_applied": true,
@@ -493,7 +493,7 @@
       "id": "ev-0025",
       "kind": "static_analysis",
       "source": "wp-admin/load-styles.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/load-styles.php:101\necho $out;",
       "redaction_applied": true,
@@ -505,7 +505,7 @@
       "id": "ev-0026",
       "kind": "static_analysis",
       "source": "wp-admin/network/sites.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/network/sites.php:424\n<?php echo $msg; ?>",
       "redaction_applied": true,
@@ -517,7 +517,7 @@
       "id": "ev-0027",
       "kind": "static_analysis",
       "source": "wp-admin/network/themes.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/network/themes.php:96\n\t\t\techo \"<iframe src='$url' style='width: 100%; height:100%; min-height:850px;'></iframe>\";",
       "redaction_applied": true,
@@ -529,7 +529,7 @@
       "id": "ev-0028",
       "kind": "static_analysis",
       "source": "wp-admin/network/themes.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/network/themes.php:162\n\t\t\t\t\t\techo '<li>' . sprintf(\n\t\t\t\t\t\t\t/* translators: 1: Theme name, 2: Theme author. */\n\t\t\t\t\t\t\t_x( '%1$s by %2$s', 'theme' ),\n\t\t\t\t\t\t\t'<strong>' . $theme->display( 'Name' ) . '</strong>',",
       "redaction_applied": true,
@@ -541,7 +541,7 @@
       "id": "ev-0029",
       "kind": "static_analysis",
       "source": "wp-admin/plugin-editor.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/plugin-editor.php:176\n\t$content = file_get_contents( $real_file );",
       "redaction_applied": true,
@@ -553,7 +553,7 @@
       "id": "ev-0030",
       "kind": "static_analysis",
       "source": "wp-admin/plugins.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/plugins.php:171\n\t\t\techo \"<iframe src='$url' style='width: 100%; height:100%; min-height:850px;'></iframe>\";",
       "redaction_applied": true,
@@ -565,7 +565,7 @@
       "id": "ev-0031",
       "kind": "static_analysis",
       "source": "wp-admin/setup-config.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/setup-config.php:207\n<p class=\"step\"><a href=\"<?php echo $step_1; ?>\" class=\"button button-large\"><?php _e( 'Let&#8217;s go!' ); ?></a></p>",
       "redaction_applied": true,
@@ -577,7 +577,7 @@
       "id": "ev-0032",
       "kind": "static_analysis",
       "source": "wp-admin/setup-config.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/setup-config.php:338\n\t\t$wpdb->query( \"SELECT $prefix\" );",
       "redaction_applied": true,
@@ -589,7 +589,7 @@
       "id": "ev-0033",
       "kind": "static_analysis",
       "source": "wp-admin/setup-config.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/setup-config.php:444\n<textarea id=\"wp-config\" cols=\"98\" rows=\"15\" class=\"code\" readonly=\"readonly\" aria-describedby=\"wp-config-description\"><?php echo $config_text; ?></textarea>",
       "redaction_applied": true,
@@ -601,7 +601,7 @@
       "id": "ev-0034",
       "kind": "static_analysis",
       "source": "wp-admin/setup-config.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/setup-config.php:446\n<p class=\"step\"><a href=\"<?php echo $install; ?>\" class=\"button button-large\"><?php _e( 'Run the installation' ); ?></a></p>",
       "redaction_applied": true,
@@ -613,7 +613,7 @@
       "id": "ev-0035",
       "kind": "static_analysis",
       "source": "wp-admin/setup-config.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/setup-config.php:511\n<p class=\"step\"><a href=\"<?php echo $install; ?>\" class=\"button button-large\"><?php _e( 'Run the installation' ); ?></a></p>",
       "redaction_applied": true,
@@ -625,7 +625,7 @@
       "id": "ev-0036",
       "kind": "static_analysis",
       "source": "wp-admin/theme-editor.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/theme-editor.php:166\n\t$f       = fopen( $file, 'r' );",
       "redaction_applied": true,
@@ -637,7 +637,7 @@
       "id": "ev-0037",
       "kind": "static_analysis",
       "source": "wp-admin/theme-editor.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/theme-editor.php:362\n\t\t\t<textarea cols=\"70\" rows=\"30\" name=\"newcontent\" id=\"newcontent\" aria-describedby=\"editor-keyboard-trap-help-1 editor-keyboard-trap-help-2 editor-keyboard-trap-help-3 editor-keyboard-trap-help-4\"><?php echo $content; ?></textarea>",
       "redaction_applied": true,
@@ -649,7 +649,7 @@
       "id": "ev-0038",
       "kind": "static_analysis",
       "source": "wp-admin/update-core.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/update-core.php:1215\n\t\t<iframe src=\"<?php echo $url; ?>\" style=\"width: 100%; height: 100%; min-height: 750px;\" frameborder=\"0\" title=\"<?php esc_attr_e( 'Update progress' ); ?>\"></iframe>",
       "redaction_applied": true,
@@ -661,7 +661,7 @@
       "id": "ev-0039",
       "kind": "static_analysis",
       "source": "wp-admin/update-core.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/update-core.php:1256\n\t\t<iframe src=\"<?php echo $url; ?>\" style=\"width: 100%; height: 100%; min-height: 750px;\" frameborder=\"0\" title=\"<?php esc_attr_e( 'Update progress' ); ?>\"></iframe>",
       "redaction_applied": true,
@@ -673,7 +673,7 @@
       "id": "ev-0040",
       "kind": "static_analysis",
       "source": "wp-admin/update.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/update.php:101\n\t\t\tinclude WP_PLUGIN_DIR . '/' . $plugin;",
       "redaction_applied": true,
@@ -685,7 +685,7 @@
       "id": "ev-0041",
       "kind": "static_analysis",
       "source": "wp-admin/widgets-form.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/widgets-form.php:281\n\t<div class=\"editwidget\"<?php echo $width; ?>>",
       "redaction_applied": true,
@@ -697,7 +697,7 @@
       "id": "ev-0042",
       "kind": "static_analysis",
       "source": "wp-admin/widgets-form.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-admin/widgets-form.php:305\n\t\techo \"\\t\\t<tr><td><label><input type='radio' name='sidebar' value='\" . esc_attr( $sidebar_name ) . \"'\" .\n\t\t\tchecked( $sidebar_name, $sidebar, false ) . \" /> $sidebar_data[name]</label></td><td>\";",
       "redaction_applied": true,
@@ -709,7 +709,7 @@
       "id": "ev-0043",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:53\n\t$rows = $wpdb->get_results( \"SELECT option_name, option_value FROM {$wpdb->prefix}options WHERE option_name = '\" . $name . \"'\" );",
       "redaction_applied": true,
@@ -721,7 +721,7 @@
       "id": "ev-0044",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:58\n\techo '<div class=\"lab-greet\">Hello ' . $_GET['q'] . '</div>';",
       "redaction_applied": true,
@@ -733,7 +733,7 @@
       "id": "ev-0045",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:62\n\tupdate_option( 'rpscan_lab_flag', sanitize_text_field( wp_unslash( $_POST['value'] ) ) );",
       "redaction_applied": true,
@@ -745,7 +745,7 @@
       "id": "ev-0046",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:77\n\tupdate_option( 'rpscan_lab_nonce_value', sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) ) );",
       "redaction_applied": true,
@@ -757,7 +757,7 @@
       "id": "ev-0047",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:83\n\techo file_get_contents( $path );",
       "redaction_applied": true,
@@ -769,7 +769,7 @@
       "id": "ev-0048",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:89\n\techo shell_exec( 'ping -c 1 ' . $host );",
       "redaction_applied": true,
@@ -781,7 +781,7 @@
       "id": "ev-0049",
       "kind": "static_analysis",
       "source": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:94\n\t$data = unserialize( $_POST['payload'] );",
       "redaction_applied": true,
@@ -793,7 +793,7 @@
       "id": "ev-0050",
       "kind": "static_analysis",
       "source": "wp-includes/blocks/legacy-widget.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-includes/blocks/legacy-widget.php:142\n\t\t\t\techo $block->render( $_GET['legacy-widget-preview'] );",
       "redaction_applied": true,
@@ -805,7 +805,7 @@
       "id": "ev-0051",
       "kind": "static_analysis",
       "source": "wp-includes/functions.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-includes/functions.php:4224\n\techo '/**/' . $jsonp_callback . '(' . $result . ')';",
       "redaction_applied": true,
@@ -817,7 +817,7 @@
       "id": "ev-0052",
       "kind": "static_analysis",
       "source": "wp-includes/ms-files.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-includes/ms-files.php:99\nreadfile( $file );",
       "redaction_applied": true,
@@ -829,7 +829,7 @@
       "id": "ev-0053",
       "kind": "static_analysis",
       "source": "wp-includes/rest-api/class-wp-rest-server.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-includes/rest-api/class-wp-rest-server.php:565\n\t\t\t\techo '/**/' . $jsonp_callback . '(' . $result . ')';",
       "redaction_applied": true,
@@ -841,7 +841,7 @@
       "id": "ev-0054",
       "kind": "static_analysis",
       "source": "wp-links-opml.php",
-      "observed_at": "2026-12-05T21:25:34.474295162Z",
+      "observed_at": "2026-12-06T02:26:55.624997935Z",
       "method": "semgrep 1.184.0",
       "excerpt": "wp-links-opml.php:86\n\t\t\t\t\t\t\t\techo $bookmark->link_updated;",
       "redaction_applied": true,
@@ -852,7 +852,7 @@
   ],
   "findings": [
     {
-      "id": "fnd-510dd30bafc545ed4ddf6e442e1183ad",
+      "id": "fnd-06ae630fc63f84683d771da534d36ecb",
       "fingerprint": "0e187df367f3e191adb4d71118963649fa0e1eadcc156105b8a3a8b6c4cb514c",
       "rule_id": "rpscan-php-tainted-input-to-command",
       "title": "User-controlled input may reach a command execution sink",
@@ -870,7 +870,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481084238Z",
+      "first_seen_at": "2026-12-06T02:26:55.632100617Z",
       "metadata": {
         "cwe": "CWE-78",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:89",
@@ -879,7 +879,7 @@
       }
     },
     {
-      "id": "fnd-c53cba21b29918dcf76e1cc09cec613c",
+      "id": "fnd-3cb08a8128ecf7e9c415194c05910566",
       "fingerprint": "1827adb568db8361fb0a08146ff65fa37618710aafba4ece5bf36e130fcd68a4",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -897,7 +897,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478606626Z",
+      "first_seen_at": "2026-12-06T02:26:55.629184354Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-admin/admin.php:296",
@@ -906,7 +906,7 @@
       }
     },
     {
-      "id": "fnd-9c70a846c14350c02c74a9174873e768",
+      "id": "fnd-d8d96ef8463c8b9ae7fde45df115ec16",
       "fingerprint": "54655b56d38fafb747130b3c961d6644aae8e4685e805217af6308c32893a431",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -924,7 +924,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478641408Z",
+      "first_seen_at": "2026-12-06T02:26:55.629220272Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-admin/admin.php:298",
@@ -933,7 +933,7 @@
       }
     },
     {
-      "id": "fnd-120f3ce9eebcb0db3ab68956040e974c",
+      "id": "fnd-b768408abc9ed63da800c51fc3c9346d",
       "fingerprint": "a603ed2e5e8386ac588c6660c837ee1c15a729a7707dd29bb131be304339fefe",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -951,7 +951,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480375643Z",
+      "first_seen_at": "2026-12-06T02:26:55.629902438Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-admin/plugin-editor.php:176",
@@ -960,7 +960,7 @@
       }
     },
     {
-      "id": "fnd-75b49a0c73efcecea65a85946e58c90f",
+      "id": "fnd-58db59c93d243604ee64a4eb08d31b9b",
       "fingerprint": "3c548f8703c758d0ea7c88b667eb780fe3515cc3d944bca18f94907495413b49",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -978,7 +978,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480609884Z",
+      "first_seen_at": "2026-12-06T02:26:55.630151005Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-admin/theme-editor.php:166",
@@ -987,7 +987,7 @@
       }
     },
     {
-      "id": "fnd-60f37d3243b3605445ee884459b4ad21",
+      "id": "fnd-d5a527a81086031e048099b6d499d8ba",
       "fingerprint": "95cc987b1d4973458a83642735da85163b9da79b87a00ac91a8bc45a46eb03a9",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -1005,7 +1005,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480751946Z",
+      "first_seen_at": "2026-12-06T02:26:55.630284943Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-admin/update.php:101",
@@ -1014,7 +1014,7 @@
       }
     },
     {
-      "id": "fnd-72c656d7bdff0d89c4afb8e518928864",
+      "id": "fnd-890613c5e9f1500acbf21a2a21ee8f57",
       "fingerprint": "f98204bf1c4e3a3c63ae1dffc1cf7d24828bd2280b7c36d6d0fdcca487c2e46e",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -1032,7 +1032,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481042312Z",
+      "first_seen_at": "2026-12-06T02:26:55.632034681Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:83",
@@ -1041,7 +1041,7 @@
       }
     },
     {
-      "id": "fnd-1551067d2a88d2119d2ed934fd59f3ad",
+      "id": "fnd-e5871050249440c6b935631c334a2ad7",
       "fingerprint": "080a150fab4e6d6280062da22c65b451d33996c09d48858343e6afd6f7806605",
       "rule_id": "rpscan-php-tainted-input-to-file-path",
       "title": "User-controlled input may reach a filesystem path (path traversal / LFI candidate)",
@@ -1059,7 +1059,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481242431Z",
+      "first_seen_at": "2026-12-06T02:26:55.632294289Z",
       "metadata": {
         "cwe": "CWE-22",
         "location": "wp-includes/ms-files.php:99",
@@ -1068,7 +1068,7 @@
       }
     },
     {
-      "id": "fnd-3bdc9aa2e798f0ac3af8cf42abccc477",
+      "id": "fnd-82f6c68fdbe2dd84f66c00f40438b528",
       "fingerprint": "257e2bc60b4752d5204e89f4f837f01f00e809cfba987ed3aa2f03af54881007",
       "rule_id": "rpscan-php-tainted-input-to-sql",
       "title": "User-controlled input may reach a SQL sink (SQLi candidate)",
@@ -1086,7 +1086,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480477568Z",
+      "first_seen_at": "2026-12-06T02:26:55.630014805Z",
       "metadata": {
         "cwe": "CWE-89",
         "location": "wp-admin/setup-config.php:338",
@@ -1095,7 +1095,7 @@
       }
     },
     {
-      "id": "fnd-25aa8edf2298e74c48cbea297387dac3",
+      "id": "fnd-c29ebb34981882a5d646ad7fc1a348ba",
       "fingerprint": "080a21c3f99861d35e2e3f421cd8d220ad69101c8f2292794cbb0f98f871d9db",
       "rule_id": "rpscan-php-tainted-input-to-sql",
       "title": "User-controlled input may reach a SQL sink (SQLi candidate)",
@@ -1113,7 +1113,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480873474Z",
+      "first_seen_at": "2026-12-06T02:26:55.630497599Z",
       "metadata": {
         "cwe": "CWE-89",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:53",
@@ -1122,7 +1122,7 @@
       }
     },
     {
-      "id": "fnd-9d803c8b7026abda8729a64df5ba85ae",
+      "id": "fnd-e38b3ade72d004f688fd643051ec7b54",
       "fingerprint": "c4937028c0edfb5fa1ddbdb94bd2ce89ddfac297d3d22bb69211d224f87c9e62",
       "rule_id": "rpscan-wp-request-write-without-capability",
       "title": "Request data is written to options without a capability check",
@@ -1140,7 +1140,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480958676Z",
+      "first_seen_at": "2026-12-06T02:26:55.631924054Z",
       "metadata": {
         "cwe": "CWE-862",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:62",
@@ -1149,7 +1149,7 @@
       }
     },
     {
-      "id": "fnd-7f8c0eb6980e768c2091894511a8d740",
+      "id": "fnd-03c297d98009daf8787b812f252a81a5",
       "fingerprint": "288bc1305e87a7182d14628d465cf441d5f28d08b2c3420ac7fb509ddda41998",
       "rule_id": "rpscan-wp-request-write-without-capability",
       "title": "Request data is written to options without a capability check",
@@ -1167,7 +1167,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481000457Z",
+      "first_seen_at": "2026-12-06T02:26:55.631989936Z",
       "metadata": {
         "cwe": "CWE-862",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:77",
@@ -1176,7 +1176,7 @@
       }
     },
     {
-      "id": "fnd-2143144e3cace26b2d9bb2ebf9ca74b8",
+      "id": "fnd-b21f8174ad8a108ec3b72ab4f72733d8",
       "fingerprint": "c41d0b59fe5bfb61777ee7e7a5c23b0cc69c3e5214c35a6fb2653092c8d4e113",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1194,7 +1194,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478674286Z",
+      "first_seen_at": "2026-12-06T02:26:55.629254207Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/async-upload.php:175",
@@ -1203,7 +1203,7 @@
       }
     },
     {
-      "id": "fnd-6371df2aacd22243b5e8ea345f948a3f",
+      "id": "fnd-20ca71e54caf7341a17e08edafe8dcce",
       "fingerprint": "d468c3632517dfbc12de243c14d0ed40bb559307b4e021b3e495d7b49c67e526",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1221,7 +1221,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478709152Z",
+      "first_seen_at": "2026-12-06T02:26:55.629289132Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/ajax-actions.php:176",
@@ -1230,7 +1230,7 @@
       }
     },
     {
-      "id": "fnd-0caeadf92bb9d3cdc11c6788c8f09118",
+      "id": "fnd-6e6edaf7a7767b4e4713145bac4c37d8",
       "fingerprint": "f08dde855ed9df22efa76f27a560d5b19d7f7f6e77fbea9ac16014edd3009e53",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1248,7 +1248,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478745659Z",
+      "first_seen_at": "2026-12-06T02:26:55.629325963Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/ajax-actions.php:2479",
@@ -1257,7 +1257,7 @@
       }
     },
     {
-      "id": "fnd-1830ef9daf687fa0aea37b8c5b22e10a",
+      "id": "fnd-532125f301fe27e1c60151e97df8461e",
       "fingerprint": "8511968b5df6395b05683cf9788d0cae338442d62ef2120a3f4325ddd473cd06",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1275,7 +1275,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478783242Z",
+      "first_seen_at": "2026-12-06T02:26:55.629363513Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/ajax-actions.php:3999",
@@ -1284,7 +1284,7 @@
       }
     },
     {
-      "id": "fnd-3e9fe4cece97f073d840d873c000d813",
+      "id": "fnd-445eb0d03727eb211aaf7278b42cb65a",
       "fingerprint": "a039cc0a20856081fd2280b24d8e7e4f99e3a66c2a4c21f07d61924f65a7a36c",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1302,7 +1302,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478819223Z",
+      "first_seen_at": "2026-12-06T02:26:55.6294008Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:623",
@@ -1311,7 +1311,7 @@
       }
     },
     {
-      "id": "fnd-5f227560d512df726fad77865f39c09d",
+      "id": "fnd-961acbd214bcb71b0a94634b616f821a",
       "fingerprint": "5167876e74e964018a3b1535e7972164b9ea2d6af429a6c402cdf96886af7d96",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1329,7 +1329,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478854705Z",
+      "first_seen_at": "2026-12-06T02:26:55.629437266Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:656",
@@ -1338,7 +1338,7 @@
       }
     },
     {
-      "id": "fnd-3414d7f931dc0c8d11d78d1ca1e37006",
+      "id": "fnd-752e32131935fa6c37526b7b67f756ab",
       "fingerprint": "d51d87b8a4ea281e61efc7745e0414b55abdf88cdc0c909363fcbc04ccca65a7",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1356,7 +1356,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478890065Z",
+      "first_seen_at": "2026-12-06T02:26:55.629488531Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:658",
@@ -1365,7 +1365,7 @@
       }
     },
     {
-      "id": "fnd-89a798ca6adc56e6a1b29f6280ceed8c",
+      "id": "fnd-cb364a2c2de642526d58179083da4484",
       "fingerprint": "737d54c7f451cc0e4e8e616601ca2cf4fb5b004e7787c01973f360f374a6b68e",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1383,7 +1383,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478926382Z",
+      "first_seen_at": "2026-12-06T02:26:55.629544582Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:675",
@@ -1392,7 +1392,7 @@
       }
     },
     {
-      "id": "fnd-637f72c8babf25d75d6015853dc1553c",
+      "id": "fnd-fa806f61ce240752d432285c9b87748d",
       "fingerprint": "18f7716cad8cf6a597a9a736a1b4c483eb155faabdb8f0b6afd1603c92eb2951",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1410,7 +1410,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.478965506Z",
+      "first_seen_at": "2026-12-06T02:26:55.629582764Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:766",
@@ -1419,7 +1419,7 @@
       }
     },
     {
-      "id": "fnd-f4c2fd37750b4bbc998f80234cd4e4ef",
+      "id": "fnd-d8d28d2aff890ec490bde185854753d3",
       "fingerprint": "8a41b505db75d82ed1c92aa6f0d235261f2cb7619725e4a6fb771f94037f9634",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1437,7 +1437,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.479472389Z",
+      "first_seen_at": "2026-12-06T02:26:55.62966175Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/includes/plugin-install.php:866",
@@ -1446,7 +1446,7 @@
       }
     },
     {
-      "id": "fnd-3816d6e6a7d278db70e2f441c389fc6c",
+      "id": "fnd-801c430a6a535e73adbc28525bd6e11b",
       "fingerprint": "f008901bc42640d08de3a1e2fc9a7f595117c4dc88ff947f1be891863f200644",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1464,7 +1464,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.479650015Z",
+      "first_seen_at": "2026-12-06T02:26:55.62969862Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/install.php:460",
@@ -1473,7 +1473,7 @@
       }
     },
     {
-      "id": "fnd-4c877fc821af4a1b40f0860e81c91dc7",
+      "id": "fnd-538da9164229ea006bc1d2128d8d8897",
       "fingerprint": "5f0fb23d0a51e56f6004804f412070405ee209e93053dab5d9c4acee4fb117c0",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1491,7 +1491,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.479906381Z",
+      "first_seen_at": "2026-12-06T02:26:55.629730557Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/load-scripts.php:76",
@@ -1500,7 +1500,7 @@
       }
     },
     {
-      "id": "fnd-971ff9a8000d90e5eb2949a5233b556d",
+      "id": "fnd-f6bd3a112a51d9aa5713094b96ba6b7e",
       "fingerprint": "d97a6166744d5594ee118f4854735a8ccfc7be3b6c88da7979d3eb971e9caa5b",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1518,7 +1518,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480177035Z",
+      "first_seen_at": "2026-12-06T02:26:55.629764444Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/load-styles.php:101",
@@ -1527,7 +1527,7 @@
       }
     },
     {
-      "id": "fnd-a60997c17376de65ae3bd6ad6b94975b",
+      "id": "fnd-63a218af7f704ac9fd7ea0724f8a032d",
       "fingerprint": "78c725e177e01c090b6a44c02ca78bf2208c05b3d4d53db23b24ab7ff85fe759",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1545,7 +1545,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480213786Z",
+      "first_seen_at": "2026-12-06T02:26:55.629800218Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/network/sites.php:424",
@@ -1554,7 +1554,7 @@
       }
     },
     {
-      "id": "fnd-90935c27d710314e338a32bf1c9953fc",
+      "id": "fnd-2e6bba9403974375a135dca91070901f",
       "fingerprint": "6626892a8c97918e606cecdacdfb0e31bf83280d7ac332eeac3e98d450fd7c03",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1572,7 +1572,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480270418Z",
+      "first_seen_at": "2026-12-06T02:26:55.629834135Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/network/themes.php:96",
@@ -1581,7 +1581,7 @@
       }
     },
     {
-      "id": "fnd-aebd3be35442ef609654025a6cb3bef0",
+      "id": "fnd-dca73967eaf2d344600f44862dc56cb5",
       "fingerprint": "d49c683d61b1e0b2d5af184ebbc328c7bbf2822ee1b596ff16c628d94d53b9ad",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1599,7 +1599,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480341481Z",
+      "first_seen_at": "2026-12-06T02:26:55.629868188Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/network/themes.php:162",
@@ -1608,7 +1608,7 @@
       }
     },
     {
-      "id": "fnd-a2e9bc7af3cacf7e2daab31c9ead57fc",
+      "id": "fnd-2c9d0dd2108742a703f3998ec9b43c1d",
       "fingerprint": "e7a1f11986676012f76f59fce43b7222a511bb1a987de316f264e7bce76d65f3",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1626,7 +1626,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480410907Z",
+      "first_seen_at": "2026-12-06T02:26:55.629938078Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/plugins.php:171",
@@ -1635,7 +1635,7 @@
       }
     },
     {
-      "id": "fnd-8ab78c3ef537495a182e420cecf6f355",
+      "id": "fnd-5c33b6ba364e44d8bac8ba29967e5a77",
       "fingerprint": "f0f202c69cc899df65e25efa32e33198edaee82426d6767f68c2135c9f849502",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1653,7 +1653,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480443372Z",
+      "first_seen_at": "2026-12-06T02:26:55.629981122Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/setup-config.php:207",
@@ -1662,7 +1662,7 @@
       }
     },
     {
-      "id": "fnd-46f99b10d176c9c9e5b5006824a1fa29",
+      "id": "fnd-85f50a4825a97d9a4242ec3bc9f0076b",
       "fingerprint": "9a1aca9a97a0d5af38ed42bcc9654aad92fe13d086184b222f770d6c7ae44ca5",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1680,7 +1680,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480511458Z",
+      "first_seen_at": "2026-12-06T02:26:55.630048721Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/setup-config.php:444",
@@ -1689,7 +1689,7 @@
       }
     },
     {
-      "id": "fnd-33816d43a36bfc56f5336b973b5bafa7",
+      "id": "fnd-3ecf4f1bd4fc99ec500ea5e42ae15698",
       "fingerprint": "e2158950fc49e1bd0daf472188418e278176b73c6faf732279b5f4026632790f",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1707,7 +1707,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480544173Z",
+      "first_seen_at": "2026-12-06T02:26:55.63008257Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/setup-config.php:446",
@@ -1716,7 +1716,7 @@
       }
     },
     {
-      "id": "fnd-0d16d1fe40d024e2e4a5f6167f5e185c",
+      "id": "fnd-9b2637642ac399d44c8491eb858626c6",
       "fingerprint": "2f076e7aa0b6bd04aadd67456121b7f2544b5cd531219c88d722bcb32dd9be8d",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1734,7 +1734,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480577685Z",
+      "first_seen_at": "2026-12-06T02:26:55.630116946Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/setup-config.php:511",
@@ -1743,7 +1743,7 @@
       }
     },
     {
-      "id": "fnd-cebcfe33be317654b50b83f5b1bd475a",
+      "id": "fnd-e10fae5511146b57a66de81ef4d340ee",
       "fingerprint": "bf61cc9039cadfd6ec29c9b1795737d108b56c0043831bab17af3ee89650e91b",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1761,7 +1761,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480643164Z",
+      "first_seen_at": "2026-12-06T02:26:55.630183907Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/theme-editor.php:362",
@@ -1770,7 +1770,7 @@
       }
     },
     {
-      "id": "fnd-99405a6bec84d72365a1174918ec0187",
+      "id": "fnd-fe51ec23463e6db110569fa10667993e",
       "fingerprint": "1b0ed81d453464aad2328d2103185cf2ee71b1dd247b9c52e21e01691945d75b",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1788,7 +1788,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480675646Z",
+      "first_seen_at": "2026-12-06T02:26:55.630217659Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/update-core.php:1215",
@@ -1797,7 +1797,7 @@
       }
     },
     {
-      "id": "fnd-ec140d5286bec7cb0bb3761f434a5d86",
+      "id": "fnd-c0a4f247dc86249275a446275d0e7873",
       "fingerprint": "255f27affc4821a2e00ed66126f35e72039d284f7b849ea61bcec7fdc5a704cb",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1815,7 +1815,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.48070865Z",
+      "first_seen_at": "2026-12-06T02:26:55.630250954Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/update-core.php:1256",
@@ -1824,7 +1824,7 @@
       }
     },
     {
-      "id": "fnd-12e711965f43ac97ba982a1ea8640070",
+      "id": "fnd-1c55a635d673bd6b8652f91b9972a3f6",
       "fingerprint": "30cca1d97e5b9521c7429f8d9438c8c71d7286a1942ca45c68cd68e90f8873f4",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1842,7 +1842,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480805125Z",
+      "first_seen_at": "2026-12-06T02:26:55.630316417Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/widgets-form.php:281",
@@ -1851,7 +1851,7 @@
       }
     },
     {
-      "id": "fnd-c58db97531ecb9962daf7ae557cdd4e5",
+      "id": "fnd-f40e73fb42a073be4ec3c3c290ae2c9a",
       "fingerprint": "551ac28d9043b8b2a027943cdcbbd6a748a23ef1ee3ee95b1f0bace61f0d2061",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1869,7 +1869,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480839964Z",
+      "first_seen_at": "2026-12-06T02:26:55.630460589Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-admin/widgets-form.php:305",
@@ -1878,7 +1878,7 @@
       }
     },
     {
-      "id": "fnd-38c3e9b176af1ecaf113156400fd990d",
+      "id": "fnd-3453b738e0b2023ce1749e06d70da1ff",
       "fingerprint": "9a77120cb982407823fc53bf2dc4facf7c3d39e940d663f2040675de28cd07ba",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1896,7 +1896,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.480916214Z",
+      "first_seen_at": "2026-12-06T02:26:55.631870962Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:58",
@@ -1905,7 +1905,7 @@
       }
     },
     {
-      "id": "fnd-dec4ea516bf2e0574c115ed36908ddf5",
+      "id": "fnd-b48ffb0571d6aab8828baa307ff3f5e3",
       "fingerprint": "69c0d69a40fd07ac781bf1548ba76ea02327a11be3bbd474c8b4c8b180b67189",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1923,7 +1923,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481173459Z",
+      "first_seen_at": "2026-12-06T02:26:55.632223641Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-includes/blocks/legacy-widget.php:142",
@@ -1932,7 +1932,7 @@
       }
     },
     {
-      "id": "fnd-89b5c281667b90db18fbe8736f1f6fe8",
+      "id": "fnd-1e09ba58bc834d22873ae5f6db7635b3",
       "fingerprint": "f8bc25b46438051abd173d6c387ddd195d18ae653c73716e73552fd3c28a3d32",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1950,7 +1950,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481209149Z",
+      "first_seen_at": "2026-12-06T02:26:55.632260905Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-includes/functions.php:4224",
@@ -1959,7 +1959,7 @@
       }
     },
     {
-      "id": "fnd-764d45acd42f0662143feb8ab6a853b4",
+      "id": "fnd-33120be16df37aa9c8813c82a5d4cd8c",
       "fingerprint": "35e2043b9142f0054e656b98137bee42df69bf5993bfd5eb7fdc590083ae6b82",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -1977,7 +1977,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481275282Z",
+      "first_seen_at": "2026-12-06T02:26:55.632328036Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-includes/rest-api/class-wp-rest-server.php:565",
@@ -1986,7 +1986,7 @@
       }
     },
     {
-      "id": "fnd-204c0a19d24419abc09019f30fd31489",
+      "id": "fnd-9de508d76837aa7caaf1da88ef03d0da",
       "fingerprint": "487e8d94b279276366c5d44c32d57db10cfc7f4153af7c4c9aeddb6c3a716880",
       "rule_id": "rpscan-php-tainted-input-to-output",
       "title": "User-controlled input may reach an output sink (XSS candidate)",
@@ -2004,7 +2004,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.481315967Z",
+      "first_seen_at": "2026-12-06T02:26:55.632369762Z",
       "metadata": {
         "cwe": "CWE-79",
         "location": "wp-links-opml.php:86",
@@ -2013,7 +2013,7 @@
       }
     },
     {
-      "id": "fnd-2757137abb3e84bbf6c96a2bce46cf1e",
+      "id": "fnd-6715ddd11afe95b9adc34708a236592b",
       "fingerprint": "17c3f754fcb5807dc24b980ca79efa70b091c3bb1ce80847d8c7749d62f8de5e",
       "rule_id": "rpscan-php-tainted-input-to-unserialize",
       "title": "User-controlled input may reach unserialize()",
@@ -2031,7 +2031,7 @@
       "limitations": [
         "static rule match only; runtime exploitability and sink context were not validated"
       ],
-      "first_seen_at": "2026-12-05T21:25:34.48113106Z",
+      "first_seen_at": "2026-12-06T02:26:55.632179161Z",
       "metadata": {
         "cwe": "CWE-502",
         "location": "wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:94",
@@ -2045,7 +2045,7 @@
     "provider": "openai-compatible",
     "model": "deepseek-flash",
     "mode": "assisted",
-    "generated_at": "2026-12-05T21:32:22.925406934Z",
+    "generated_at": "2026-12-06T02:27:56.563825806Z",
     "requests": 4,
     "data_shared": [
       "scan metadata (target kind, mode, status, counts)",
@@ -2056,678 +2056,481 @@
       "AI text is advisory and machine-generated; it does not change finding status, severity or confidence.",
       "Only the listed data was sent to the configured provider; no full repository or site dump is transmitted.",
       "Static-analysis code excerpts were withheld (send_source_code=false).",
-      "Annotated 40 of 44 findings within the request budget (4 request(s)); remaining findings keep their scanner-only description."
+      "Annotated 30 of 44 findings within the request budget (4 request(s)); remaining findings keep their scanner-only description."
     ],
     "findings": [
       {
-        "finding_id": "fnd-510dd30bafc545ed4ddf6e442e1183ad",
-        "explanation": "Static analysis traced a path from request-derived input to an OS command function in the rpscan-lab-vuln plugin (line 89). The scanner withheld the source excerpt, so it is unverified whether the value is escaped, allowlisted, or actually reaches the sink. Third-party plugin code is the most plausible real risk in this finding set, because plugins do not inherit WordPress core's long-audited hardening. Treat this as a review candidate, not a demonstrated command injection.",
-        "impact": "If the flow is real and reachable, an attacker could run arbitrary commands as the web-server user, leading to full site compromise, credential and data theft, and pivot into the host.",
+        "finding_id": "fnd-06ae630fc63f84683d771da534d36ecb",
+        "explanation": "Static analysis flagged line 89 of the rpscan-lab-vuln plugin, where request-derived data may flow into an OS command execution function. The rule is a data-flow heuristic: it does not prove the input is attacker-reachable, unauthenticated, or lacking sanitisation. The plugin is named as a deliberately vulnerable lab fixture, which raises the likelihood the pattern is intentional. Source was withheld from this report, so the review must be done against the file directly.",
+        "impact": "If the flow is real and reachable by a low-privileged user, arbitrary command execution on the host could follow, leading to full site and server compromise.",
         "suggested_next_steps": [
-          "Open the plugin file at line 89 and trace the input back to its request source.",
-          "Check whether escapeshellarg/escapeshellcmd or a strict allowlist is applied before the call.",
-          "Confirm reachability and required capability level in a staging copy before escalating."
+          "Open rpscan-lab-vuln.php around line 89 and trace the variable back to its request source",
+          "Check for capability checks, nonce verification and any escaping applied before the sink",
+          "Determine whether this plugin is a test fixture that should be removed from production"
         ],
         "remediation": [
-          "Prefer PHP-native APIs over shell calls; use WP_Filesystem where file operations are needed.",
-          "If a shell call is unavoidable, escape every argument individually and never build a shell string from user input.",
-          "Deactivate and remove the lab plugin outside isolated test environments."
+          "Replace shell invocation with an internal PHP API where possible",
+          "Use escapeshellarg()/escapeshellcmd() with a strict allowlist if a command is unavoidable",
+          "Remove or disable the lab plugin on any non-testing installation"
         ],
         "priority": "high",
-        "confidence_note": "Scanner rates medium confidence; the withheld excerpt means no human has yet verified sanitisation or data flow."
+        "confidence_note": "Medium confidence data-flow hit; reachability, authentication requirements and sanitisation are unverified and source was not included."
       },
       {
-        "finding_id": "fnd-25aa8edf2298e74c48cbea297387dac3",
-        "explanation": "A taint path from user-controlled input to a SQL query sink was matched in the rpscan-lab-vuln plugin at line 53. The source excerpt was withheld, so it is unclear whether the query is prepared, whether values are passed through $wpdb->prepare, or whether the dynamic part is an identifier that prepare cannot cover. Plugin code is the most likely place for a genuine defect here. This is a candidate requiring manual data-flow review.",
-        "impact": "A confirmed SQL injection in a plugin could expose or alter all database contents, including user hashes, session tokens and stored content, and may allow further site takeover.",
+        "finding_id": "fnd-3cb08a8128ecf7e9c415194c05910566",
+        "explanation": "Line 296 of wp-admin/admin.php matched the tainted-input-to-file-path rule. This is WordPress core, which is heavily reviewed; such matches frequently reflect admin-only include logic guarded by capability checks and nonces rather than a genuine traversal flaw. The finding is a candidate and requires manual confirmation of canonicalisation and base-directory checks.",
+        "impact": "A real traversal issue here would require an authenticated administrator in most configurations, so practical impact is limited unless a lower-privileged path exists.",
         "suggested_next_steps": [
-          "Review the query construction at line 53 and identify which segments are user-controlled.",
-          "Check for $wpdb->prepare usage and whether dynamic table or column names are allowlisted.",
-          "Trace the handler's capability and nonce checks to judge reachability."
+          "Review the include/require logic near line 296 and confirm how the path is constructed",
+          "Verify capability and nonce checks gate the request",
+          "Confirm the core version against current upstream to rule out a known patched issue"
         ],
         "remediation": [
-          "Parameterise all values with $wpdb->prepare and placeholders.",
-          "Allowlist dynamic identifiers (table/column/order) against a fixed whitelist rather than interpolating them.",
-          "Retire the lab plugin from production and keep a patched version only in test scope."
+          "Use an explicit allowlist of permitted admin page slugs",
+          "Apply realpath() plus a base-directory prefix comparison before inclusion"
+        ],
+        "priority": "low",
+        "confidence_note": "Core file, medium-confidence heuristic; likely guarded by admin capability checks. Source not provided for verification."
+      },
+      {
+        "finding_id": "fnd-d8d96ef8463c8b9ae7fde45df115ec16",
+        "explanation": "Line 298 of wp-admin/admin.php produced the same rule match as the preceding entry, two lines apart. This pattern usually indicates a single code block assigning or including a path variable, meaning the two hits are probably one underlying flow rather than two independent weaknesses. Treat them as a single review item and confirm whether the value is constrained to known admin page names.",
+        "impact": "Same as the related hit: meaningful only if an authenticated user can supply an unconstrained path, which is uncommon in core admin routing.",
+        "suggested_next_steps": [
+          "Review lines 296-298 together as one code path",
+          "Confirm the value is restricted to a fixed set of page identifiers",
+          "Cross-check against the current WordPress core release"
+        ],
+        "remediation": [
+          "Validate the page parameter against a hardcoded allowlist",
+          "Reject values that fail realpath() prefix checks against the expected base directory"
+        ],
+        "priority": "low",
+        "confidence_note": "Duplicate-scope heuristic hit in core; grouped with the adjacent finding. Not verified against source."
+      },
+      {
+        "finding_id": "fnd-b768408abc9ed63da800c51fc3c9346d",
+        "explanation": "wp-admin/plugin-editor.php line 176 flagged a possible path sink. This file is the core plugin file editor, which intentionally reads and writes files by name. Upstream guards it with the edit_plugins capability, a nonce, and checks that the target resolves inside the plugins directory. The heuristic does not model those guards, so this is very likely expected behaviour rather than a defect.",
+        "impact": "Exploitation would require administrator-level access and the file editing capability, which already implies extensive control over the site.",
+        "suggested_next_steps": [
+          "Confirm the file parameter is resolved with realpath() and prefixed against WP_PLUGIN_DIR",
+          "Verify the capability and nonce checks are present and unmodified",
+          "Compare the file against the matching core release to detect local modification"
+        ],
+        "remediation": [
+          "Keep the plugin editor disabled via DISALLOW_FILE_EDIT in production",
+          "Ensure any file path is canonicalised and prefix-checked before read or write"
+        ],
+        "priority": "low",
+        "confidence_note": "Core editor file with known upstream guards; heuristic likely does not account for them. Source not supplied."
+      },
+      {
+        "finding_id": "fnd-58db59c93d243604ee64a4eb08d31b9b",
+        "explanation": "wp-admin/theme-editor.php line 166 matched the same path-sink rule. As with the plugin editor, this is core functionality that deliberately operates on theme files selected by the request, protected by the edit_themes capability and nonce checks. The match is best read as an artefact of static analysis on legitimate file-editing code rather than a traversal candidate.",
+        "impact": "Any real issue would sit behind administrator privileges and theme-editing rights, which already permit arbitrary code changes to the site.",
+        "suggested_next_steps": [
+          "Check that the theme file path is canonicalised and constrained to the themes directory",
+          "Verify capability and nonce enforcement is intact",
+          "Diff against the corresponding core version"
+        ],
+        "remediation": [
+          "Set DISALLOW_FILE_EDIT to disable the theme editor in production",
+          "Enforce realpath() plus directory-prefix validation on all file operations"
+        ],
+        "priority": "low",
+        "confidence_note": "Core theme editor; medium-confidence heuristic hit, guards unverified. Source withheld from the report."
+      },
+      {
+        "finding_id": "fnd-d5a527a81086031e048099b6d499d8ba",
+        "explanation": "wp-admin/update.php line 101 matched the path-sink rule. This script dispatches upgrade actions and includes files based on the requested action, typically restricted to users with update_core and related capabilities. Static taint analysis cannot see the capability gate or the fixed action set, so the hit needs manual confirmation before any severity is assigned.",
+        "impact": "Realistic impact is limited: an attacker able to reach this path usually already holds administrative update privileges.",
+        "suggested_next_steps": [
+          "Inspect how the action parameter maps to included files around line 101",
+          "Confirm the action is restricted to a fixed list",
+          "Verify capability checks precede the include"
+        ],
+        "remediation": [
+          "Use an explicit switch or allowlist mapping actions to known files",
+          "Never build include paths directly from request data"
+        ],
+        "priority": "low",
+        "confidence_note": "Core upgrade script; medium-confidence heuristic. Reachability and gating not verified, source not included."
+      },
+      {
+        "finding_id": "fnd-890613c5e9f1500acbf21a2a21ee8f57",
+        "explanation": "A second match in the rpscan-lab-vuln plugin, this time at line 83, six lines before the command-execution candidate. Two sinks in the same short block suggest a single handler that takes request input and uses it for both file access and command building. Because the plugin appears to be a deliberately vulnerable lab fixture, the pattern is plausibly intentional test code that should not be deployed.",
+        "impact": "Unconstrained file access could allow reading or including arbitrary files on the server, potentially exposing credentials or enabling code execution.",
+        "suggested_next_steps": [
+          "Review the handler spanning lines 83-89 to understand the shared input source",
+          "Check for basename(), realpath() or allowlist checks before file operations",
+          "Confirm whether the plugin is installed outside a test environment"
+        ],
+        "remediation": [
+          "Constrain file paths to a fixed allowlist of permitted filenames",
+          "Canonicalise with realpath() and verify the result stays within the plugin directory",
+          "Uninstall the lab plugin from production sites"
         ],
         "priority": "high",
-        "confidence_note": "Medium confidence, static match only; parameterisation and reachability are unverified because the excerpt was withheld."
+        "confidence_note": "Medium-confidence heuristic in a plugin explicitly labelled as a vulnerable lab; source not available for confirmation."
       },
       {
-        "finding_id": "fnd-72c656d7bdff0d89c4afb8e518928864",
-        "explanation": "User-controlled input may reach a filesystem path sink in the rpscan-lab-vuln plugin at line 83, matching the path traversal / local file inclusion rule. Whether this is exploitable depends on canonicalisation, an extension or path allowlist, and a base-directory prefix check that the withheld excerpt cannot confirm. Plugin code again carries the highest residual risk in this set. Treat as a candidate for manual review only.",
-        "impact": "If exploitable, an attacker could read arbitrary files on the host, including wp-config.php with database credentials, or include attacker-influenced PHP and execute code.",
+        "finding_id": "fnd-e5871050249440c6b935631c334a2ad7",
+        "explanation": "wp-includes/ms-files.php line 99 matched the path-sink rule. This legacy multisite file-serving script builds paths from request data to stream uploaded files. It is core code with historic hardening, and the heuristic does not account for the normalisation applied. In modern WordPress the file is often unused or deprecated, which further reduces practical relevance.",
+        "impact": "A genuine traversal flaw could expose uploaded files outside the intended blog directory, but multisite-specific preconditions and core hardening limit realistic exposure.",
         "suggested_next_steps": [
-          "Inspect line 83 and the surrounding function to see how the path is assembled from request data.",
-          "Verify realpath() canonicalisation plus a strict prefix check against an allowed base directory.",
-          "Test with traversal sequences only in an isolated local copy, not on a live site."
+          "Review how the requested path is normalised before the read at line 99",
+          "Confirm whether ms-files.php is still active in this installation",
+          "Compare against the current core release for known fixes"
         ],
         "remediation": [
-          "Resolve paths with realpath() and reject anything outside the intended base directory.",
-          "Map user input to a fixed allowlist of permitted filenames instead of accepting raw paths.",
-          "Remove the lab plugin from any environment that is not an isolated test bed."
+          "Apply basename() and realpath() prefix checks on the resolved path",
+          "Remove or disable the legacy script if multisite file serving is not required"
+        ],
+        "priority": "low",
+        "confidence_note": "Legacy core file, medium-confidence heuristic; often inactive on modern installs. Source not provided."
+      },
+      {
+        "finding_id": "fnd-82f6c68fdbe2dd84f66c00f40438b528",
+        "explanation": "wp-admin/setup-config.php line 338 matched the SQL-sink rule. This script runs only during initial installation, before a site is configured, and normally refuses to run once wp-config.php exists. Values written at that stage come from the installer form and are commonly escaped before use. The combination of a one-time, pre-authentication workflow and existing escaping makes this a low-value candidate.",
+        "impact": "Practical impact is minimal because the installer is unavailable on a configured site; if reachable, it typically implies the site was never set up or was misconfigured.",
+        "suggested_next_steps": [
+          "Confirm the installer is blocked once wp-config.php is present",
+          "Review how the value reaching line 338 is escaped or quoted",
+          "Verify the file matches the current core version"
+        ],
+        "remediation": [
+          "Ensure wp-config.php exists and the installer is inaccessible in production",
+          "Use prepared statements or strict validation for any installer-supplied value"
+        ],
+        "priority": "low",
+        "confidence_note": "Installer-only context with existing escaping; medium-confidence heuristic. Source withheld, so flow unverified."
+      },
+      {
+        "finding_id": "fnd-c29ebb34981882a5d646ad7fc1a348ba",
+        "explanation": "The lab plugin matched the SQL-sink rule at line 53, in the same handler region as the file and command candidates. Query construction likely interpolates request data, which the rule treats as a candidate for injection. Since the plugin is identified as a deliberately vulnerable lab fixture, this is plausibly intentional. Manual review of quoting, casting and identifier validation is required before any conclusion.",
+        "impact": "If request data reaches the query unescaped, an attacker could read or modify database contents, including user credentials and option values.",
+        "suggested_next_steps": [
+          "Trace the variable at line 53 back to its request source",
+          "Check whether $wpdb->prepare() or casting is applied",
+          "Confirm the plugin is not deployed on production sites"
+        ],
+        "remediation": [
+          "Use $wpdb->prepare() with placeholders for all values",
+          "Validate dynamic table or column names against a fixed allowlist",
+          "Remove the lab plugin from any live installation"
         ],
         "priority": "high",
-        "confidence_note": "Medium confidence from static analysis alone; no evidence the sink is reachable with unvalidated input."
+        "confidence_note": "Medium-confidence data-flow hit in a plugin named as a vulnerable lab; parameterisation and reachability unverified, source not included."
       },
       {
-        "finding_id": "fnd-c53cba21b29918dcf76e1cc09cec613c",
-        "explanation": "The rule matched a possible flow from request input to a filesystem path sink in wp-admin/admin.php at line 296. This is WordPress core, which normally gates admin includes behind capability and nonce checks and constrains paths through core helper functions, so a false positive is plausible. The excerpt was withheld, so neither sanitisation nor reachability can be confirmed from this report alone.",
-        "impact": "If the flow were real and reachable by a low-privileged user, it could permit reading or including files outside the intended directory. Core's capability gating makes practical impact unlikely.",
+        "finding_id": "fnd-e38b3ade72d004f688fd643051ec7b54",
+        "explanation": "Static analysis matched request data being written to WordPress options at rpscan-lab-vuln.php:62 without a visible current_user_can() gate. This is an authorization-control candidate, not proof of an exploitable bypass; the caller, nonce handling, and reachability still need manual review. The source excerpt was withheld.",
+        "impact": "If reachable by low-privilege users without a capability or nonce check, request data could alter plugin options. Actual impact depends on the option and who can invoke the function.",
         "suggested_next_steps": [
-          "Diff the file against a pristine WordPress release of the same version to rule out local modification.",
-          "Confirm the capability and nonce checks that guard the include path.",
-          "If unmodified core, record as a scanner false positive and suppress the rule for core paths."
+          "Review the matched function and its callers for capability and nonce enforcement.",
+          "Test with a low-privilege authenticated user in a staging copy."
         ],
         "remediation": [
-          "Keep WordPress core updated so any upstream path-handling fix is applied.",
-          "Re-run the audit with file-integrity enabled so modified core files are distinguishable from stock ones.",
-          "Tune the rule to skip known-safe core include patterns."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium confidence match on core code with established guards; likely benign unless the file is locally modified."
-      },
-      {
-        "finding_id": "fnd-9c70a846c14350c02c74a9174873e768",
-        "explanation": "A second path sink candidate was matched two lines later in wp-admin/admin.php (line 298), almost certainly part of the same include or require construct as the previous finding. Core admin bootstrap code routinely builds paths from script filenames under tight capability control. With the excerpt withheld, the match cannot be distinguished from normal core behaviour, and duplicate reporting across adjacent lines is common in tainted-path rules.",
-        "impact": "Any realistic impact is bounded by core's capability checks; an authenticated administrator already holds the privileges such a flow would require. Practical risk is minimal.",
-        "suggested_next_steps": [
-          "Review lines 296-298 together as a single construct rather than as separate issues.",
-          "Compare the file against an unmodified core copy of the same version.",
-          "Consolidate with the adjacent finding to avoid duplicate triage effort."
-        ],
-        "remediation": [
-          "Update WordPress core to the current release to inherit upstream path handling.",
-          "Enable file-integrity scanning so modified core files surface clearly.",
-          "Suppress or downgrade this rule pattern for stock core admin files."
-        ],
-        "priority": "low",
-        "confidence_note": "Same construct as the preceding finding; medium-confidence static match with no evidence of user control at the sink."
-      },
-      {
-        "finding_id": "fnd-120f3ce9eebcb0db3ab68956040e974c",
-        "explanation": "The rule matched a possible tainted path in wp-admin/plugin-editor.php at line 176. This file is core and already requires the edit_plugins capability plus nonce verification, and in modern WordPress the built-in editor is often disabled entirely. The withheld excerpt prevents confirming whether the path is constrained by core's plugin-file validation helpers. A false positive from normal editor path handling is the most probable reading.",
-        "impact": "Only users who can already edit plugin PHP would reach this code, and such users can execute arbitrary code by design, so any incremental impact is negligible.",
-        "suggested_next_steps": [
-          "Confirm the capability and nonce checks preceding line 176.",
-          "Verify whether DISALLOW_FILE_EDIT is set, which removes this code path in practice.",
-          "Compare the file against a stock core copy of the same version."
-        ],
-        "remediation": [
-          "Define DISALLOW_FILE_EDIT in wp-config.php to remove the built-in editors from production.",
-          "Keep core patched and restrict administrator accounts to trusted operators.",
-          "Record as reviewed and suppress the rule for core editor files."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium confidence static match on a core file with strong existing access controls; impact is likely informational."
-      },
-      {
-        "finding_id": "fnd-75b49a0c73efcecea65a85946e58c90f",
-        "explanation": "Path-sink match in wp-admin/theme-editor.php at line 166, the theme counterpart to the plugin editor. Access requires the edit_themes capability and a valid nonce, and the user must already be able to write PHP to the site. The withheld excerpt means path canonicalisation by core helpers cannot be verified here, but this pattern is typical of normal editor file resolution rather than an unguarded traversal.",
-        "impact": "Reachable only by users who can already modify theme code and therefore already run arbitrary PHP; residual impact beyond existing privileges is negligible.",
-        "suggested_next_steps": [
-          "Verify the capability and nonce checks around line 166.",
-          "Check whether DISALLOW_FILE_EDIT is defined in this installation.",
-          "Diff the file against pristine core to exclude local modification."
-        ],
-        "remediation": [
-          "Set DISALLOW_FILE_EDIT in production configuration.",
-          "Apply core updates promptly and limit administrator accounts.",
-          "Mark as reviewed and suppress the rule for core theme editor paths."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence static match; existing capability gating makes exploitation unlikely and the excerpt was withheld."
-      },
-      {
-        "finding_id": "fnd-60f37d3243b3605445ee884459b4ad21",
-        "explanation": "Path-sink match in wp-admin/update.php at line 101. Core update routines resolve files from a controlled update package and are gated behind the update_core capability and nonces, so request-derived values here are typically constrained to a known action list. The withheld excerpt prevents confirming that, but this is a classic false-positive location for tainted-path rules.",
-        "impact": "Requires core-update privileges, which already imply extensive control of the installation; incremental risk from a path traversal here is very limited.",
-        "suggested_next_steps": [
-          "Review line 101 and confirm the value is mapped to a fixed action allowlist.",
-          "Confirm nonce and capability checks guard the request.",
-          "Compare against a stock core copy to rule out modification."
-        ],
-        "remediation": [
-          "Keep core updated and restrict update privileges to trusted roles.",
-          "Enable file-integrity checking to detect modified core files.",
-          "Tune the rule to skip core update handler paths."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence match on privileged core update code; no indication the path is attacker-influenced."
-      },
-      {
-        "finding_id": "fnd-1551067d2a88d2119d2ed934fd59f3ad",
-        "explanation": "Path-sink match in wp-includes/ms-files.php at line 99, part of the legacy multisite file-serving handler. This file resolves upload paths for multisite blogs and normally derives them from blog switching and upload constants rather than raw request input. The withheld excerpt prevents verification, but the pattern is consistent with expected core behaviour for serving media in a multisite network.",
-        "impact": "If genuinely unguarded, an attacker might read files outside a blog's upload directory; in practice the handler is constrained by multisite configuration and blog context.",
-        "suggested_next_steps": [
-          "Check whether this installation is multisite; the file is largely irrelevant on single-site installs.",
-          "Review line 99 to confirm the path derives from blog ID and upload constants.",
-          "Diff against pristine core to exclude a local modification."
-        ],
-        "remediation": [
-          "Keep core updated; legacy multisite handlers receive hardening in newer releases.",
-          "Restrict uploads and serve media through a properly configured web server rule set.",
-          "Record as reviewed and suppress for stock core."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence static match on a legacy multisite handler; scope and relevance depend on this being a multisite install."
-      },
-      {
-        "finding_id": "fnd-3bdc9aa2e798f0ac3af8cf42abccc477",
-        "explanation": "SQL-sink match in wp-admin/setup-config.php at line 338, part of the installation wizard that writes wp-config.php. This code only runs when no configuration file exists, and the values involved are database credentials supplied by the person performing the install. The withheld excerpt means query construction cannot be inspected, but core installation code typically validates and escapes these values.",
-        "impact": "Exploitation would require the site to be uninstalled with the setup wizard publicly reachable, and would primarily affect a database the installer is already configuring.",
-        "suggested_next_steps": [
-          "Confirm whether wp-config.php exists, which disables this flow entirely.",
-          "Review line 338 to see whether values pass through escaping or prepared statements.",
-          "Verify the setup wizard is not reachable on the production host."
-        ],
-        "remediation": [
-          "Ensure wp-config.php exists and is not writable on production hosts.",
-          "Block or remove the setup wizard from deployed environments at the web-server level.",
-          "Keep core current so installation-time escaping fixes are applied."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence match in install-only code that is inactive once a configuration file exists."
-      },
-      {
-        "finding_id": "fnd-9d803c8b7026abda8729a64df5ba85ae",
-        "explanation": "Static rule matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:62: request data is written to WordPress options in a function with no current_user_can() gate in the matched path. This is a candidate only. Reachability, hook registration, nonce checks, and whether the write is actually privileged remain unverified. The evidence excerpt was withheld, so manual source review is required before treating this as an authorization issue.",
-        "impact": "If reachable by a low-privileged user without a nonce or capability check, option writes could alter plugin behavior or stored settings. Not confirmed.",
-        "suggested_next_steps": [
-          "Review the matched function and all callers/hooks",
-          "Confirm capability and nonce checks on the request path",
-          "If authorized, test with low-privileged roles"
-        ],
-        "remediation": [
-          "Gate option writes with current_user_can() using an appropriate capability",
-          "Verify and validate a nonce before processing the request",
-          "Sanitize request data before storage"
+          "Add an appropriate current_user_can() check before writing options.",
+          "Verify a valid nonce and sanitize the request data before storage."
         ],
         "priority": "high",
-        "confidence_note": "Medium confidence per scanner; static match only, source excerpt withheld."
+        "confidence_note": "Static match only; source excerpt withheld, so capability enforcement and reachability are unverified."
       },
       {
-        "finding_id": "fnd-7f8c0eb6980e768c2091894511a8d740",
-        "explanation": "Static rule matched at wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:77: request data is written to WordPress options in a function with no current_user_can() gate in the matched path. This is a candidate only. Reachability, hook registration, nonce checks, and whether the write is actually privileged remain unverified. The evidence excerpt was withheld, so manual source review is required before treating this as an authorization issue.",
-        "impact": "If reachable by a low-privileged user without a nonce or capability check, option writes could alter plugin behavior or stored settings. Not confirmed.",
+        "finding_id": "fnd-03c297d98009daf8787b812f252a81a5",
+        "explanation": "Static analysis matched request data being written to WordPress options at rpscan-lab-vuln.php:77 without a visible current_user_can() gate. This is an authorization-control candidate, not proof of an exploitable bypass; the caller, nonce handling, and reachability still need manual review. The source excerpt was withheld.",
+        "impact": "If reachable by low-privilege users without a capability or nonce check, request data could alter plugin options. Actual impact depends on the option and who can invoke the function.",
         "suggested_next_steps": [
-          "Review the matched function and all callers/hooks",
-          "Confirm capability and nonce checks on the request path",
-          "If authorized, test with low-privileged roles"
+          "Review the matched function and its callers for capability and nonce enforcement.",
+          "Test with a low-privilege authenticated user in a staging copy."
         ],
         "remediation": [
-          "Gate option writes with current_user_can() using an appropriate capability",
-          "Verify and validate a nonce before processing the request",
-          "Sanitize request data before storage"
+          "Add an appropriate current_user_can() check before writing options.",
+          "Verify a valid nonce and sanitize the request data before storage."
         ],
         "priority": "high",
-        "confidence_note": "Medium confidence per scanner; static match only, source excerpt withheld."
+        "confidence_note": "Static match only; source excerpt withheld, so capability enforcement and reachability are unverified."
       },
       {
-        "finding_id": "fnd-2143144e3cace26b2d9bb2ebf9ca74b8",
-        "explanation": "Static rule matched at wp-admin/async-upload.php:175: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-b21f8174ad8a108ec3b72ab4f72733d8",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/async-upload.php:175. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-6371df2aacd22243b5e8ea345f948a3f",
-        "explanation": "Static rule matched at wp-admin/includes/ajax-actions.php:176: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-20ca71e54caf7341a17e08edafe8dcce",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/ajax-actions.php:176. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-0caeadf92bb9d3cdc11c6788c8f09118",
-        "explanation": "Static rule matched at wp-admin/includes/ajax-actions.php:2479: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-6e6edaf7a7767b4e4713145bac4c37d8",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/ajax-actions.php:2479. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-1830ef9daf687fa0aea37b8c5b22e10a",
-        "explanation": "Static rule matched at wp-admin/includes/ajax-actions.php:3999: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-532125f301fe27e1c60151e97df8461e",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/ajax-actions.php:3999. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-3e9fe4cece97f073d840d873c000d813",
-        "explanation": "Static rule matched at wp-admin/includes/plugin-install.php:623: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-445eb0d03727eb211aaf7278b42cb65a",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/plugin-install.php:623. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-5f227560d512df726fad77865f39c09d",
-        "explanation": "Static rule matched at wp-admin/includes/plugin-install.php:656: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-961acbd214bcb71b0a94634b616f821a",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/plugin-install.php:656. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-3414d7f931dc0c8d11d78d1ca1e37006",
-        "explanation": "Static rule matched at wp-admin/includes/plugin-install.php:658: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-752e32131935fa6c37526b7b67f756ab",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/plugin-install.php:658. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-89a798ca6adc56e6a1b29f6280ceed8c",
-        "explanation": "Static rule matched at wp-admin/includes/plugin-install.php:675: user-controlled input may reach an output sink. This is an XSS candidate, not proof of exploitable XSS. The output context, upstream sanitization, and whether the path is reachable with meaningful privileges are unverified. The evidence excerpt was withheld, so manual review of the exact sink and data flow is required.",
-        "impact": "If data reaches an unescaped HTML, attribute, or script context, user-controlled content could execute in a browser. Candidate only.",
+        "finding_id": "fnd-cb364a2c2de642526d58179083da4484",
+        "explanation": "Static taint analysis matched user-controlled input potentially reaching an output sink at wp-admin/includes/plugin-install.php:675. This is an XSS candidate only; the source excerpt was withheld, so the exact sink, output context, and escaping or sanitization are unverified. Manual review is required before treating it as a vulnerability.",
+        "impact": "If the sink renders unescaped data to other users, it could enable script injection in an authenticated context. Real impact depends on reachability and output context.",
         "suggested_next_steps": [
-          "Inspect the sink context and upstream sanitization",
-          "Confirm the input path is reachable and note required privileges",
-          "Verify context-appropriate escaping at output"
+          "Inspect the matched line and surrounding output context for escaping or sanitization.",
+          "Confirm whether the tainted value is reachable by a relevant role."
         ],
         "remediation": [
-          "Escape at output using the correct context-specific WordPress function",
-          "Sanitize input early where appropriate",
-          "Avoid echoing raw request data"
+          "Use context-appropriate escaping at the output sink.",
+          "Sanitize input early and validate the value before use."
         ],
         "priority": "medium",
-        "confidence_note": "Medium confidence per scanner; static taint match only, source withheld."
+        "confidence_note": "Static taint match only; source excerpt withheld, so sink context and escaping are unverified."
       },
       {
-        "finding_id": "fnd-637f72c8babf25d75d6015853dc1553c",
-        "explanation": "Static taint rule flagged wp-admin/includes/plugin-install.php:766, where a value derived from user-controlled input may be written to an output sink while rendering plugin-install search/browse results. No source excerpt was included in this report (send_source_code=false), so the surrounding escaping and sanitisation calls cannot be assessed here. This is a pattern match only; WordPress core is heavily reviewed and most such hits resolve to already-escaped output. Treat as a review item, not an exploitable XSS finding.",
-        "impact": "If a genuinely unescaped value is echoed in this admin screen, a crafted request could render script in an administrator's browser during plugin browsing. Practical impact is bounded by the admin-only context and any existing escaping or capability checks.",
+        "finding_id": "fnd-fa806f61ce240752d432285c9b87748d",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/includes/plugin-install.php at line 766. This is an XSS candidate only; the evidence excerpt was withheld, so the source, sink, and escaping context were not reviewed. The file is core admin plugin-install UI, likely reachable by privileged users. Manual source review is required before any conclusion.",
+        "impact": "If the path is reachable and unescaped, script could execute in an admin browser session; however, this is unconfirmed and may be mitigated by core escaping or capability checks.",
         "suggested_next_steps": [
-          "Re-run the audit with source excerpts enabled, or open plugin-install.php around line 766 and inspect the sink and its escaping calls.",
-          "Confirm whether the tainted value passes through esc_html/esc_attr/esc_url/wp_kses_post or an equivalent before output.",
-          "Verify the file matches the official WordPress release (file-integrity stage was skipped in this scan)."
+          "Review line 766 and trace the variable back to its input source.",
+          "Confirm the output context and whether escaping or sanitization is applied.",
+          "Test the affected admin screen in staging only if source review indicates risk."
         ],
         "remediation": [
-          "Add context-appropriate escaping at the output point if any path is unescaped.",
-          "Where possible, sanitise earlier at input handling so downstream reuse is safe.",
-          "If the file diverges from upstream core, restore it from an official distribution and re-scan."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence static taint match; no code excerpt supplied, so exploitability is unverified. Requires manual context review before any conclusion."
-      },
-      {
-        "finding_id": "fnd-f4c2fd37750b4bbc998f80234cd4e4ef",
-        "explanation": "Taint rule matched wp-admin/includes/plugin-install.php:866, a second sink in the same plugin-install rendering path. As above, no source excerpt was provided, so whether the value reaching this line is escaped, sanitised or strictly validated is unknown. Two hits in one file often share a single unescaped variable or a single already-safe helper; reviewing them together is more efficient than treating them separately. Candidate for manual confirmation only.",
-        "impact": "Potential script execution in an administrator's session on the plugin-install screen if the output truly lacks escaping. Admin-only exposure limits realistic risk; no evidence of exploitability is present.",
-        "suggested_next_steps": [
-          "Inspect plugin-install.php around line 866 together with line 766 to see whether both share one tainted variable.",
-          "Check the output context (HTML body, attribute, URL or JS) and confirm a matching escaping function is applied.",
-          "Compare the file against the official WordPress package to rule out local modification."
-        ],
-        "remediation": [
-          "Apply the escaping function appropriate to the sink's context.",
-          "Consolidate escaping at a single point if the same value feeds multiple sinks.",
-          "Re-scan after the fix to confirm the taint path no longer reaches an unescaped sink."
-        ],
-        "priority": "low",
-        "confidence_note": "Static-analysis candidate with withheld evidence; medium confidence per scanner. Not confirmed; needs source-level review of this specific line."
-      },
-      {
-        "finding_id": "fnd-3816d6e6a7d278db70e2f441c389fc6c",
-        "explanation": "Rule matched wp-admin/install.php:460, inside the WordPress installation wizard. The installer reflects configuration values (site title, admin details, database errors) back to the browser, which is a common source of taint-rule hits. No excerpt was included, so it is unclear whether this line is properly escaped. Because installation screens are reachable before authentication but are disabled once wp-config.php exists, actual exposure depends on install state. Candidate requiring manual review.",
-        "impact": "If output is unescaped and the installer is still reachable, a crafted value could execute script in the browser of whoever runs the install. Risk drops to negligible on a completed, locked-down installation.",
-        "suggested_next_steps": [
-          "Open install.php near line 460 and identify the sink type and the escaping applied.",
-          "Confirm the site is fully installed and that the installer is not reachable in production.",
-          "Validate the file against the official core checksum set."
-        ],
-        "remediation": [
-          "Ensure installer output is escaped with esc_html/esc_attr per context.",
-          "Confirm wp-config.php exists and installation cannot be re-entered.",
-          "Restore the file from upstream if it differs from the official release."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence taint match without code evidence. Exposure depends on installer reachability, which this scan did not verify."
-      },
-      {
-        "finding_id": "fnd-4c877fc821af4a1b40f0860e81c91dc7",
-        "explanation": "Match at wp-admin/load-scripts.php:76, the script concatenation/loader endpoint that can serve JavaScript without an authenticated session. Output here is normally built from registered script handles and printed as JavaScript or cache headers. A taint hit suggests a request-derived value may reach that output. Without the excerpt the exact sink cannot be judged, and this loader typically validates handles against a registered allowlist. Candidate only.",
-        "impact": "If an unvalidated request value reaches the concatenated JavaScript response, it could affect the response body served to unauthenticated users. Content-type and script-handle allowlisting usually constrain this substantially.",
-        "suggested_next_steps": [
-          "Review load-scripts.php near line 76 with the request-derived variable identified.",
-          "Confirm script handles are validated against registered/enqueued scripts before use.",
-          "Re-run the scan with source excerpts so the sink and escaping are visible."
-        ],
-        "remediation": [
-          "Enforce allowlist validation of script handles before any output.",
-          "Escape or strictly cast values written into the response.",
-          "If the file differs from upstream core, restore it from an official distribution."
+          "Apply context-appropriate escaping at the output sink, such as esc_html, esc_attr, esc_url, or wp_kses.",
+          "Sanitize or validate the input at the source while preserving capability and nonce checks."
         ],
         "priority": "medium",
-        "confidence_note": "Taint candidate on an unauthenticated loader endpoint; medium confidence assigned by scanner, unverified without source. Not proof of exploitable XSS."
+        "confidence_note": "Candidate only; static-analysis excerpt withheld, so source context and escaping were not verified."
       },
       {
-        "finding_id": "fnd-971ff9a8000d90e5eb2949a5233b556d",
-        "explanation": "Match at wp-admin/load-styles.php:101, the stylesheet loader counterpart to load-scripts.php. This endpoint builds CSS output from requested style handles and can be reached without an authenticated session. The finding indicates a request-derived value may reach the output; no code excerpt was supplied, so whether handles are allowlisted and values escaped is unknown. Comparable loaders in core typically validate handles against the enqueued registry. Manual review needed before drawing conclusions.",
-        "impact": "If an unvalidated value reaches the CSS response, it could alter content served to unauthenticated visitors. Stylesheet output and handle allowlisting normally limit practical abuse.",
+        "finding_id": "fnd-d8d28d2aff890ec490bde185854753d3",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/includes/plugin-install.php at line 866. This is an XSS candidate only; the evidence excerpt was withheld, so the exact source and output context were not reviewed. This is core admin plugin-install code, typically used by privileged users. Manual review is needed to determine whether escaping is sufficient.",
+        "impact": "If reachable and unescaped, script could run in an admin browser; this is unconfirmed and may be mitigated by existing core escaping or access controls.",
         "suggested_next_steps": [
-          "Inspect load-styles.php near line 101 to identify the tainted variable and sink context.",
-          "Verify style handles are checked against the registered stylesheet list.",
-          "Enable source excerpts in a follow-up scan for direct confirmation."
+          "Inspect line 866 and trace the tainted value to its origin.",
+          "Verify the sink type and whether context-appropriate escaping is present.",
+          "Check capability and nonce checks around the affected code path."
         ],
         "remediation": [
-          "Validate style handles against an explicit allowlist before output.",
-          "Escape or cast values written into the response body and headers.",
-          "Restore from official core if local modification is detected."
+          "Use context-appropriate output escaping at the sink.",
+          "Validate or sanitize the input before use and retain authorization checks."
         ],
         "priority": "medium",
-        "confidence_note": "Static taint match, medium confidence per scanner, no evidence included. Behaviour of the loader's handle validation was not observed in this audit."
+        "confidence_note": "Candidate only; evidence withheld and no source-level confirmation was performed."
       },
       {
-        "finding_id": "fnd-a60997c17376de65ae3bd6ad6b94975b",
-        "explanation": "Match at wp-admin/network/sites.php:424, in the multisite Sites list table. Sinks here typically render site URLs, names or search terms into table rows and filter links. Without the excerpt, it is unclear whether the value is escaped or whether it originates from a sanitised query parameter. Multisite admin screens are reachable only by super admins, which limits exposure. This is a pattern-match candidate and not a demonstrated vulnerability.",
-        "impact": "A crafted value could render script within a super admin's browser on the network Sites screen if output is genuinely unescaped. Super-admin-only access substantially reduces realistic risk.",
+        "finding_id": "fnd-801c430a6a535e73adbc28525bd6e11b",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/install.php at line 460. This is an XSS candidate only; the evidence excerpt was withheld, so the actual input source and escaping context were not reviewed. Installer code may run before full authentication, so the code path deserves careful manual review. No vulnerability is confirmed.",
+        "impact": "If exploitable, script execution could affect an installer or admin browser session; this is unconfirmed and may be constrained by installer state, escaping, or flow controls.",
         "suggested_next_steps": [
-          "Review network/sites.php near line 424 to identify the source and sink pair.",
-          "Check for esc_url/esc_html/esc_attr around the render and for sanitising of the input parameter.",
-          "Confirm the file matches the official core release."
+          "Review line 460 and identify the input source and output sink.",
+          "Confirm whether installer state or authentication limits reachability.",
+          "Verify escaping and sanitization around the affected output."
         ],
         "remediation": [
-          "Apply context-appropriate escaping to all values rendered in the list table.",
-          "Sanitise request parameters at the point of retrieval.",
-          "Restore the file from the official package if it has been altered."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence static hit with evidence withheld. Super-admin context and likely existing escaping make real-world exploitability uncertain."
-      },
-      {
-        "finding_id": "fnd-90935c27d710314e338a32bf1c9953fc",
-        "explanation": "Match at wp-admin/network/themes.php:96, in the multisite Themes administration screen. Output here commonly includes theme metadata, filter links and status messages drawn from request parameters. No source excerpt was provided, so the specific variable and its escaping cannot be evaluated. Two hits in this file (lines 96 and 162) may share a single source. Treat as a review candidate for the multisite admin surface only.",
-        "impact": "Potential script execution in a super admin's session while managing network themes, contingent on unescaped output. Access is restricted to network administrators, which lowers practical severity.",
-        "suggested_next_steps": [
-          "Inspect network/themes.php around lines 96 and 162 to see whether both share one tainted value.",
-          "Verify escaping functions match each sink context (attribute, URL, HTML text).",
-          "Compare against official core to exclude local modification."
-        ],
-        "remediation": [
-          "Escape each value with the function matching its output context.",
-          "Centralise escaping if one variable feeds multiple sinks.",
-          "Re-scan to confirm the taint path is closed."
-        ],
-        "priority": "low",
-        "confidence_note": "Static-analysis candidate; evidence omitted from the report. Medium confidence per scanner, unverified. Super-admin-only surface reduces exposure."
-      },
-      {
-        "finding_id": "fnd-aebd3be35442ef609654025a6cb3bef0",
-        "explanation": "Second match in wp-admin/network/themes.php, this time at line 162, in the same multisite theme administration flow. It likely shares a source variable with the line 96 hit, so a single review may resolve both. The report contains no code excerpt (send_source_code=false), meaning the sink type, sanitisation and capability gating around this line are all unverified. Recorded as a candidate for manual inspection rather than a confirmed issue.",
-        "impact": "If truly unescaped, a crafted request could inject script into a network admin's theme management page. Restricted to super admins; no evidence of exploitability was produced by this scan.",
-        "suggested_next_steps": [
-          "Review network/themes.php near line 162 alongside line 96.",
-          "Trace the tainted variable back to its request source and any sanitisation applied.",
-          "Confirm expected output context before judging adequacy of escaping."
-        ],
-        "remediation": [
-          "Apply context-appropriate escaping at the sink.",
-          "Sanitise the originating request value where it is first read.",
-          "Verify file integrity against the official core package."
-        ],
-        "priority": "low",
-        "confidence_note": "Taint match with withheld evidence; medium confidence per scanner. Same file as another hit, so one review may cover both."
-      },
-      {
-        "finding_id": "fnd-a2e9bc7af3cacf7e2daab31c9ead57fc",
-        "explanation": "Match at wp-admin/plugins.php:171, in the Plugins list table, where row actions, notices and search terms are rendered. These screens routinely reflect request parameters such as the plugin search string or status filter. Without the excerpt, the escaping and sanitisation applied at this line are unknown, and core usually handles these values carefully. Review the exact output context before treating this as anything beyond a static-analysis candidate.",
-        "impact": "A crafted request could execute script in an administrator's browser on the Plugins screen if the value is unescaped. Administrator-only access and typical nonce/capability checks constrain exploitation.",
-        "suggested_next_steps": [
-          "Inspect plugins.php near line 171 and identify the source parameter and sink.",
-          "Check for esc_html/esc_attr/esc_url and for sanitising of the request value.",
-          "Verify the file against the official core checksum set."
-        ],
-        "remediation": [
-          "Escape output using the function appropriate to the context.",
-          "Sanitise incoming filter and search parameters at retrieval.",
-          "Restore from official core if modification is found."
-        ],
-        "priority": "low",
-        "confidence_note": "Medium-confidence static match, no evidence supplied. The scanner did not verify exploitability; manual code review is required."
-      },
-      {
-        "finding_id": "fnd-8ab78c3ef537495a182e420cecf6f355",
-        "explanation": "Match at wp-admin/setup-config.php:207, in the wp-config.php creation wizard. This screen renders entered database and site values back to the user and prints error messages, which frequently triggers taint rules. The wizard is reachable before installation completes but is blocked once wp-config.php exists. No source excerpt accompanied this report, so whether the value is escaped cannot be determined. Candidate requiring manual confirmation.",
-        "impact": "If unescaped and the wizard is still reachable, a crafted value could execute script in the browser of the person completing setup. On a finished installation the file is typically unreachable, reducing risk greatly.",
-        "suggested_next_steps": [
-          "Review setup-config.php near line 207 to identify the sink and escaping.",
-          "Confirm wp-config.php exists and the setup wizard cannot be re-entered on this install.",
-          "Validate the file against official core to detect tampering."
-        ],
-        "remediation": [
-          "Escape wizard output with esc_html/esc_attr according to context.",
-          "Ensure the setup wizard is inaccessible after installation completes.",
-          "Restore the file from the official distribution if it differs."
+          "Apply context-appropriate escaping at the output point.",
+          "Sanitize or validate installer input and preserve state and capability checks."
         ],
         "priority": "medium",
-        "confidence_note": "Taint candidate on a pre-installation screen; medium confidence per scanner, unverified without source. Reachability on this target was not established."
+        "confidence_note": "Candidate only; static excerpt withheld, so reachability and escaping were not verified."
       },
       {
-        "finding_id": "fnd-46f99b10d176c9c9e5b5006824a1fa29",
-        "explanation": "Static-analysis rule flagged a data path from user-controlled input to an output sink at wp-admin/setup-config.php:444. The source excerpt was withheld (send_source_code=false), so the actual output context (HTML body, attribute, JS, URL) cannot be reviewed here. This file is part of WordPress core's installer and normally escapes dynamic values via esc_attr()/esc_html()/wp_kses(). Treat the hit as a review candidate produced by a heuristic, not as evidence of an exploitable cross-site scripting flaw.",
-        "impact": "If the value is printed unescaped into an admin page, a crafted request could reflect script into an operator's browser. No proof of reachability or missing escaping exists yet, so real-world risk is unconfirmed.",
+        "finding_id": "fnd-538da9164229ea006bc1d2128d8d8897",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/load-scripts.php at line 76. This loader handles script serving, so query-derived data in this area should be reviewed carefully. This is an XSS candidate only; the evidence excerpt was withheld, and no source-level confirmation was performed. Manual review is required to determine whether the output is escaped and reachable.",
+        "impact": "If unescaped and reachable, script content or response handling could be affected in an admin context; this remains unconfirmed and may be mitigated by core controls.",
         "suggested_next_steps": [
-          "Open wp-admin/setup-config.php around line 444 and identify the tainted variable and its output context",
-          "Confirm whether esc_attr()/esc_html()/wp_kses() or an equivalent sanitiser wraps the value",
-          "Compare the file against the matching upstream WordPress release to rule out local modification"
+          "Inspect line 76 and trace any query or request data to its source.",
+          "Verify whether the output is escaped or restricted to safe values.",
+          "Review loader access controls and response headers in staging if needed."
         ],
         "remediation": [
-          "Do not hand-edit core files; if divergence from upstream is confirmed, restore the pristine file",
-          "Ensure any dynamic value is escaped at print time with the context-appropriate WordPress escaping function"
-        ],
-        "priority": "low",
-        "confidence_note": "Rule hit only; source snippet withheld, output context unverified. Core installer code typically escapes output, so false-positive likelihood is high. Scanner-assigned medium confidence retained."
-      },
-      {
-        "finding_id": "fnd-33816d43a36bfc56f5336b973b5bafa7",
-        "explanation": "Second heuristic hit in wp-admin/setup-config.php, this time at line 446, only two lines from another flagged sink. Clustered hits like this often come from one echoed block where a single variable is printed more than once or concatenated across lines. Because the excerpt is withheld, the escaping wrapper and the exact sink cannot be confirmed. Consider reviewing lines 444-446 together as one code region rather than as separate issues.",
-        "impact": "Possible reflected script execution in the installer page if escaping is genuinely absent. Confidence remains low without source review; installer pages are also unauthenticated early in setup, which raises review value.",
-        "suggested_next_steps": [
-          "Review lines 440-450 as a single block and map each flagged sink to its variable",
-          "Check whether the same value is escaped once and reused, or printed raw",
-          "Diff against upstream core to check for local edits"
-        ],
-        "remediation": [
-          "Restore the pristine core file if it differs from the official release",
-          "Escape each output individually with the appropriate WordPress escaping function for its context"
-        ],
-        "priority": "low",
-        "confidence_note": "Adjacent to another flagged line, suggesting one echoed block. No source provided, so escaping state is unknown. Heuristic rule only; unconfirmed."
-      },
-      {
-        "finding_id": "fnd-0d16d1fe40d024e2e4a5f6167f5e185c",
-        "explanation": "Heuristic taint-to-sink match at wp-admin/setup-config.php:511, in the same installer file as two earlier hits. The withheld excerpt means the sink type (echo, printf, attribute interpolation) is unknown. Setup-config output is largely derived from configuration state and user-supplied database credentials, which WordPress typically escapes. Review is warranted mainly to confirm the file matches upstream and that no custom code was appended.",
-        "impact": "Potential reflected script in an unauthenticated setup page if escaping is missing. Since no data flow is verified, no concrete attack path can be asserted.",
-        "suggested_next_steps": [
-          "Inspect line 511 and trace the variable back to its input source",
-          "Verify the output is wrapped in a contextual escaping function",
-          "Confirm file integrity against the official WordPress package"
-        ],
-        "remediation": [
-          "Reinstall the core file from a trusted release if modification is detected",
-          "Apply context-appropriate escaping at the point of output"
-        ],
-        "priority": "low",
-        "confidence_note": "Same rule, same file, different line. Source withheld so context unverified; core code normally escapes. Candidate status only, not a confirmed flaw."
-      },
-      {
-        "finding_id": "fnd-cebcfe33be317654b50b83f5b1bd475a",
-        "explanation": "Taint-to-sink hit at wp-admin/theme-editor.php:362. The theme editor renders file paths, theme metadata and error notices, and normally sanitises these with esc_html()/esc_attr(). The flagged value could equally be a locally-derived constant rather than request input, which the rule cannot distinguish without source. This is a review candidate in a privileged admin screen, so practical exploitation would require an already-authenticated high-privilege user.",
-        "impact": "Limited: any real issue would need an authenticated administrator or editor session, reducing realistic exposure. Unescaped output could still allow script execution in a privileged context.",
-        "suggested_next_steps": [
-          "Identify the variable printed at line 362 and whether it derives from $_GET/$_POST",
-          "Check for esc_html()/esc_attr()/wp_kses() wrapping at the sink",
-          "Verify the file hash against the upstream WordPress release"
-        ],
-        "remediation": [
-          "Keep core files unmodified; restore from the official package if tampered",
-          "Escape any dynamic value at print time with the correct context-specific function"
-        ],
-        "priority": "low",
-        "confidence_note": "Admin-only screen reduces exploitability. Static rule cannot prove taint origin; excerpt withheld. Unconfirmed candidate with scanner-assigned medium confidence."
-      },
-      {
-        "finding_id": "fnd-99405a6bec84d72365a1174918ec0187",
-        "explanation": "Heuristic match at wp-admin/update-core.php:1215. Update screens echo version strings, plugin/theme names and update notices; these are frequently composed and printed in loops, which inflates heuristic hit counts. WordPress conventionally escapes them with esc_html()/esc_attr()/wp_kses_post(). Without the source excerpt the escaping state and the taint origin are both unknown, so this remains a candidate for manual inspection rather than a defect.",
-        "impact": "A genuine gap would allow script execution inside an authenticated update screen. Requires privileged access and user interaction, so realistic risk is bounded and currently unproven.",
-        "suggested_next_steps": [
-          "Trace the value at line 1215 back to its origin (API response, option, request)",
-          "Confirm escaping function and output context at the sink",
-          "Check the file against the upstream release for local modification"
-        ],
-        "remediation": [
-          "Restore the pristine core file if it deviates from upstream",
-          "Escape update-derived strings at output using the appropriate WordPress function"
-        ],
-        "priority": "low",
-        "confidence_note": "Loop-heavy update code commonly triggers this rule. Source withheld; taint origin and escaping unverified. Heuristic candidate only."
-      },
-      {
-        "finding_id": "fnd-ec140d5286bec7cb0bb3761f434a5d86",
-        "explanation": "Second hit in wp-admin/update-core.php, at line 1256, near the previous flagged sink. Two nearby matches usually indicate a single output block emitting several values, so they should be triaged together as one region. The excerpt is withheld, so it is not possible to state whether the printed values are escaped or whether they originate from user input at all. Confirm against upstream before drawing any conclusion.",
-        "impact": "Same bounded exposure as the adjacent finding: privileged admin screen, requires authenticated access and likely user interaction. No verified attack path.",
-        "suggested_next_steps": [
-          "Review lines 1240-1260 as one block and enumerate each sink",
-          "Determine whether values come from remote API data, options, or request parameters",
-          "Verify escaping and compare with upstream WordPress"
-        ],
-        "remediation": [
-          "Avoid local edits to core update files; reinstall from the official package if altered",
-          "Apply context-appropriate escaping to each printed value"
-        ],
-        "priority": "low",
-        "confidence_note": "Clustered with fnd-99405a6b, likely one echoed block. No source supplied; escaping and taint unconfirmed. Scanner confidence unchanged."
-      },
-      {
-        "finding_id": "fnd-12e711965f43ac97ba982a1ea8640070",
-        "explanation": "Taint-to-sink hit at wp-admin/widgets-form.php:281. Widget admin forms render stored widget instance settings, which are user-influenced but normally escaped per field with esc_attr()/esc_html() inside the widget's form() method. The rule cannot tell stored-and-sanitised data from raw request input. Manual review should focus on whether the printed value is a sanitised instance field and whether the sink sits inside an HTML attribute.",
-        "impact": "If a stored widget value is printed without escaping, an authorised widget editor could persist script into the widgets screen. Stored XSS of this kind would be limited to privileged users.",
-        "suggested_next_steps": [
-          "Check whether the value at line 281 comes from a widget instance array or direct request data",
-          "Confirm the sink context (attribute vs element text) and its escaping",
-          "Verify the surrounding widget form code matches upstream"
-        ],
-        "remediation": [
-          "Escape instance values at output with esc_attr() for attributes and esc_html() for text",
-          "Sanitise widget settings on save in addition to escaping on output"
-        ],
-        "priority": "low",
-        "confidence_note": "Widget admin code routinely escapes instance fields. Source withheld, so stored-vs-reflected origin is unknown. Candidate only; scanner confidence unchanged."
-      },
-      {
-        "finding_id": "fnd-c58db97531ecb9962daf7ae557cdd4e5",
-        "explanation": "Near-duplicate hit at wp-admin/widgets-form.php:305, close to the previous flagged line. Adjacent matches in widget form rendering typically reflect repeated field markup rather than multiple distinct defects. The excerpt is withheld, so neither the taint source nor the escaping wrapper can be verified. Treat both widgets-form findings as a single review unit and check the widget's form() implementation for contextual escaping.",
-        "impact": "Bounded to authenticated widget management screens. Any real weakness would require an account permitted to edit widgets, so practical exposure is narrow and currently unconfirmed.",
-        "suggested_next_steps": [
-          "Triage lines 281 and 305 together as one rendering block",
-          "Identify the instance field behind the sink and its save-time sanitisation",
-          "Compare the file with the upstream release"
-        ],
-        "remediation": [
-          "Escape widget instance values at print time using the context-appropriate function",
-          "Sanitise and validate widget settings when they are saved"
-        ],
-        "priority": "low",
-        "confidence_note": "Duplicate-pattern hit adjacent to a prior finding. No source excerpt; escaping and origin unverified. Heuristic candidate, not a confirmed issue."
-      },
-      {
-        "finding_id": "fnd-38c3e9b176af1ecaf113156400fd990d",
-        "explanation": "The only hit outside WordPress core: wp-content/plugins/rpscan-lab-vuln/rpscan-lab-vuln.php:58. The directory name suggests a deliberately constructed lab or test plugin, which raises the chance the pattern is intentional training code rather than an accidental mistake. In either case it is third-party code that the site owner controls, so it can be reviewed directly. Confirm whether the printed value comes from a request parameter and whether any escaping is applied.",
-        "impact": "A custom plugin outputting unsanitised request data could expose any visitor or admin who triggers the affected page. Unlike core hits, this code is site-specific and may genuinely lack escaping.",
-        "suggested_next_steps": [
-          "Open the plugin file and identify the source of the value printed at line 58",
-          "Determine whether the plugin is required in production or is a test fixture",
-          "Check for an esc_* wrapper or wp_kses() around the output"
-        ],
-        "remediation": [
-          "Wrap the output with esc_html(), esc_attr() or esc_url() according to context",
-          "Deactivate and remove the plugin if it is a lab or demo fixture not needed in production"
+          "Escape or strictly whitelist values written by the loader.",
+          "Validate request parameters before use and preserve existing access controls."
         ],
         "priority": "medium",
-        "confidence_note": "Custom plugin code is more likely to deviate from core escaping conventions. Source withheld, so taint and escaping still unverified; candidate status retained."
+        "confidence_note": "Candidate only; evidence withheld, so actual sink behavior and reachability remain unconfirmed."
       },
       {
-        "finding_id": "fnd-dec4ea516bf2e0574c115ed36908ddf5",
-        "explanation": "Heuristic hit at wp-includes/blocks/legacy-widget.php:142, in the legacy widget block bridge that renders classic widget output inside the block editor. This layer commonly passes markup through rendering functions and filters where escaping is intentionally partial, which is a frequent source of false positives for taint-to-sink rules. The withheld excerpt means the actual sink and any wp_kses() filtering cannot be reviewed. Confirm against the upstream file before treating it as a defect.",
-        "impact": "Any real gap would affect editors using the block editor widget screen, requiring authenticated access. Partial-markup rendering also makes intent hard to judge without source.",
+        "finding_id": "fnd-f6bd3a112a51d9aa5713094b96ba6b7e",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/load-styles.php at line 101. This file serves admin styles, and request-derived values in loader code should be checked against the exact output context. This is an XSS candidate only; the evidence excerpt was withheld. Manual review is needed before drawing any security conclusion.",
+        "impact": "If reachable and unescaped, response content could be influenced in an admin context; this is unconfirmed and may be mitigated by existing validation or escaping.",
         "suggested_next_steps": [
-          "Inspect line 142 and determine whether the sink expects pre-sanitised markup",
-          "Check for wp_kses_post() or block-level sanitisation upstream of the output",
-          "Verify the file matches the official WordPress release"
+          "Review line 101 and trace the value to its input source.",
+          "Confirm whether the output is escaped or limited to a safe allowlist.",
+          "Check loader access controls and caching behavior for reachability."
         ],
         "remediation": [
-          "Restore the core file from the official package if it has been modified",
-          "Rely on block-render sanitisation and escape only the values that are not already filtered"
+          "Use strict allowlisting or context-appropriate escaping for loader output.",
+          "Validate request parameters before they reach the output sink."
         ],
-        "priority": "low",
-        "confidence_note": "Legacy widget rendering intentionally passes filtered markup, a known false-positive source. Source withheld; context unverified. Heuristic candidate only."
+        "priority": "medium",
+        "confidence_note": "Candidate only; source excerpt withheld, so no confirmation of exploitable behavior."
+      },
+      {
+        "finding_id": "fnd-63a218af7f704ac9fd7ea0724f8a032d",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/network/sites.php at line 424. This is multisite network administration code, typically restricted to network administrators. This is an XSS candidate only; the evidence excerpt was withheld, so the source, sink, and escaping context were not reviewed. Manual source review is required.",
+        "impact": "If reachable and unescaped, script could execute in a network-admin browser session; this is unconfirmed and likely constrained by capability checks.",
+        "suggested_next_steps": [
+          "Inspect line 424 and trace the tainted value to its source.",
+          "Verify context-appropriate escaping and multisite capability checks.",
+          "Review the affected network admin screen in staging if source review indicates risk."
+        ],
+        "remediation": [
+          "Apply context-appropriate escaping at the output sink.",
+          "Sanitize or validate input and retain network-admin capability checks."
+        ],
+        "priority": "medium",
+        "confidence_note": "Candidate only; evidence withheld and no source-level confirmation was performed."
+      },
+      {
+        "finding_id": "fnd-2e6bba9403974375a135dca91070901f",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/network/themes.php at line 96. This is multisite network themes administration code, usually restricted to network administrators. This is an XSS candidate only; the evidence excerpt was withheld, so the exact output context and escaping were not reviewed. Manual review is needed before any conclusion.",
+        "impact": "If reachable and unescaped, script could affect a network-admin browser session; this is unconfirmed and may be mitigated by capability checks or core escaping.",
+        "suggested_next_steps": [
+          "Review line 96 and trace the value to its input source.",
+          "Confirm the output context and whether escaping is applied.",
+          "Check network-admin capability and nonce protections."
+        ],
+        "remediation": [
+          "Use context-appropriate escaping at the output point.",
+          "Validate or sanitize input and preserve authorization checks."
+        ],
+        "priority": "medium",
+        "confidence_note": "Candidate only; static excerpt withheld, so reachability and escaping remain unverified."
+      },
+      {
+        "finding_id": "fnd-dca73967eaf2d344600f44862dc56cb5",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/network/themes.php at line 162. This is multisite network themes administration code, generally limited to network administrators. This is an XSS candidate only; the evidence excerpt was withheld, so the source and output context were not reviewed. Manual source review is required to determine whether the path is safely escaped.",
+        "impact": "If exploitable, script could run in a network-admin browser session; this is unconfirmed and likely constrained by capability checks or existing escaping.",
+        "suggested_next_steps": [
+          "Inspect line 162 and identify the input source and output sink.",
+          "Verify whether escaping is context-appropriate for that sink.",
+          "Check surrounding capability and nonce checks."
+        ],
+        "remediation": [
+          "Escape output using the appropriate WordPress escaping function.",
+          "Sanitize or validate the input and retain network-admin authorization checks."
+        ],
+        "priority": "medium",
+        "confidence_note": "Candidate only; evidence withheld and no confirmation of exploitability."
+      },
+      {
+        "finding_id": "fnd-2c9d0dd2108742a703f3998ec9b43c1d",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/plugins.php at line 171. This is core admin plugin management code, typically reachable by privileged users. This is an XSS candidate only; the evidence excerpt was withheld, so the actual source, sink, and escaping context were not reviewed. Manual review is needed before any security conclusion.",
+        "impact": "If reachable and unescaped, script could execute in an admin browser session; this is unconfirmed and may be mitigated by existing core escaping or capability checks.",
+        "suggested_next_steps": [
+          "Review line 171 and trace the tainted value to its source.",
+          "Confirm the output context and whether escaping or sanitization is applied.",
+          "Check capability and nonce protections around the affected action."
+        ],
+        "remediation": [
+          "Apply context-appropriate escaping at the output sink.",
+          "Validate or sanitize input and preserve plugin-management capability checks."
+        ],
+        "priority": "medium",
+        "confidence_note": "Candidate only; static excerpt withheld, so no source-level confirmation was performed."
+      },
+      {
+        "finding_id": "fnd-5c33b6ba364e44d8bac8ba29967e5a77",
+        "explanation": "Static rule flagged a possible tainted-input-to-output path in wp-admin/setup-config.php at line 207. This is installer configuration code that may run before full authentication, so reachability and output context deserve careful review. This is an XSS candidate only; the evidence excerpt was withheld. No vulnerability is confirmed without source review.",
+        "impact": "If exploitable, script execution could affect an installer or admin browser session; this is unconfirmed and may be constrained by installer state, escaping, or flow controls.",
+        "suggested_next_steps": [
+          "Inspect line 207 and trace the input source and output sink.",
+          "Determine whether installer state or authentication limits reachability.",
+          "Verify escaping and sanitization around the affected output."
+        ],
+        "remediation": [
+          "Apply context-appropriate escaping at the output point.",
+          "Sanitize or validate installer input and preserve installer state checks."
+        ],
+        "priority": "medium",
+        "confidence_note": "Candidate only; evidence withheld, so reachability and escaping were not verified."
       }
     ]
   }

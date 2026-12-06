@@ -59,9 +59,41 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
   are still untouched. Covered by `TestTriageBatchesFindings`,
   `TestTriageRetriesTruncatedBatch` and `TestTriageReportsBudgetTruncation`.
 
+### Fixed — check honesty (review pass)
+
+- `rpscan-access-ajax-count` counted the hook `wp_ajax_nopriv`, which does not
+  exist (actions are `wp_ajax_nopriv_{action}`), so it always reported zero and
+  now lists the real actions.
+- `rpscan-db-autoload-size` queried `autoload='yes'` only; WordPress 6.6+ writes
+  `on`/`auto-on`, which produced "0 autoloaded options". All enabled spellings
+  are counted (101 options / 40–48 KiB on the lab).
+- `rpscan-supply-core-integrity` is now a real md5 comparison against the
+  WordPress.org checksum list (1582 files on the lab). A tampered
+  `wp-includes/version.php` is reported as FAIL with the file name.
+- Plugin/theme/core update checks distinguish "never fetched" from "checked, no
+  update"; an all-up-to-date site is no longer reported as NOT RUN.
+- Header checks refuse to conclude "header absent" when the self-probe failed:
+  framing and technology headers now return NOT RUN like the other header checks.
+- `robots.txt` served virtually by WordPress is PASS (it is the default), and
+  `WP_DEBUG_DISPLAY` only warns while `WP_DEBUG` is on.
+- Inactive plugins are inventory (pass/info); the duplicate warning stays on
+  `rpscan-supply-unused-plugins`. Absent object/page cache is a WARN with a
+  "performance observation, not a security result" note. `unfiltered_html` on
+  multisite is reported as super-admin-only instead of "single-site default".
+
+### Verified on real databases and networks
+
+- MariaDB 11.8.6 container: 92 checks, 0 errors, `driver mysqli`; multisite
+  conversion: `rpscan-core-multisite` PASS with 92 checks, 0 errors.
+- Real HTTP negatives: anonymous 401, bad token 401 (exit 3), admin 200 with a
+  nonce / 403 without, subscriber with a valid nonce 403, 75-request burst →
+  47 × 429 and recovery after the window, 200 audit rows without secrets.
+- Read-only invariants: file-tree hash and non-plugin option hash identical
+  before and after a full scan.
+
 ### Verification (this commit)
 
-- Connector self-test inside real WordPress: **140 assertions, 0 failures**
+- Connector self-test inside real WordPress: **150 assertions (SQLite) / 146 (MariaDB), 0 failures**
   (registry ≥60, no duplicate IDs, contract fields, authorization negatives,
   anonymous-dispatch regression, severity honesty, fixture accuracy, escaping).
 - Visible Chrome run of the real admin UI: 26/26 UI checks, progress

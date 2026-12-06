@@ -125,3 +125,10 @@ authorized to test.
 
 The connector is read-only: inventory (plugins/themes/versions) and configuration
 checks only. It does **not** do code analysis; use `audit-local` for that.
+
+## MariaDB / multisite lab
+
+`mariadb-lab/` builds the same WordPress tree on a real MariaDB 11.8 server
+(loopback `127.0.0.1:18091`). It is the only way to test multisite here, and with
+`PHP_CLI_SERVER_WORKERS=4` it lets the connector's HTTP-header checks run a
+self-probe instead of reporting `NOT RUN`. See `mariadb-lab/README.md`.

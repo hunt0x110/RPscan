@@ -17,8 +17,15 @@
 | Build | `go build -trimpath ./cmd/rpscan` | PASS | `RPscan 0.3.1`, schema 1.0.0 |
 | Semgrep bundled rules | `bash scripts/test_semgrep_rules.sh` | PASS | 7 fixture files, `1/1` each, likely no `fail`/`fix` cases |
 | WordPress lab | Docker `security-lab-web-1` | PASS | `Up (healthy)`, WordPress 7.1.5 / PHP 8.5.4, HTTP 200 on `127.0.0.1:18090` |
-| Connector engine | dashboard Full Scan (Chrome, visible) | PASS | `scan-20261205212039-9c244a`: 92 checks, `completed`, 0 errors, 2 s; pass 47 / warn 28 / fail 0 / not_run 16 / n/a 1, severity 0/8/8/10 |
-| Connector self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | PASS | 140 assertions, 0 failures (incl. authorization negatives, resume, fixture accuracy) |
+| Connector engine | dashboard Full Scan (Chrome, visible) | PASS | `scan-20261206022536-9fc765`: 92 checks, `completed`, 0 errors, 3 s; pass 49 / warn 29 / fail 0 / not_run 13 / n/a 1, severity 0/6/9/9 (matrix: `artifacts/security-lab/checks-0.3.0.md`) |
+| Check review fixes | full 92-row review | PASS | ajax-nopriv counter, autoload values, real core checksums (1582 files, tamper test FAIL→PASS), update-state honesty, header NOT_RUN honesty, robots/debug-display noise, duplicate inactive/unused signal, multisite unfiltered_html |
+| Connector negatives (real HTTP) | anonymous, bad token, admin ±nonce, subscriber+valid nonce, 75-request rate limit | PASS | 401 / 401+exit 3 / 200 / 403 / 403 / 28×200 then 47×429 then recovery |
+| Audit log | `rpscan_connector_audit` | PASS | 200-row ring buffer, outcomes allowed/unauthorized/rate_limited + scan events, no token-like strings |
+| Read-only invariants | file-tree SHA-256 + non-plugin option md5 before/after a scan | PASS | identical (`1fb552d6…`, options hash unchanged) |
+| MariaDB 11.8.6 | `rpscan/lab-mariadb:1` container | PASS | 92 checks, 0 errors, `driver mysqli`; self-test 146/146 |
+| Multisite | same container converted | PASS | `is_multisite()=true`, 92 checks, 0 errors, `rpscan-core-multisite` PASS, editor `unfiltered_html` mapped to super admins; self-test 144/144 |
+| HTTP header checks (Path C) | MariaDB lab with `PHP_CLI_SERVER_WORKERS=4` | PASS | six header checks executed with real evidence; broken home URL → NOT_RUN (honesty regression covered) |
+| Connector self-test | `php8.5 plugin-selftest.php /var/www/wordpress` | PASS | 150 assertions (SQLite) / 146 (MariaDB), 0 failures (authorization negatives, resume, fixture accuracy, header honesty, checksums) |
 | Read-only proof | SHA-256 of every site `.php`/`.htaccess` before/after a 92-check scan | PASS | identical hash `0d51d9eb…` |
 | Secret leak | pairing token searched in 5 reports | PASS | absent everywhere |
 | UI smoke (real Chrome) | `tests/security-lab/ui-connector.py` | PASS | 26/26 checks; progress `Running 54 / 92 checks`; screenshots in `artifacts/security-lab/images/connector-0.3.0/` |

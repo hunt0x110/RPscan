@@ -903,3 +903,23 @@ Lab definition for reproduction: `tests/security-lab/mariadb-lab/`.
 | Go gate | PASS | `gofmt` clean, `go vet` clean, connector + cli tests pass (after replacing base64 with hex in the key store) |
 
 Known limitations: Bedrock has no adapter (shown as n/a); AI triage still runs from the CLI (the plugin manages providers and tests them but does not send findings); plugin translations cover 86 UI strings (dashboard/menu/statuses/settings/help headings) and are not yet complete for every help paragraph; the large public dataset cannot be published because the GitHub credential is missing, so `data/` ships in-repo and the remote-download path is `BLOCKED`.
+
+## 24. Gap-closing pass — verified counts, in-plugin AI triage, dataset growth (2026-12-06)
+
+| Item | Verified result |
+|---|---|
+| Stored result vs report | stored file was stale (92 checks). Refetched from the live plugin: `scan-20261206054852-74ad23`, full, **105 checks**, 0 errors |
+| Status counts (full scan) | **PASS 58 · WARN 30 · FAIL 0 · NOT_RUN 15 · N/A 2 · ERROR 0**; severity 0 critical / 6 high / 10 medium / 9 low |
+| NOT_RUN (15, none counted as pass) | no advisory feed, no per-plugin checksums, 8 HTTP probes on the single-threaded `php -S` (HSTS/CSP/XCTO/Referrer/Permissions/Framing/Tech/Cache/Compression), rate-limit, HTTPS redirect, response time, login throttling |
+| N/A (2) | cookie HttpOnly (only on a login response), mixed content (site is HTTP) |
+| AI triage in plugin | implemented: `RPscan_AI::triage()` batches 6 real WARN/FAIL/NOT_RUN findings, sends check id/title/status/severity/confidence/evidence only, validates JSON, drops invented ids, stores notes in a separate option; run/clear buttons on the AI page; scan fields never change. Lab test with a local mock provider: **12 notes / 2 requests, invented id dropped, 0 field changes, no key in output**, notes stored |
+| AI guards | Bedrock (no adapter) → `rpscan_ai_protocol`, no request; remote provider without key → `rpscan_ai_key`; loopback local endpoints may omit the key; key encrypted (AES-256-GCM, hex at rest), never displayed |
+| Dataset | expanded with real NVD CPE data: **694 unique CVEs / 565 components** (severity 39 critical, 140 high, 483 medium, 32 low); manifest + SHA-256 `a45532a5…`, schema, attribution; plugin ships the first **100** as the offline seed; `verify_advisories.py` ok |
+| Rate limiting | 35-request burst: 29 × 200 + 6 × 429, then recovery after the 60 s window (inventory exit 0) |
+| Headers / API | MariaDB lab (workers=4): HSTS/CSP/XCTO/Referrer/Permissions/Framing/Cache/Compression executed with real evidence; anonymous `/wp-json/rpscan/v1/scan` → 401 |
+| MariaDB / PHP live | MariaDB 11.8.6: self-test **162/162**, 105 checks, 0 errors; main lab self-test **166/166** |
+| ZIP install | built `rpscan-connector-0.3.1.zip` (24 files, 413 KB incl. dataset + languages), installed **from the archive** with wp-cli (`plugin install --force`), active 0.3.1, 105 checks and triage present after install; sha256 `28efa164…` |
+| Go gate | gofmt clean, vet clean, connector/cli/ai/owasp tests pass |
+| Release | **BLOCKED** — no GitHub credential; remote `main` at `3145cf6`, local commits ahead |
+
+Limitations unchanged: Bedrock has no adapter; triage uses the configured provider only and is advisory; the 10k-record catalogue target needs a licensed/keyed feed and a published release asset, so it remains a stated goal (694 unique real records now), not a claim.

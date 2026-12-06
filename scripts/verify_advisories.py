@@ -34,8 +34,11 @@ for r in rows:
 bundle = pathlib.Path(__file__).resolve().parent.parent / "wordpress-plugin/rpscan-connector/data/advisories.json"
 if bundle.exists():
     plugin_rows = json.loads(bundle.read_text())
-    plugin_ids = sorted(r.get("id") for r in plugin_rows)
-    if plugin_ids != sorted(ids):
-        errors.append("plugin bundle does not match data/advisories/wordpress.jsonl")
+    plugin_ids = {r.get("id") for r in plugin_rows}
+    missing = plugin_ids - set(ids)
+    if missing:
+        errors.append(f"plugin bundle has ids absent from the dataset: {sorted(missing)[:3]}")
+    if len(plugin_rows) < 100:
+        errors.append(f"plugin bundle has only {len(plugin_rows)} records")
 print(json.dumps({"records": len(rows), "errors": errors[:10], "ok": not errors}, indent=1))
 sys.exit(0 if not errors else 1)

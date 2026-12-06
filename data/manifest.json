@@ -1,16 +1,16 @@
 {
  "schema_version": "1.0.0",
  "dataset": "wordpress",
- "records": 100,
- "unique_advisories": 100,
- "components": 94,
+ "records": 694,
+ "unique_advisories": 694,
+ "components": 565,
  "sources": [
   "NVD CVE API 2.0"
  ],
  "license": "NVD data is a U.S. Government work in the public domain",
- "generated_at": "2026-12-06T04:41:46Z",
+ "generated_at": "2026-12-06T05:46:23Z",
  "files": {
-  "wordpress.jsonl": "7faa57de26a7c411e903a27b66014d1bb22243d7ed7074fc75d55438446fb1ba"
+  "wordpress.jsonl": "a45532a5a8ead39839721b7444d38c77ae0a6c517012b0bfe1f03a9dd3353e54"
  },
  "match_semantics": "version ranges use start_including/start_excluding/end_excluding/end_including; a record matches when the installed version falls inside the range",
  "limitations": [

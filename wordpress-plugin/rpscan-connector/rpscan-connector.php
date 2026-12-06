@@ -87,6 +87,8 @@ function rpscan_connector_boot() {
 		add_action( 'admin_post_rpscan_triage', array( $admin, 'handle_triage' ) );
 		add_action( 'admin_post_rpscan_ai_save', array( $admin, 'handle_ai_save' ) );
 		add_action( 'admin_post_rpscan_ai_provider', array( $admin, 'handle_ai_provider' ) );
+		add_action( 'admin_post_rpscan_ai_triage', array( $admin, 'handle_ai_triage' ) );
+		add_action( 'admin_post_rpscan_ai_notes_clear', array( $admin, 'handle_ai_notes_clear' ) );
 		add_action( 'admin_post_rpscan_perf_save', array( $admin, 'handle_perf_save' ) );
 	}
 }

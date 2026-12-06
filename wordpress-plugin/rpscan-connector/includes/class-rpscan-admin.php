@@ -286,6 +286,61 @@ class RPscan_Admin {
 		exit;
 	}
 
+
+	/**
+	 * Run optional AI triage on the last scan. Additive only.
+	 *
+	 * @return void
+	 */
+	public function handle_ai_triage() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to run AI triage.', 'rpscan-connector' ), 403 );
+		}
+		check_admin_referer( 'rpscan_ai_triage' );
+		$scan = RPscan_Scanner::last();
+		if ( empty( $scan['checks'] ) ) {
+			wp_safe_redirect( add_query_arg( array( 'page' => 'rpscan-connector-ai', 'rpscan_notice' => 'ai_no_scan' ), admin_url( 'admin.php' ) ) );
+			exit;
+		}
+		$out = RPscan_AI::triage( $scan );
+		if ( is_wp_error( $out ) ) {
+			set_transient( 'rpscan_ai_triage_error_' . get_current_user_id(), $out->get_error_message(), 120 );
+			RPscan_Audit::record( 'admin', 'ai_triage_failed', $out->get_error_code() );
+			wp_safe_redirect( add_query_arg( array( 'page' => 'rpscan-connector-ai', 'rpscan_notice' => 'ai_triage_failed' ), admin_url( 'admin.php' ) ) );
+			exit;
+		}
+		update_option(
+			'rpscan_connector_ai_notes',
+			array(
+				'scan_id'     => isset( $scan['scan_id'] ) ? $scan['scan_id'] : '',
+				'generated_at'=> gmdate( 'c' ),
+				'requests'    => (int) $out['requests'],
+				'limitations' => $out['limitations'],
+				'notes'       => $out['notes'],
+			),
+			false
+		);
+		RPscan_Audit::record( 'admin', 'ai_triage', count( $out['notes'] ) . ' note(s)' );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'rpscan-connector-ai', 'rpscan_notice' => 'ai_triaged' ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Delete stored AI notes (never touches the scan).
+	 *
+	 * @return void
+	 */
+	public function handle_ai_notes_clear() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to change AI notes.', 'rpscan-connector' ), 403 );
+		}
+		check_admin_referer( 'rpscan_ai_triage' );
+		delete_option( 'rpscan_connector_ai_notes' );
+		RPscan_Audit::record( 'admin', 'ai_notes_cleared', '' );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'rpscan-connector-ai', 'rpscan_notice' => 'ai_notes_cleared' ), admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
 	/* --------------------------------------------------------------------- */
 	/* Presentation helpers                                                  */
 	/* --------------------------------------------------------------------- */
@@ -1263,6 +1318,44 @@ class RPscan_Admin {
 					<button type="submit" name="rpscan_ai_op" value="delete" class="button button-link-delete" onclick="return confirm('Delete this provider connection?')"><?php esc_html_e( 'Delete provider', 'rpscan-connector' ); ?></button>
 				</p>
 			</form>
+
+			<h2><?php esc_html_e( 'AI triage of the last scan', 'rpscan-connector' ); ?></h2>
+			<?php
+			$notes = get_option( 'rpscan_connector_ai_notes', array() );
+			$notes = is_array( $notes ) ? $notes : array();
+			if ( 'ai_triaged' === $notice ) : ?>
+				<div class="notice notice-success"><p><?php esc_html_e( 'AI triage finished. Notes are advisory and never change the scan.', 'rpscan-connector' ); ?></p></div>
+			<?php elseif ( 'ai_triage_failed' === $notice ) : ?>
+				<div class="notice notice-error"><p><?php echo esc_html( (string) get_transient( 'rpscan_ai_triage_error_' . get_current_user_id() ) ); ?></p></div>
+				<?php delete_transient( 'rpscan_ai_triage_error_' . get_current_user_id() ); ?>
+			<?php elseif ( 'ai_no_scan' === $notice ) : ?>
+				<div class="notice notice-error"><p><?php esc_html_e( 'Run a scan first; there is nothing to triage.', 'rpscan-connector' ); ?></p></div>
+			<?php elseif ( 'ai_notes_cleared' === $notice ) : ?>
+				<div class="notice notice-success"><p><?php esc_html_e( 'Stored AI notes deleted.', 'rpscan-connector' ); ?></p></div>
+			<?php endif; ?>
+			<div style="display:flex;gap:8px;flex-wrap:wrap">
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="rpscan_ai_triage" />
+					<?php wp_nonce_field( 'rpscan_ai_triage' ); ?>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Run AI triage on the last scan', 'rpscan-connector' ); ?></button>
+				</form>
+				<?php if ( ! empty( $notes['notes'] ) ) : ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="rpscan_ai_notes_clear" />
+						<?php wp_nonce_field( 'rpscan_ai_triage' ); ?>
+						<button type="submit" class="button"><?php esc_html_e( 'Clear AI notes', 'rpscan-connector' ); ?></button>
+					</form>
+				<?php endif; ?>
+			</div>
+			<?php if ( ! empty( $notes['notes'] ) ) : ?>
+				<p class="rpscan-meta"><?php echo esc_html( sprintf( /* translators: 1: count, 2: scan id, 3: requests */ __( '%1$d note(s) for scan %2$s · %3$d request(s)', 'rpscan-connector' ), count( $notes['notes'] ), (string) $notes['scan_id'], (int) $notes['requests'] ) ); ?></p>
+				<table class="widefat striped" style="margin:8px 0"><thead><tr><th><?php esc_html_e( 'Check', 'rpscan-connector' ); ?></th><th><?php esc_html_e( 'AI note', 'rpscan-connector' ); ?></th><th><?php esc_html_e( 'Priority', 'rpscan-connector' ); ?></th></tr></thead><tbody>
+				<?php foreach ( $notes['notes'] as $n ) : ?>
+					<tr><td><code><?php echo esc_html( (string) $n['finding_id'] ); ?></code></td><td><?php echo esc_html( (string) $n['explanation'] ); ?></td><td><?php echo esc_html( (string) $n['priority'] ); ?></td></tr>
+				<?php endforeach; ?>
+				</tbody></table>
+				<ul class="rpscan-meta"><?php foreach ( (array) $notes['limitations'] as $l ) : ?><li><?php echo esc_html( (string) $l ); ?></li><?php endforeach; ?></ul>
+			<?php endif; ?>
 
 			<h2><?php esc_html_e( 'Run it on the scanner host', 'rpscan-connector' ); ?></h2>
 			<p><?php esc_html_e( 'The key never leaves the scanner host. Create a 0600 file locally, then configure the provider:', 'rpscan-connector' ); ?></p>

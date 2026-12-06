@@ -358,3 +358,14 @@ is available.
 | AI triage in plugin | not implemented (CLI only); documented limitation |
 - Plugin bumped to **0.3.1** for the new checks/AI/i18n/monitoring (rebuilt ZIP `dist/rpscan-connector-0.3.1.zip`).
 - Final state: 105 checks, 6 plugins, translation selector, AI provider test (lab mock), change badge; self-test 166/166.
+
+## Gap-closing pass (session 7, 2026-12-06)
+
+| Step | Result |
+|---|---|
+| Result reconciliation | stored JSON was stale (92); refetched full scan `scan-20261206054852-74ad23` = **105 checks**, 0 errors, PASS 58 / WARN 30 / FAIL 0 / NOT_RUN 15 / N/A 2 |
+| AI in plugin | `triage()` + run/clear UI; lab mock: 12 notes, 2 requests, invented id dropped, 0 field changes, key absent; Bedrock → no adapter error; key rule fixed (remote needs key, loopback may omit) |
+| Dataset | 100 → **694 unique real CVEs** (565 components), manifest/checksums/verify updated; plugin seed still 100 |
+| Tests | rate limit 29×200 + 6×429 + recovery; anon API 401; MariaDB self-test 162/162 with header checks; main self-test 166/166; gofmt/vet/go tests pass |
+| ZIP | rebuilt (`28efa164…`, 24 files), installed from archive via wp-cli, 0.3.1 active, 105 checks after install |
+| Release | BLOCKED (no credential) |

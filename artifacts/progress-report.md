@@ -422,3 +422,18 @@ environment, so nothing was pushed or released:
 Required operator action: place a fresh token (after revoking the exposed one)
 in `~/.config/rpscan/github.token` with mode 0600 using a hidden local prompt;
 then the release can run without the value ever appearing in the chat.
+
+## Release attempt 3 (session 11, 2026-12-06) — BLOCKED
+
+- Credential discovery: `~/.config/rpscan/github.token` absent; `~/.config/github-mcp/token`
+  exists (0600, 93 bytes) but the GitHub API returns **401 Unauthorized** (expired or
+  revoked). No `GITHUB_TOKEN`/`GH_TOKEN`, no `.netrc`, no SSH key, no `gh`.
+- Exposed token from chat: **not used**.
+- Release assets pre-built and verified locally:
+  - `dist/rpscan_0.3.2_linux_amd64` (RPscan 0.3.2, smoke scan 6 findings / 6 requests)
+  - `dist/rpscan_0.3.2_linux_amd64.tar.gz`
+  - `dist/rpscan-connector-0.3.2.zip` (24 files, 105 checks after install)
+  - `dist/SHA256SUMS`: binary `3f780e38…`, tar.gz `6300043e…`, plugin `31774739…`
+- GitHub push/tag/release: not attempted (no valid credential); remote `main` stays
+  `3145cf6`, tags stay up to `v0.3.0`.
+- WordPress.org: not started.

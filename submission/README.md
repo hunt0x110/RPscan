@@ -6,7 +6,7 @@ Prepared from the plugin source at main commit `76d031811fc0a3513d817c25d852c100
 - Plugin files: 22
 - Uncompressed payload: 434,333 bytes
 - ZIP size: 437,973 bytes (under the WordPress.org 10 MB limit)
-- SHA-256: `103f1d71980413f20857e36ab0bc88c14baf6ed238db5af2b8ab43dfbf225aa5`
+- SHA-256: `0faa850ecd0cbd4fb7b56e96d3c26934d8bcb348ca82644ab8278dee6d2ebe34`
 
 The archive contains a single `rpscan-connector/` root folder, the plugin PHP files, bundled advisory data, translations, `readme.txt`, `changelog.txt`, and the GPL license. It excludes repository reports, security-lab output and screenshot assets. WordPress.org screenshots are stored separately under `wordpress-plugin/assets/` for later copying into the SVN repository's root `assets/` directory after approval.
 

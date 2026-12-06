@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       RPscan
+ * Plugin Name:       rpscan
  * Plugin URI:        https://github.com/hunt0x110/RPscan
  * Description:       WordPress security, health and performance checks with an authenticated, read-only evidence connector. It does not modify site files, posts, users or non-RPscan settings.
- * Version:           0.3.3
+ * Version:           0.3.4
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            hunt0x110
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RPSCAN_CONNECTOR_VERSION', '0.3.3' );
+define( 'RPSCAN_CONNECTOR_VERSION', '0.3.4' );
 define( 'RPSCAN_CONNECTOR_FILE', __FILE__ );
 define( 'RPSCAN_CONNECTOR_DIR', plugin_dir_path( __FILE__ ) );
 

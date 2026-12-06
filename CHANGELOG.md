@@ -2,6 +2,15 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.3.4] - 2026-12-06
+
+### Changed
+
+- The plugin display name is exactly `rpscan` (plugin header and readme title) so
+  the name, the directory slug and the text domain are identical. Version 0.3.3,
+  which is awaiting review, announced `RPscan`; this supersedes it. No option,
+  pairing token, REST route, AI key or scan data changes.
+
 ## [0.3.3] - 2026-12-06
 
 ### Fixed

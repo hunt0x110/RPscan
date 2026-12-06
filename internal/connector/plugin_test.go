@@ -130,11 +130,11 @@ func TestAdminActionsUseCapabilityAndNonce(t *testing.T) {
 func TestPluginMetadataMatchesRelease(t *testing.T) {
 	files := readAll(t, pluginDir(t))
 	main := files["rpscan-connector.php"]
-	if !strings.Contains(main, "Version:           0.3.3") {
-		t.Fatalf("plugin header version must be 0.3.3")
+	if !strings.Contains(main, "Version:           0.3.4") {
+		t.Fatalf("plugin header version must be 0.3.4")
 	}
-	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.3.3' );") {
-		t.Fatalf("plugin constant version must be 0.3.3")
+	if !strings.Contains(main, "define( 'RPSCAN_CONNECTOR_VERSION', '0.3.4' );") {
+		t.Fatalf("plugin constant version must be 0.3.4")
 	}
 	if !strings.Contains(main, "defined( 'ABSPATH' ) || exit;") {
 		t.Fatalf("plugin must block direct access")
@@ -143,8 +143,8 @@ func TestPluginMetadataMatchesRelease(t *testing.T) {
 	if err != nil {
 		t.Fatalf("readme.txt missing: %v", err)
 	}
-	if !strings.Contains(string(readme), "Stable tag: 0.3.3") {
-		t.Fatalf("readme stable tag must be 0.3.3")
+	if !strings.Contains(string(readme), "Stable tag: 0.3.4") {
+		t.Fatalf("readme stable tag must be 0.3.4")
 	}
 	uninstall := files["uninstall.php"]
 	for _, option := range []string{"rpscan_connector_token_hash", "rpscan_connector_audit", "rpscan_connector_allow_insecure_local"} {
@@ -264,6 +264,16 @@ func TestScannerDoesNotClaimUnprovenCritical(t *testing.T) {
 func TestTextDomainMatchesWordPressOrgSlug(t *testing.T) {
 	files := readAll(t, pluginDir(t))
 	main := files["rpscan-connector.php"]
+	if !strings.Contains(main, "Plugin Name:       rpscan\n") {
+		t.Fatalf("plugin display name must be exactly rpscan")
+	}
+	readmeHead, rerr := os.ReadFile(filepath.Join(pluginDir(t), "readme.txt"))
+	if rerr != nil {
+		t.Fatalf("readme.txt missing: %v", rerr)
+	}
+	if !strings.Contains(string(readmeHead), "=== rpscan ===") {
+		t.Fatalf("readme title must be exactly rpscan")
+	}
 	if !strings.Contains(main, "Text Domain:       rpscan\n") {
 		t.Fatalf("plugin header text domain must be rpscan to match the WordPress.org slug")
 	}

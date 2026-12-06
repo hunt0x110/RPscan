@@ -102,6 +102,17 @@ AI Triage.
   environment.
 * The plugin does not send scan reports to RPscan maintainers and does not
   query a live vulnerability feed from wp-admin.
+* Two read-only checks query WordPress.org APIs from your server while a scan
+  runs: the core checksum API (sends only the WordPress version and locale) and
+  the core version-check API (sends no site data). The answer is cached for 12
+  hours. No findings, site URLs or user data leave the site through these calls.
+
+== Upgrade Notice ==
+
+= 0.3.2 =
+Security, health and performance checks with clearer read-only wording, optional
+AI triage transparency and refreshed supply-chain data. Back up the database and
+review the Privacy section before enabling a hosted AI provider.
 
 == Limitations ==
 

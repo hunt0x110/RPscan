@@ -117,12 +117,12 @@ def po(lang, idx):
     for en, tr in T.items():
         dst = tr[idx]
         lines += [f'msgid "{en}"', f'msgstr "{dst}"', '']
-    (OUT / f"rpscan-connector-{lang}.po").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / f"rpscan-{lang}.po").write_text("\n".join(lines), encoding="utf-8")
 
 pot = ['msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '']
 for en in T:
     pot += [f'#: plugin UI', f'msgid "{en}"', 'msgstr ""', '']
-(OUT / "rpscan-connector.pot").write_text("\n".join(pot), encoding="utf-8")
+(OUT / "rpscan.pot").write_text("\n".join(pot), encoding="utf-8")
 
 po("fa_IR", 0)
 po("ru_RU", 1)

@@ -18,5 +18,5 @@ def build(pairs):
     return out + orig + trans
 
 for locale, table in t.items():
-    (d / f"rpscan-connector-{locale}.mo").write_bytes(build(table))
+    (d / f"rpscan-{locale}.mo").write_bytes(build(table))
     print(locale, "strings", len(table))

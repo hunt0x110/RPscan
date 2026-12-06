@@ -2,6 +2,20 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [Unreleased]
+
+### Fixed
+
+- WordPress.org reports `WordPress.WP.I18n.TextDomainMismatch` because the
+  directory slug `rpscan` (derived from the plugin name) did not match the text
+  domain `rpscan-connector`. The plugin header, all translation calls and the
+  bundled `.pot`/`.po`/`.mo` names now use `rpscan`. Nothing else moves: the REST
+  namespace `rpscan/v1`, option names, pairing tokens, admin page slugs and the
+  AI key derivation string are unchanged, so existing installs keep their
+  encrypted keys, scan history and pairing. The `rpscan-connector` text domain
+  mentioned in the 0.3.2 entry below is superseded by this change; that entry is
+  kept as the historical description of 0.3.2.
+
 ## [0.3.2] - 2026-12-06
 
 ### Changed

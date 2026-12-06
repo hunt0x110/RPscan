@@ -10,7 +10,7 @@
  * Author URI:        https://github.com/hunt0x110
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       rpscan-connector
+ * Text Domain:       rpscan
  *
  * @package RPscan_Connector
  */
@@ -46,14 +46,14 @@ require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-admin.php';
  */
 function rpscan_connector_i18n() {
 	$locale = (string) get_option( 'rpscan_connector_locale', 'en_US' );
-	$file   = RPSCAN_CONNECTOR_DIR . 'languages/rpscan-connector-' . $locale . '.mo';
+	$file   = RPSCAN_CONNECTOR_DIR . 'languages/rpscan-' . $locale . '.mo';
 	if ( in_array( $locale, array( 'fa_IR', 'ru_RU' ), true ) && is_readable( $file ) ) {
 		// Loading the .mo directly keeps the site language untouched while the
 		// plugin pages use the locale the administrator selected.
-		load_textdomain( 'rpscan-connector', $file );
+		load_textdomain( 'rpscan', $file );
 		return;
 	}
-	load_plugin_textdomain( 'rpscan-connector', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	load_plugin_textdomain( 'rpscan', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
 add_action( 'init', 'rpscan_connector_i18n' );
 

@@ -254,3 +254,38 @@ func TestScannerDoesNotClaimUnprovenCritical(t *testing.T) {
 		t.Fatalf("core public routes must be allowlisted instead of reported as missing authorization")
 	}
 }
+
+// TestTextDomainMatchesWordPressOrgSlug guards the one mismatch the WordPress.org
+// scanner reports as TextDomainMismatch. The directory slug ("rpscan") is derived
+// from the plugin name, so the plugin header, every translation call and the
+// bundled language files must use the same domain. The AI key derivation string
+// and the REST namespace are deliberately not part of the text domain and must
+// stay unchanged so existing installs keep their encrypted keys and pairings.
+func TestTextDomainMatchesWordPressOrgSlug(t *testing.T) {
+	files := readAll(t, pluginDir(t))
+	main := files["rpscan-connector.php"]
+	if !strings.Contains(main, "Text Domain:       rpscan\n") {
+		t.Fatalf("plugin header text domain must be rpscan to match the WordPress.org slug")
+	}
+	if !strings.Contains(main, "load_plugin_textdomain( 'rpscan',") {
+		t.Fatalf("load_plugin_textdomain must use the rpscan domain")
+	}
+	if !strings.Contains(main, "'languages/rpscan-'") {
+		t.Fatalf("bundled language files must be named rpscan-<locale>.mo")
+	}
+	for name, body := range files {
+		if strings.Contains(body, "'rpscan-connector' )") || strings.Contains(body, "'rpscan-connector')") {
+			t.Fatalf("%s still passes 'rpscan-connector' as a translation domain", name)
+		}
+	}
+	if !strings.Contains(files["includes/class-rpscan-ai.php"], "'rpscan-connector-ai|'") {
+		t.Fatalf("the AI key derivation string must stay stable so stored keys remain readable")
+	}
+	if !strings.Contains(files["includes/class-rpscan-rest.php"], "'rpscan/v1'") {
+		t.Fatalf("the REST namespace must stay rpscan/v1")
+	}
+	langs, err := filepath.Glob(filepath.Join(pluginDir(t), "languages", "rpscan-*.mo"))
+	if err != nil || len(langs) < 2 {
+		t.Fatalf("expected bundled rpscan-<locale>.mo files, got %v (%v)", langs, err)
+	}
+}

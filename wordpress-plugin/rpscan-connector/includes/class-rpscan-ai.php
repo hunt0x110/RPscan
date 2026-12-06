@@ -263,16 +263,16 @@ class RPscan_AI {
 		$model    = isset( $s['model'] ) ? (string) $s['model'] : '';
 		$key      = self::read_key();
 		if ( 'none' === $protocol ) {
-			return new WP_Error( 'rpscan_ai_protocol', __( 'This provider has no adapter yet.', 'rpscan-connector' ) );
+			return new WP_Error( 'rpscan_ai_protocol', __( 'This provider has no adapter yet.', 'rpscan' ) );
 		}
 		if ( '' === $base || '' === $model ) {
-			return new WP_Error( 'rpscan_ai_config', __( 'Configure and test an AI provider first.', 'rpscan-connector' ) );
+			return new WP_Error( 'rpscan_ai_config', __( 'Configure and test an AI provider first.', 'rpscan' ) );
 		}
 		if ( '' === $key && 'ollama' !== $protocol ) {
 			$host = strtolower( (string) wp_parse_url( $base, PHP_URL_HOST ) );
 			$local = in_array( $host, array( '127.0.0.1', 'localhost', '::1' ), true );
 			if ( ! $local ) {
-				return new WP_Error( 'rpscan_ai_key', __( 'No API key is stored for this provider.', 'rpscan-connector' ) );
+				return new WP_Error( 'rpscan_ai_key', __( 'No API key is stored for this provider.', 'rpscan' ) );
 			}
 		}
 		$target = self::check_target( $base );
@@ -289,7 +289,7 @@ class RPscan_AI {
 			)
 		);
 		if ( ! $findings ) {
-			return new WP_Error( 'rpscan_ai_empty', __( 'The last scan has no WARN/FAIL/NOT_RUN finding to triage.', 'rpscan-connector' ) );
+			return new WP_Error( 'rpscan_ai_empty', __( 'The last scan has no WARN/FAIL/NOT_RUN finding to triage.', 'rpscan' ) );
 		}
 		$known = array();
 		foreach ( $findings as $f ) {
@@ -367,12 +367,12 @@ class RPscan_AI {
 				);
 			}
 		}
-		$limitations = array( __( 'AI notes are advisory and never change finding status, severity or confidence.', 'rpscan-connector' ) );
+		$limitations = array( __( 'AI notes are advisory and never change finding status, severity or confidence.', 'rpscan' ) );
 		if ( $used < ceil( count( $findings ) / $batch ) ) {
-			$limitations[] = sprintf( /* translators: 1: annotated, 2: total */ __( 'Annotated %1$d of %2$d findings within the request budget.', 'rpscan-connector' ), count( $notes ), count( $findings ) );
+			$limitations[] = sprintf( /* translators: 1: annotated, 2: total */ __( 'Annotated %1$d of %2$d findings within the request budget.', 'rpscan' ), count( $notes ), count( $findings ) );
 		}
 		if ( $bad > 0 ) {
-			$limitations[] = sprintf( /* translators: %d: batches */ __( '%d response(s) were rejected by the parser.', 'rpscan-connector' ), $bad );
+			$limitations[] = sprintf( /* translators: %d: batches */ __( '%d response(s) were rejected by the parser.', 'rpscan' ), $bad );
 		}
 		return array( 'notes' => array_values( $notes ), 'requests' => $used, 'limitations' => $limitations );
 	}

@@ -153,8 +153,8 @@ Published as [v0.3.2](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) w
   (registry ≥60, no duplicate IDs, contract fields, authorization negatives,
   anonymous-dispatch regression, severity honesty, fixture accuracy, escaping).
 - Visible Chrome run of the real admin UI: 26/26 UI checks, progress
-  `Running 54 / 92 checks`, screenshots under
-  local lab screenshots. Generated run outputs are not retained in the public repository.
+  `Running 54 / 92 checks`. Screenshots were captured in the local lab;
+  generated run output is intentionally not retained in the public repository.
 - Read-only proof: SHA-256 over every site `.php`/`.htaccess` is identical before
   and after a 92-check scan; the pairing token appears in no report.
 - Go suite, `-race`, `gofmt`, `go vet`, Semgrep fixtures and the plugin ZIP build

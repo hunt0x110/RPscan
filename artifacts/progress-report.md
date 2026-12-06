@@ -468,3 +468,15 @@ then the release can run without the value ever appearing in the chat.
   group/world-readable token file.
 - No further credential retries will be attempted; the release is **BLOCKED**
   until the operator provides the token. WordPress.org remains untouched.
+
+## Release attempt 6 (session 14, 2026-12-06) — MCP and local credentials both unauthorised
+
+- GitHub MCP is wired but its credential is rejected: `list_releases` →
+  `401 Bad credentials`, so there is no write path through MCP either.
+- `~/.config/rpscan/github.token` still absent; `GITHUB_TOKEN`/`GH_TOKEN` unset;
+  the MCP token file is unchanged (2026-12-03, 93 bytes).
+- Package verification repeated only where cheap: `sha256sum -c dist/SHA256SUMS`
+  passes for binary, tarball and plugin ZIP; worktree clean at `d87f957`.
+- Firefox opened at https://github.com/settings/personal-access-tokens/new.
+- GitHub release: **BLOCKED** (no credential with `Contents: write`).
+  WordPress.org: untouched.

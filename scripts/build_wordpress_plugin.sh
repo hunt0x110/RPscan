@@ -34,7 +34,9 @@ find "${TMP}/rpscan-connector" -exec touch -t 198001010000 {} +
 
 ARCHIVE="${OUT_DIR}/rpscan-connector-${VERSION}.zip"
 rm -f "${ARCHIVE}"
-( cd "${TMP}" && zip -qrX "${ARCHIVE}" rpscan-connector )
+# Sorted entry order keeps the archive byte-identical between identical builds.
+( cd "${TMP}" && find rpscan-connector -print | LC_ALL=C sort > "${TMP}.list" \
+  && zip -qrX "${ARCHIVE}" -@ < "${TMP}.list" )
 
 echo "built ${ARCHIVE}"
 ( cd "${OUT_DIR}" && sha256sum "rpscan-connector-${VERSION}.zip" > "rpscan-connector-${VERSION}.zip.sha256" )

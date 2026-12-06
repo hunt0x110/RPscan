@@ -79,6 +79,26 @@ which requires the `manage_options` capability **and** a valid REST nonce.
 Remote sites must use HTTPS. Plain HTTP is refused unless the request is to a
 loopback host and "Local labs" is enabled on the settings page.
 
+== Privacy ==
+
+The plugin does not send scan findings to RPscan maintainers. Dashboard checks run
+inside your WordPress site. No external AI provider is contacted unless an
+administrator configures a provider and explicitly starts Test Connection or
+AI Triage.
+
+* Test Connection sends a short, fixed test prompt to the configured endpoint.
+* AI Triage sends selected check metadata (finding ID, check ID, title, category,
+  status, severity and confidence) plus an evidence excerpt capped at 300
+  characters per finding. Requests are batched and limited by the configured
+  request budget.
+* The selected provider may process or retain request data under its own terms
+  and privacy policy. Review those terms before enabling a hosted provider. Do not
+  send findings containing secrets or personal data to an external provider.
+  A local model endpoint can be configured for processing within your own
+  environment.
+* The plugin does not send scan reports to RPscan maintainers and does not
+  query a live vulnerability feed from wp-admin.
+
 == Limitations ==
 
 * Observations come from inside WordPress only. Server, edge and network
@@ -140,9 +160,3 @@ package and must never be installed on a production site.
 * New: AI settings page (non-secret settings only) and help/diagnostics pages.
 * New: light/dark theme, responsive layout, RTL-safe table alignment.
 * Security: REST controller requires capability + nonce + per-user rate limit.
-
-= 0.2.1 =
-* Fix: in-process REST user enumeration check with no loopback dependency.
-
-= 0.2.0 =
-* First release with the authenticated inventory and configuration checks.

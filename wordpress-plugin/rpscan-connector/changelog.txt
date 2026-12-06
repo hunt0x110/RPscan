@@ -1,0 +1,10 @@
+RPscan Connector — historical changelog
+
+Older release notes are kept here to keep readme.txt focused on current releases.
+
+= 0.2.1 =
+* Fixed the in-process REST user-enumeration check without relying on a loopback request.
+
+= 0.2.0 =
+* First release with authenticated inventory and WordPress configuration checks.
+* Pairing token stored as a keyed HMAC; authenticated REST routes with rate limiting and audit logging.

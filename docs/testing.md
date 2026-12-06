@@ -24,7 +24,7 @@ These counts describe one isolated lab run, not a guarantee of security. `WARN` 
 
 - Go formatting, `go vet`, `go test ./...` and the race-enabled Go test suite completed successfully for the release source.
 - Semgrep fixture tests: **7/7 passed**.
-- WordPress connector self-test: **166/166 assertions** on SQLite and **162/162** on MariaDB 11.8.6.
+- WordPress connector self-test: **166/166 assertions** in the recorded 0.3.2 release gate. The available MariaDB 11.8.6 / Multisite evidence belongs to the earlier 0.3.0 connector engine; re-run that matrix on the current ZIP before claiming current-version MariaDB compatibility.
 - The advisory data includes a bundled seed of 100 NVD records. The repository's advisory dataset records 694 unique CVEs and includes a manifest and checksum verification tooling.
 - Release assets were downloaded from the public GitHub release and checked against `SHA256SUMS`.
 

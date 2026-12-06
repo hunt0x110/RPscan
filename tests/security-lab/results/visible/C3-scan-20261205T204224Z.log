@@ -1,6 +1,0 @@
-✓ connector scan http://127.0.0.1:18090 · plugin 0.3.0 · WordPress 7.1.5
-  scan       scan-20261205203340-d514c4 · quick · completed · 75 check(s)
-  status     pass=46 warn=25 fail=0 not_run=3 not_applicable=1 error=0
-  severity   critical=0 high=6 medium=8 low=9
-  output     results/visible-C3-scan.json
-  read-only: the site was only asked for its stored report

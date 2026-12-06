@@ -5,7 +5,7 @@ what it misses and how often it is wrong. Everything here targets
 `127.0.0.1`; nothing is exposed publicly.
 
 Measured results and the full evidence set live in
-[`../../artifacts/security-lab/final-security-validation.md`](../../artifacts/security-lab/final-security-validation.md).
+[the concise testing summary](../../docs/testing.md).
 
 ## What is in this directory
 
@@ -15,7 +15,7 @@ Measured results and the full evidence set live in
 | `plugins/rpscan-lab-safe` | The same features written correctly: `$wpdb->prepare()`, `esc_html()`, `realpath()` allowlist, `escapeshellarg()`, `json_decode()`, `current_user_can()` + nonce |
 | `plugins/rpscan-lab-nometa` | Installed, inactive plugin with no `Version` header (inventory robustness) |
 | `scope.lab.yaml` | RPscan scope limited to `127.0.0.1` with `lab_mode: true` |
-| `results/` | Real outputs from the measured run: direct scan, local audit (before/after the rule fix), connector inventory, AI-guardrail transcript |
+| `results/` | Generated locally when the lab runs. These JSON reports and logs are ignored by Git and are not part of the public repository. |
 | `run-lab.sh` | Re-runs the scan/audit/connector sequence against an already-running lab |
 
 The WordPress source, PHP build, database, salts and pairing tokens live in

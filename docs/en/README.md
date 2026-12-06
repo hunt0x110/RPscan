@@ -67,7 +67,7 @@ go build -trimpath \
 
 ### Install from a GitHub Release
 
-When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0), verify the checksum, extract it, and place `rpscan` on your `PATH`. Verify the downloaded checksum before running it; do not treat an unverified third-party binary as official.
+When a tagged release is available, download the `linux_amd64` archive and its `.sha256` file from the [RPscan Releases page](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2), verify the checksum, extract it, and place `rpscan` on your `PATH`. Verify the downloaded checksum before running it; do not treat an unverified third-party binary as official.
 
 ## 4. Quick start
 
@@ -365,7 +365,7 @@ go build ./...
 go test -race ./...
 ```
 
-Semgrep fixtures are positive/negative for all four rules. Run `bash scripts/test_semgrep_rules.sh`; the script invokes the Semgrep test harness per fixture because Semgrep 1.184.0/Python 3.14 has an upstream crash when a file config is combined with a directory target. The Go harness also executes all four fixtures directly. Real test results, commands and exit codes are recorded in `docs/test-results.md`.
+Semgrep fixtures are positive/negative for all four rules. Run `bash scripts/test_semgrep_rules.sh`; the script invokes the Semgrep test harness per fixture because Semgrep 1.184.0/Python 3.14 has an upstream crash when a file config is combined with a directory target. The Go harness also executes all four fixtures directly. The current release’s test summary, reproduction commands and known limitations are in [`../testing.md`](../testing.md).
 
 The final interface and all 22 captured views are listed in the [English screenshot gallery](screenshots.md). Every image was produced by executing the final binary under a pseudo-TTY against the loopback fixture lab; no output text was manually drawn.
 
@@ -431,14 +431,14 @@ The matrix lists every check as `implemented`, `partial`, `human_review_required
 
 ### 18.5 Verification status for this release
 
-Local verification is recorded in [`../test-results.md`](../test-results.md). Two items are explicitly `NOT_RUN`: the connector plugin was not installed into a live WordPress instance, and no live AI provider was called (both were exercised with loopback fixtures or static checks). GitHub Actions remains disabled for this repository because the publishing token lacks the *Workflows* permission.
+For the current release, see [`../testing.md`](../testing.md). The connector was exercised in a loopback WordPress lab and a compatible hosted AI provider was tested. HTTPS/TLS and external-edge stress/DoS testing remain `NOT_RUN`. No GitHub Actions workflow is currently published, so the checks must be run locally.
 
 ## 19. Security lab (0.2.1)
 
 A real, loopback-only WordPress 7.1.5 lab (PHP 8.5, SQLite drop-in) is included in
 [`tests/security-lab/`](../../tests/security-lab/README.md), together with a vulnerable plugin
 fixture, its safe counterpart and the measured results. Full evidence:
-[`artifacts/security-lab/final-security-validation.md`](../../artifacts/security-lab/final-security-validation.md).
+[`../testing.md`](../testing.md).
 
 Measured on that lab:
 

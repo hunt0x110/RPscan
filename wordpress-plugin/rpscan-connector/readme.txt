@@ -16,12 +16,11 @@ Read-only WordPress security, health and performance dashboard, plus an authenti
 
 == Description ==
 
-RPscan Connector gives a WordPress administrator a real security review from
-inside wp-admin, without installing anything on a laptop. It also exposes the
-same read-only evidence to the RPscan CLI over an authenticated REST surface.
+RPscan gives WordPress administrators a security, health and performance dashboard
+inside wp-admin. An authenticated REST interface exposes the same read-only
+evidence to the RPscan CLI.
 
-The plugin is read-only. It never edits files, settings, posts or users, and it
-never writes to the database outside its own options.
+The plugin is read-only with respect to site content and non-RPscan configuration. It does not modify site files, posts or users. It writes only its own non-autoloaded settings, scan history and audit options.
 
 == What you get ==
 
@@ -29,7 +28,7 @@ never writes to the database outside its own options.
   severity counts and the checks that need attention.
 * Quick Scan, Full Scan and "Re-scan failed checks" with real per-check progress,
   a cancel button and a stored history.
-* 92 independent checks (WordPress 7.1 / PHP 8.5 lab): core and version state,
+* 105 independent checks (WordPress 7.1.5 / PHP 8.5.4 lab): core and version state,
   debug configuration, access control, REST route permissions, plugin/theme
   supply chain, file exposure, upload handling, HTTP security headers, database
   health, caching and performance observations.
@@ -41,8 +40,9 @@ never writes to the database outside its own options.
   (open / needs review / confirmed / accepted).
 * History and a new / resolved / still-open comparison between the last two runs.
 * HTML and JSON export.
-* Optional AI assistance, configured from the CLI only. The plugin stores no key
-  and sends nothing to a provider.
+* Optional AI triage from RPscan's provider settings. API keys are encrypted at
+  rest with AES-256-GCM and are never shown again after saving. AI notes are
+  advisory only and do not change scanner-owned status, severity or confidence.
 
 == REST surface ==
 
@@ -74,8 +74,7 @@ which requires the `manage_options` capability **and** a valid REST nonce.
 
 == Installation ==
 
-1. Upload `rpscan-connector-0.3.0.zip` through Plugins → Add New → Upload Plugin,
-   or copy the `rpscan-connector` directory into `wp-content/plugins/`.
+1. Download `rpscan-connector-0.3.2.zip` from the [RPscan GitHub release](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) and upload it through Plugins → Add New → Upload Plugin, or copy the `rpscan-connector` directory into `wp-content/plugins/`.
 2. Activate the plugin. The RPscan menu appears in wp-admin.
 3. Optional CLI pairing: `rpscan connector pair --site https://your-site.example`
    prints a token once; paste it into Settings → RPscan → Pairing and save.
@@ -114,8 +113,7 @@ non-autoloaded options (last scan, history, audit trail, settings).
 No. Every page and export requires `manage_options`.
 
 = Where is the AI key? =
-In a 0600 file on the scanner host, never in WordPress. Configure it with
-`rpscan ai configure --api-key-file ...`.
+The plugin's AI provider settings store the key encrypted with AES-256-GCM using a site-derived key. The saved key is not displayed again. Replace or delete it from settings when rotating credentials. AI is optional; its notes never replace the scanner's findings or severity.
 
 = What are the test fixtures in the repository? =
 `tests/security-lab/` contains deliberately vulnerable plugins used only to

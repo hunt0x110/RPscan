@@ -80,7 +80,7 @@ $RPSCAN connector scan --site "$SITE" --allow-loopback-http \
 `bash run-lab.sh` runs A and B together and `bash run-visible-tests.sh` runs all
 stages (A, B, C, the invalid-token negative, the dashboard report and the AI
 stage when a key exists) in a visible terminal window. See `results/` for the
-JSON output and `../artifacts/security-lab/final-security-validation.md` for
+JSON output and `../../docs/testing.md` for
 measured results.
 
 ## Vulnerable fixture map

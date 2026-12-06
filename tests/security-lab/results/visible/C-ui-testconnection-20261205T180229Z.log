@@ -1,6 +1,0 @@
-✓ connector http://127.0.0.1:18090 · plugin 0.2.1 · WordPress 7.1.5 · PHP 8.5.4
-  plugins    7 installed
-  themes     3 installed
-  output     results/visible-C-ui-connector.json
-  checks     included
-  read-only: no site file or setting was modified

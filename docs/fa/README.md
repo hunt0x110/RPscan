@@ -68,7 +68,7 @@ go build -trimpath \
 
 ### نصب از GitHub Release
 
-وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. چک‌سام دانلود را قبل از اجرا بررسی کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
+وقتی Release دارای Tag منتشر شود، archive لینوکس amd64 و فایل `.sha256` را از [صفحه Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) دریافت کن، checksum را بررسی کن، فایل را extract کن و `rpscan` را در `PATH` قرار بده. چک‌سام دانلود را قبل از اجرا بررسی کن؛ باینری شخص ثالث تأییدنشده را رسمی فرض نکن.
 
 ## ۴. شروع سریع
 
@@ -364,7 +364,7 @@ go build ./...
 go test -race ./...
 ```
 
-هر چهار rule Semgrep fixture مثبت و منفی دارند. `bash scripts/test_semgrep_rules.sh` را اجرا کن؛ اسکریپت harness تست Semgrep را روی هر fixture جداگانه اجرا می‌کند، چون Semgrep 1.184.0/Python 3.14 در ترکیب config فایل با target دایرکتوری crash داخلی دارد. Harness مستقیم JSON در Go نیز هر چهار fixture را واقعاً اجرا می‌کند. نتایج واقعی، فرمان‌ها و exit codeها در `docs/test-results.md` ثبت شده‌اند.
+هر چهار rule Semgrep fixture مثبت و منفی دارند. `bash scripts/test_semgrep_rules.sh` را اجرا کن؛ اسکریپت harness تست Semgrep را روی هر fixture جداگانه اجرا می‌کند، چون Semgrep 1.184.0/Python 3.14 در ترکیب config فایل با target دایرکتوری crash داخلی دارد. Harness مستقیم JSON در Go نیز هر چهار fixture را واقعاً اجرا می‌کند. خلاصهٔ تست نسخهٔ فعلی، فرمان‌های بازتولید و محدودیت‌ها در [`../testing.md`](../testing.md) آمده است.
 
 رابط نهایی و ۲۲ نمای ثبت‌شده در [گالری تصاویر فارسی](screenshots.md) فهرست شده‌اند. همه‌ی تصاویر با اجرای باینری نهایی زیر pseudo-TTY روی lab محلی تولید شده‌اند؛ هیچ متن خروجی دستی روی تصویر ساخته نشده است.
 
@@ -430,14 +430,14 @@ Spec یک هدف، یک فایل scope، بازه، `max_runs` و `max_duration_
 
 ### ۱۸.۵ وضعیت تأیید این نسخه
 
-تأیید محلی در [`../test-results.md`](../test-results.md) ثبت شده است. دو مورد صریحاً `NOT_RUN` است: افزونهٔ اتصال در یک وردپرس زنده نصب نشده و هیچ provider زندهٔ AI فراخوانی نشده است (هر دو با fixture محلی یا بررسی ایستا آزموده شده‌اند). GitHub Actions برای این مخزن فعال نیست چون توکن انتشار مجوز *Workflows* ندارد.
+خلاصهٔ بررسی نسخهٔ فعلی در [`../testing.md`](../testing.md) است. افزونه در آزمایشگاه WordPress روی loopback اجرا شده و اتصال یک provider سازگار با AI نیز آزمایش شده است. بررسی HTTPS/TLS و فشار روی لبهٔ شبکه برای مقاومت در برابر DoS هنوز `NOT_RUN` است. در حال حاضر Workflow عمومی GitHub Actions منتشر نشده و تست‌های مستندشده باید محلی اجرا شوند.
 
 ## ۱۹. آزمایشگاه امنیتی (0.2.1)
 
 یک آزمایشگاه واقعی WordPress 7.1.5 روی loopback (PHP 8.5 + SQLite drop-in) در
 [`tests/security-lab/`](../../tests/security-lab/README.md) قرار دارد، همراه با افزونهٔ آسیب‌پذیر،
 نسخهٔ سالم متناظر و نتایج اندازه‌گیری‌شده. شواهد کامل:
-[`artifacts/security-lab/final-security-validation.md`](../../artifacts/security-lab/final-security-validation.md).
+[`../testing.md`](../testing.md).
 
 نتیجهٔ اندازه‌گیری در این آزمایشگاه:
 

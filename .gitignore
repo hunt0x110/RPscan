@@ -14,8 +14,8 @@ rpscan-local-report*.json
 *.db
 *.db-shm
 *.db-wal
-artifacts/*.log
-artifacts/tmp/
+/artifacts/
+/tests/security-lab/results/
 
 # Local scope/authorization material
 scope.yaml
@@ -49,8 +49,6 @@ rpscan-connector-inventory.json
 __pycache__/
 *.py[cod]
 
-# Security-lab render intermediates
-artifacts/security-lab/.build/
 
 # Local lab build (PHP binaries, debs, logs)
 tests/security-lab/.build/

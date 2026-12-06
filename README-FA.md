@@ -130,20 +130,22 @@ A03 Software Supply Chain Failures
 - فارسی: [`docs/fa/README.md`](docs/fa/README.md)
 - English: [`docs/en/README.md`](docs/en/README.md)
 - Русский: [`docs/ru/README.md`](docs/ru/README.md)
-- گالری تصاویر: [`docs/fa/screenshots.md`](docs/fa/screenshots.md)
+- گالری تصاویر CLI: [`docs/fa/screenshots.md`](docs/fa/screenshots.md)
+- تصاویر افزونهٔ وردپرس: [`docs/plugin-screenshots.md`](docs/plugin-screenshots.md)
+- خلاصهٔ تست‌های قابل بازتولید: [`docs/testing.md`](docs/testing.md)
 - معماری: [`ARCHITECTURE-FA.md`](ARCHITECTURE-FA.md) · تصمیم‌ها: [`adr/`](adr/)
 
 ## انتشار
 
 - نسخهٔ فعلی: [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2)
-- نسخهٔ پایدار قبلی: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
+- نسخهٔ تاریخی اولیه: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - فایل‌های دانلود: باینری Linux amd64، آرشیو tar.gz، ZIP افزونهٔ وردپرس و `SHA256SUMS`
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-GitHub Actions برای این مخزن **فعال نیست**: توکن انتشار مجوز جداگانهٔ *Workflows* نداشت. Build و تست‌ها محلی اجرا شده و خروجی واقعی در [`docs/test-results.md`](docs/test-results.md) ثبت شده است.
+در حال حاضر Workflow عمومی GitHub Actions در مخزن منتشر نشده است. تست‌ها را محلی اجرا کن و خلاصهٔ نسخه و محدودیت‌ها را در [`docs/testing.md`](docs/testing.md) ببین؛ لاگ‌های نشست و گزارش‌های تولیدشده عمداً در مخزن قرار نمی‌گیرند.
 
 ## محدودیت‌ها
 
@@ -165,4 +167,4 @@ RPscan را فقط روی سیستم‌هایی اجرا کنید که مالک 
 - X: [@rezhunting](https://x.com/rezhunting)
 - گزارش امنیتی: [`SECURITY.md`](SECURITY.md)
 
-مجوز: MIT.
+مجوز CLI: MIT؛ مجوز افزونهٔ وردپرس: GPL-2.0-or-later (فایل LICENSE داخل پوشهٔ افزونه).

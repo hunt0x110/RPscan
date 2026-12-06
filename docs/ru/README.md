@@ -68,7 +68,7 @@ go build -trimpath \
 
 ### Установка из GitHub Release
 
-Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.2.0), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Проверьте checksum скачанного файла перед запуском; непроверенный сторонний бинарник не считается официальным.
+Когда опубликован Release с тегом, скачайте linux amd64 archive и файл `.sha256` со [страницы Releases](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2), проверьте checksum, распакуйте архив и поместите `rpscan` в `PATH`. Проверьте checksum скачанного файла перед запуском; непроверенный сторонний бинарник не считается официальным.
 
 ## 4. Быстрый старт
 
@@ -362,7 +362,7 @@ go build ./...
 go test -race ./...
 ```
 
-Все четыре Semgrep rules имеют positive/negative fixtures. Запускайте `bash scripts/test_semgrep_rules.sh`: скрипт вызывает Semgrep test harness для каждого fixture отдельно, поскольку Semgrep 1.184.0/Python 3.14 падает в upstream при комбинации file config + directory target. Go harness также запускает все четыре fixture напрямую. Реальные результаты, команды и exit codes записаны в `docs/test-results.md`.
+Все четыре Semgrep rules имеют positive/negative fixtures. Запускайте `bash scripts/test_semgrep_rules.sh`: скрипт вызывает Semgrep test harness для каждого fixture отдельно, поскольку Semgrep 1.184.0/Python 3.14 падает в upstream при комбинации file config + directory target. Go harness также запускает все четыре fixture напрямую. Сводка тестов текущего релиза, команды воспроизведения и ограничения доступны в [`../testing.md`](../testing.md).
 
 Финальный интерфейс и все 22 снимка перечислены в [галерее скриншотов](screenshots.md). Все изображения получены запуском финального бинарника под pseudo-TTY на локальном lab; текст вывода не рисовался вручную.
 
@@ -428,14 +428,14 @@ Spec объявляет одну цель, один scope-файл, интерв
 
 ### 18.5 Статус проверки релиза
 
-Локальная проверка зафиксирована в [`../test-results.md`](../test-results.md). Два пункта явно `NOT_RUN`: плагин-коннектор не устанавливался в живой WordPress, и ни один живой AI-provider не вызывался (использовались loopback fixtures и статические проверки). GitHub Actions для репозитория не включён: у токена публикации нет отдельного разрешения *Workflows*.
+Сводка проверки текущего релиза приведена в [`../testing.md`](../testing.md). Коннектор запускался в loopback-лаборатории WordPress, а совместимый hosted AI-provider проходил тест подключения. Проверки HTTPS/TLS и нагрузка на внешнем сетевом периметре для оценки DoS остаются `NOT_RUN`. В репозитории нет опубликованного workflow GitHub Actions, поэтому проверки нужно запускать локально.
 
 ## 19. Лаборатория безопасности (0.2.1)
 
 Реальная лаборатория WordPress 7.1.5 только на loopback (PHP 8.5 + SQLite drop-in) находится в
 [`tests/security-lab/`](../../tests/security-lab/README.md) вместе с уязвимым плагином, его безопасным
 аналогом и измеренными результатами. Полные доказательства:
-[`artifacts/security-lab/final-security-validation.md`](../../artifacts/security-lab/final-security-validation.md).
+[`../testing.md`](../testing.md).
 
 Измерено в лаборатории:
 

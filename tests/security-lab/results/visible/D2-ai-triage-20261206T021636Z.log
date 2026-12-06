@@ -1,6 +1,0 @@
-triaged openai-compatible · deepseek-flash · 30 note(s) · 4 request(s)
-  output     results/visible-B-local-ai.json
-  shared     scan metadata (target kind, mode, status, counts)
-  shared     finding metadata (id, rule, title, category, status, severity, confidence, description)
-  shared     evidence excerpts (redacted, length-capped)
-  unchanged  finding status, severity and confidence keep their scanner values

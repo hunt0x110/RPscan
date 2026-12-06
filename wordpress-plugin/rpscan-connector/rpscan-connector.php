@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       RPscan
  * Plugin URI:        https://github.com/hunt0x110/RPscan
- * Description:       Read-only WordPress security, health and performance dashboard plus an authenticated evidence connector for the RPscan scanner. It never edits files, settings or content.
+ * Description:       WordPress security, health and performance checks with an authenticated, read-only evidence connector. It does not modify site files, posts, users or non-RPscan settings.
  * Version:           0.3.2
  * Requires at least: 5.8
  * Requires PHP:      7.4

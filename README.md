@@ -135,7 +135,7 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 - English: [`docs/en/README.md`](docs/en/README.md)
 - فارسی: [`docs/fa/README.md`](docs/fa/README.md)
 - Русский: [`docs/ru/README.md`](docs/ru/README.md)
-- Security lab: [`tests/security-lab/`](tests/security-lab/README.md) · [`validation report`](artifacts/security-lab/final-security-validation.md)
+- Security lab: [`tests/security-lab/`](tests/security-lab/README.md) · [Testing and verification](docs/testing.md) · [WordPress plugin screenshots](docs/plugin-screenshots.md)
 - Screenshot galleries: [`docs/en/screenshots.md`](docs/en/screenshots.md), [`docs/fa/screenshots.md`](docs/fa/screenshots.md), [`docs/ru/screenshots.md`](docs/ru/screenshots.md)
 - Architecture: [`ARCHITECTURE-FA.md`](ARCHITECTURE-FA.md) · ADRs: [`adr/`](adr/)
 - Data sources: [`docs/data-sources.md`](docs/data-sources.md)
@@ -143,14 +143,14 @@ No category is claimed as fully covered, and no check claims to detect "all OWAS
 ## Release
 
 - Current release: [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2)
-- Previous stable: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
+- Earlier historical release: [`v0.1.0`](https://github.com/hunt0x110/RPscan/releases/tag/v0.1.0)
 - Downloads: Linux amd64 binary, tarball, WordPress plugin ZIP and `SHA256SUMS`
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-GitHub Actions is **not enabled** for this repository: the publishing token did not carry the separate *Workflows* permission. Builds and tests in this project are executed locally and their real output is recorded in [`docs/test-results.md`](docs/test-results.md).
+No GitHub Actions workflow is currently published in this repository. Run the checks locally and consult the concise, current summary in [`docs/testing.md`](docs/testing.md); session logs and generated reports are intentionally not committed.
 
 ## Limitations
 
@@ -160,7 +160,7 @@ GitHub Actions is **not enabled** for this repository: the publishing token did 
 - The connector plugin runs in real WordPress labs: WordPress 7.1.5 / PHP 8.5.4 on SQLite (105 checks, visible admin UI) and on **MariaDB 11.8.6** including a **multisite** conversion (105 checks, 0 errors, `rpscan-core-multisite` PASS). HTTP-header checks execute in the plugin when the server can answer a self-probe (`PHP_CLI_SERVER_WORKERS>=2`). HTTPS/TLS is still `NOT_RUN` (loopback HTTP lab), and DoS resistance is never claimed.
 - AI output is machine-generated prose. It is never treated as a finding.
 - Static candidates are taint/heuristic over-approximations: on a clean WordPress 7.1.5 tree the 0.3.0 rules produced 30 unverified candidates. Path traversal and request-driven option writes without a capability check are covered as candidates; the Connector covers nonce-without-capability handlers in installed plugins, while other access-control logic still needs a human. `--zip` extraction rejects traversal, links and oversized archives.
-- A passive direct scan cannot see plugin logic; the measured lab detected **none** of six injected code flaws without static analysis, while the static rules detected all six as candidates. See [`artifacts/security-lab/final-security-validation.md`](artifacts/security-lab/final-security-validation.md).
+- A passive direct scan cannot see plugin logic; in the documented fixture study, static rules identified the injected code flaws as candidates while direct HTTP checks did not. See [`docs/testing.md`](docs/testing.md) for the scope and limitations of the recorded tests.
 - A live OpenAI-compatible provider (DeepSeek) is exercised with a local 0600 key: `ai status --check` reports the endpoint reachable, and `ai triage` annotates a real 44-finding report without changing any scanner-owned field. Provider cost and availability are the operator's responsibility.
 
 ## Responsible use
@@ -174,4 +174,4 @@ Use RPscan only against systems you own or are explicitly authorized to test. Th
 - X: [@rezhunting](https://x.com/rezhunting)
 - Security reports: see [`SECURITY.md`](SECURITY.md)
 
-License: MIT.
+CLI license: MIT. WordPress connector license: GPL-2.0-or-later (see `wordpress-plugin/rpscan-connector/LICENSE`).

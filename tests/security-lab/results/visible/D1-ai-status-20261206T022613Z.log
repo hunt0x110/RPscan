@@ -1,8 +1,0 @@
-RPscan AI assisted
-  provider   openai-compatible
-  endpoint   https://api.deepseek.com
-  model      deepseek-flash
-  limits     4 requests · 60s timeout · 4096 output tokens
-  data       source code withheld (send_source_code=false)
-  probe      reachable=true model_present=true
-             endpoint reachable; model availability is confirmed on the first request

@@ -8,11 +8,7 @@ Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-This plugin is distributed under the GNU General Public License v2 or later; the
-full text ships as LICENSE inside the plugin directory. The Go CLI in the same
-repository keeps its own MIT license (see the repository root LICENSE).
-
-Read-only WordPress security, health and performance dashboard, plus an authenticated evidence connector for the RPscan CLI.
+Read-only WordPress security, health and performance dashboard with an authenticated REST connector for the RPscan CLI.
 
 == Description ==
 
@@ -97,11 +93,12 @@ loopback host and "Local labs" is enabled on the settings page.
 
 == Screenshots ==
 
-1. Dashboard after a full scan: verdicts, severity counts and the finding table.
-2. Findings with server-side filters and per-finding evidence.
+1. Dashboard after a full scan: last scan status, verdicts and severity counts.
+2. Findings list with filters and evidence details.
 3. AI provider settings with the encrypted key field and Test connection.
-4. Persian dashboard (RTL) after switching the plugin language.
+4. Persian dashboard with a right-to-left layout.
 5. Change monitoring badge listing components that need a rescan.
+6. Russian dashboard showing the localized interface.
 
 == Frequently Asked Questions ==
 

@@ -1,12 +1,13 @@
 # RPscan test results
 
-**Last verification:** 2026-12-06 (Connector 0.3.0 check engine on a live WordPress lab, visible Chrome UI, Go suite, plugin ZIP)
+**Last verification:** 2026-12-06 (0.3.2 release publication; Connector 0.3.0 check engine on a live WordPress lab, visible Chrome UI, Go suite, plugin ZIP)
 **Previous verification:** 2026-12-05 (0.3.0 remote checks, ZIP audit, sanitizer precision; real WordPress 7.1.5)
 **Environment:** Linux amd64, `go1.26.8`, Semgrep `1.184.0`, Python 3 (fixture lab), Google Chrome (documentation renders)
-**Source state:** 0.3.1 source (released tag `v0.3.0`); repository `hunt0x110/RPscan` (per-version evidence below)
+**Source state:** 0.3.2 source, released as tag `v0.3.2` (commit `f089c9f`); repository `hunt0x110/RPscan` (per-version evidence below)
 **Previous run:** 0.1.0, 2026-12-03 — kept in [`../artifacts/final-report-en.md`](../artifacts/final-report-en.md)
 
 | Final release gate (0.3.2) | `go test ./...`, ZIP install, self-test, dataset verify | PASS | gofmt/vet clean, all Go packages ok; `rpscan-connector-0.3.2.zip` (25 archive entries = 21 files + 4 directories, sha256 `4f5d4b43…`) installed from the archive (0.3.2 active, 105 checks, 0 errors); connector self-test 166/166; dataset 694 unique CVEs, `verify_advisories.py` ok; UI name "RPscan", fa/ru switcher; `go test ./...` re-run on the final packaging commit before publication |
+| Publication (0.3.2) | `git push`, tag, release, asset upload, re-download | PASS | tag `v0.3.2` → `f089c9f`; release [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) published with binary, tarball, plugin ZIP and `SHA256SUMS`; downloaded assets verify with `sha256sum -c` and the downloaded binary prints `RPscan 0.3.2` |
 
 ## Connector 0.3.0 + full gate (2026-12-06)
 

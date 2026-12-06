@@ -26,6 +26,18 @@ All notable changes to RPscan are documented here. The format follows Keep a Cha
 - Header checks no longer conclude "header absent" from a failed self-probe;
   they return `NOT_RUN` (regression covered by the connector self-test).
 
+### Released
+
+Published as [v0.3.2](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2) with
+`rpscan_0.3.2_linux_amd64`, `rpscan_0.3.2_linux_amd64.tar.gz`,
+`rpscan-connector-0.3.2.zip` and `SHA256SUMS`:
+
+| Asset | SHA-256 |
+|---|---|
+| `rpscan_0.3.2_linux_amd64` | `3f780e382eef853be971452674f0b78057bd8e19effc3bcdfb8b60e796d2934c` |
+| `rpscan_0.3.2_linux_amd64.tar.gz` | `6300043edfe402c0e0ec60a9bafb910ab65454c709e3803bfbb631a129f449d9` |
+| `rpscan-connector-0.3.2.zip` | `4f5d4b43ea47f3186e733fb9211281d928cd58ef1b34d28d44d3d07cb53eee77` |
+
 ## [0.3.1] - 2026-12-06
 
 ### Added

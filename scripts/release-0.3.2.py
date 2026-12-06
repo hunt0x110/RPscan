@@ -120,14 +120,29 @@ if st != 200:
 print("release:", rel.get("html_url"))
 
 existing = {a["name"]: a for a in rel.get("assets", [])}
+upload_base = (rel.get("upload_url") or "").split("{")[0]
+if not upload_base:
+    sys.exit("release response has no upload_url")
 for name in ASSETS:
     base = os.path.basename(name)
     if base in existing:
         print("asset present:", base); continue
     data = (ROOT / name).read_bytes()
-    st, up = api("POST", f"/releases/{int(rel['id'])}/assets?name={base}", data, raw=True,
-                 ctype="application/octet-stream")
-    if st not in (200, 201):
-        sys.exit(f"upload failed for {base}: HTTP {st}")
-    print("uploaded:", base)
+    # Uploads go to uploads.github.com, which is what upload_url points at;
+    # posting to api.github.com returns a redirect that would drop the body.
+    req = urllib.request.Request(
+        f"{upload_base}?name={urllib.parse.quote(base)}", data=data, method="POST",
+        headers={"Authorization": "Bearer " + TOKEN,
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28",
+                 "Content-Type": "application/octet-stream",
+                 "Content-Length": str(len(data)),
+                 "User-Agent": "rpscan-release"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            up = json.loads(r.read() or b"{}")
+        print("uploaded:", up.get("name"), up.get("size"), "bytes")
+    except urllib.error.HTTPError as e:
+        detail = json.loads(e.read() or b"{}")
+        sys.exit(f"upload failed for {base}: HTTP {e.code} {detail.get('message')}")
 print("done:", f"https://github.com/{REPO}/releases/tag/{TAG}")

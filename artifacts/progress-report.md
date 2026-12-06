@@ -495,3 +495,40 @@ then the release can run without the value ever appearing in the chat.
   The token stays in `~/.config/rpscan/github.token` (0600) for the retry and
   must be revoked and deleted after the release.
 - Publisher script/dry-run reviewed and working up to the write step.
+
+## Release 8 (session 16, 2026-12-06) — PUBLISHED
+
+- Real push failure reproduced with stderr captured: attempt 7's token was
+  metadata-only (`403 Resource not accessible by personal access token`). The
+  credential now at `~/.config/rpscan/github.token` (0600) authenticates as
+  `hunt0x110` with `Contents: Read and write`; `git push origin main` returned
+  `3145cf6..2f8bab0` (exit 0) and later `..f089c9f`. No force push, no history
+  rewrite, no branch-protection bypass.
+- Publisher defects fixed (limited, no behaviour change otherwise): askpass helper
+  moved out of the repository into a temp dir removed on every exit; redacted
+  `git` stderr is now printed on failure; local-tag reuse is checked against HEAD
+  and refuses to move a published tag; asset uploads post to the release
+  `upload_url` (`uploads.github.com`) instead of `api.github.com`, which answered
+  the POST with a redirect that dropped the body (`HTTP 404`).
+- Release created before the upload fix was reused, not recreated; re-running the
+  publisher uploaded only the missing assets.
+- Result:
+  - tag `v0.3.2` (annotated) → `f089c9f`; remote `main` = `f089c9f`
+  - release https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2 (published,
+    not draft, not prerelease)
+  - assets: `rpscan_0.3.2_linux_amd64` (12,738,722 B),
+    `rpscan_0.3.2_linux_amd64.tar.gz` (5,433,583 B),
+    `rpscan-connector-0.3.2.zip` (108,189 B), `SHA256SUMS` (282 B)
+  - independent re-download: `sha256sum -c SHA256SUMS` → OK for all three files;
+    the downloaded binary prints `RPscan 0.3.2`
+- Package facts corrected before publication: the ZIP rebuilt after the plugin
+  LICENSE was added has 25 archive entries (21 files + 4 directories) and sha256
+  `4f5d4b43…`, not the earlier 24-file / `31774739…` figures.
+- Verification on the release commit: `gofmt -l` empty, `go vet ./...` clean,
+  `go test ./...` all packages pass, ZIP identical to source (`diff -r` empty),
+  dataset 694 unique CVEs verified, secret scan of tracked files and full history
+  found no token/private-key patterns.
+- Test status carried from the release gate: PASS 58 / WARN 30 / FAIL 0 /
+  NOT RUN 15 / N/A 2 (105 checks, 0 errors); connector self-test 166/166 SQLite,
+  162/162 MariaDB 11.8.6.
+- WordPress.org: **not started** — waiting for explicit operator approval.

@@ -928,11 +928,11 @@ Limitations unchanged: Bedrock has no adapter; triage uses the configured provid
 
 | Item | Result |
 |---|---|
-| Local version / commit | RPscan **0.3.2**, plugin 0.3.2 (`readme` stable tag matches) |
-| GitHub release | **BLOCKED** — no credential; remote `main` stays at `3145cf6`, tag `v0.3.0` |
+| Local version / commit | RPscan **0.3.2**, plugin 0.3.2 (plugin header, `RPSCAN_CONNECTOR_VERSION`, `readme` stable tag and `internal/buildinfo` all match); release commit `f089c9f` |
+| GitHub release | **PUBLISHED** — tag and release [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2), `main` = `f089c9f` |
 | WordPress.org | **SUBMISSION_BLOCKED** — needs an account/owner action; package prepared |
 | Plugin name | **RPscan** in header, menu, H1, help and readme (slug/text domain unchanged) |
-| ZIP | `dist/rpscan-connector-0.3.2.zip`, 24 files, sha256 `31774739…`; installed **from the archive** (0.3.2 active) |
+| ZIP | `dist/rpscan-connector-0.3.2.zip`, 25 archive entries (21 files + 4 directories), sha256 `4f5d4b43…`; installed **from the archive** (0.3.2 active); `diff -r` against `wordpress-plugin/rpscan-connector/` is empty |
 | Checks | 105 executed, 0 errors; full scan PASS 58 / WARN 30 / FAIL 0 / NOT_RUN 15 / N/A 2 |
 | Self-test | 166/166 (SQLite), 162/162 (MariaDB 11.8.6) |
 | AI | provider manager + encrypted key + real test connection; in-plugin triage tested with a local provider (12 notes/2 requests, invented id dropped, 0 field changes, no key in output); Bedrock unsupported by design |
@@ -941,3 +941,30 @@ Limitations unchanged: Bedrock has no adapter; triage uses the configured provid
 | Cleanup | lab password moved to `LAB_PASS`, internal agent doc removed, credential narration removed from public reports, absolute path removed |
 | NOT_RUN | 15 checks (advisory feed, plugin checksums, 9 HTTP probes on single-threaded PHP, rate-limit, HTTPS redirect, response timing, login throttling) |
 | Secret scan | no tracked secret/key/token values; lab token never in reports |
+
+## 26. Publication evidence (0.3.2, 2026-12-06)
+
+The earlier attempts in sections 24–25 were genuinely blocked; the credential
+that finally worked is a fine-grained token with **Contents: Read and write** on
+`hunt0x110/RPscan`. It is stored at `~/.config/rpscan/github.token` (0600, never
+printed, never placed in a remote URL or a command line).
+
+| Item | Verified value |
+|---|---|
+| Push | `3145cf6..2f8bab0` then `..f089c9f` on `main`; exit 0, no force push |
+| Tag | `v0.3.2` (annotated, `git cat-file -t` = `tag`) → commit `f089c9f` |
+| Release | [`v0.3.2`](https://github.com/hunt0x110/RPscan/releases/tag/v0.3.2), not draft, not prerelease, published 2026-12-06 |
+| Assets | `rpscan_0.3.2_linux_amd64` (12,738,722 B), `rpscan_0.3.2_linux_amd64.tar.gz` (5,433,583 B), `rpscan-connector-0.3.2.zip` (108,189 B), `SHA256SUMS` (282 B) |
+| Re-download check | all four assets downloaded from the public release URL; `sha256sum -c SHA256SUMS` → `OK` for binary, tarball and ZIP; downloaded binary prints `RPscan 0.3.2` |
+| Checksums | binary `3f780e38…`, tarball `6300043e…`, plugin `4f5d4b43…` |
+
+Publication defect found and fixed during this release: the asset uploader posted
+to `api.github.com/.../releases/{id}/assets`, which GitHub answers with a
+redirect that drops the POST body, so uploads failed with `HTTP 404` while the
+release itself was already created. The publisher now posts to the release's
+`upload_url` (`uploads.github.com`), re-checks existing assets before uploading,
+and prints redacted `git` stderr on failure. Re-running it is idempotent: an
+existing tag/release/asset is reused, never overwritten.
+
+Remaining limitations are unchanged (section 25). WordPress.org submission has
+not been started and waits for explicit operator approval.

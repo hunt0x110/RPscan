@@ -1,0 +1,70 @@
+/* RezHunting Security Evidence Connector - admin styles.
+ * Enqueued only on this plugin's own admin pages. Extracted from an inline
+ * <style> block so the stylesheet is cached, versioned and reviewable.
+ */
+.rpscan-wrap{max-width:1180px;margin-right:auto}
+.rpscan-wrap *{box-sizing:border-box}
+.rpscan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.rpscan-card{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.rpscan-card h2{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#646970}
+.rpscan-card .big{font-size:22px;font-weight:600;line-height:1.2;margin:0}
+.rpscan-card .sub{color:#646970;font-size:12px;margin-top:4px}
+.rpscan-metrics{display:flex;flex-wrap:wrap;gap:22px;margin:8px 0 0;padding:0;list-style:none}
+.rpscan-metrics li{min-width:74px}
+.rpscan-metrics .n{font-size:24px;font-weight:600;line-height:1}
+.rpscan-metrics .l{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#646970}
+.rpscan-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.rpscan-ok{background:#d7f0dd;color:#07552a}.rpscan-warn{background:#fdf0c8;color:#5c3d00}
+.rpscan-fail{background:#fbd5d5;color:#7a1010}.rpscan-muted{background:#e9eaee;color:#40464d}
+.rpscan-info{background:#dbeafe;color:#123f7a}
+.rpscan-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.rpscan-actions form{margin:0}
+.rpscan-table-wrap{overflow-x:auto;background:#fff;border:1px solid #dcdcde;border-radius:10px}
+.rpscan-table{width:100%;border-collapse:collapse;margin:0}
+.rpscan-table th,.rpscan-table td{text-align:left;padding:10px 12px;border-bottom:1px solid #edeef1;vertical-align:top;font-size:13px}
+.rpscan-table thead th{background:#fbfbfc;color:#50575e;font-weight:600;position:sticky;top:0}
+.rpscan-table tr:last-child td{border-bottom:0}
+.rpscan-ev{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#3c434a;word-break:break-word;max-width:420px}
+.rpscan-progress{display:none;margin:16px 0;background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:14px 16px}
+.rpscan-progress.is-on{display:block}
+.rpscan-bar{height:10px;background:#edeef1;border-radius:999px;overflow:hidden;margin:8px 0}
+.rpscan-bar > span{display:block;height:100%;width:0;background:#2271b1;transition:width .25s ease}
+.rpscan-log{margin:10px 0 0;padding:0;list-style:none;font-size:12px;color:#50575e;max-height:160px;overflow:auto}
+.rpscan-log li{padding:2px 0}
+.rpscan-meta{color:#646970;font-size:12px}
+.rpscan-detail dl{display:grid;grid-template-columns:180px 1fr;gap:8px 16px;margin:0}
+.rpscan-detail dt{font-weight:600;color:#50575e}
+.rpscan-detail dd{margin:0}
+.rpscan-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:14px 0}
+.rpscan-filters label{display:flex;flex-direction:column;font-size:12px;color:#50575e;gap:4px}
+.rpscan-filters select,.rpscan-filters input{min-width:140px}
+.rpscan-wrap :focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+.rpscan-help code{background:#f0f0f1;padding:1px 5px;border-radius:4px}
+.rpscan-toast{margin:12px 0;padding:10px 14px;border-left:4px solid #2271b1;background:#fff;border-radius:6px;font-size:13px}
+@media (max-width:782px){
+	.rpscan-grid{grid-template-columns:1fr}
+	.rpscan-detail dl{grid-template-columns:1fr}
+	.rpscan-ev{max-width:none}
+}
+.rpscan-theme-toggle{margin-inline-start:auto}
+.rpscan-wrap.rpscan-dark{background:#101214;color:#f0f0f1;padding:18px 20px;border-radius:12px}
+.rpscan-wrap.rpscan-dark h1,.rpscan-wrap.rpscan-dark h2,.rpscan-wrap.rpscan-dark h3,.rpscan-wrap.rpscan-dark p,
+.rpscan-wrap.rpscan-dark li,.rpscan-wrap.rpscan-dark td,.rpscan-wrap.rpscan-dark th,.rpscan-wrap.rpscan-dark dt,
+.rpscan-wrap.rpscan-dark dd,.rpscan-wrap.rpscan-dark label{color:#f0f0f1}
+.rpscan-wrap.rpscan-dark a{color:#72aee6}
+.rpscan-wrap.rpscan-dark .rpscan-card,.rpscan-wrap.rpscan-dark .rpscan-table-wrap,
+.rpscan-wrap.rpscan-dark .rpscan-progress,.rpscan-wrap.rpscan-dark .rpscan-toast{background:#1d2327;border-color:#3c434a;color:#f0f0f1}
+.rpscan-wrap.rpscan-dark .rpscan-table th,.rpscan-wrap.rpscan-dark .rpscan-table td{border-color:#3c434a;color:#f0f0f1}
+.rpscan-wrap.rpscan-dark .rpscan-table thead th{background:#23282d;color:#c3c4c7}
+.rpscan-wrap.rpscan-dark .rpscan-card h2,.rpscan-wrap.rpscan-dark .rpscan-card .sub,
+.rpscan-wrap.rpscan-dark .rpscan-meta,.rpscan-wrap.rpscan-dark .rpscan-log,
+.rpscan-wrap.rpscan-dark .rpscan-filters label{color:#a7aaad}
+.rpscan-wrap.rpscan-dark .rpscan-ev{color:#dcdcde}
+.rpscan-wrap.rpscan-dark code{background:#2c3338;color:#f0f0f1;padding:1px 5px;border-radius:4px}
+.rpscan-wrap.rpscan-dark .button{background:#2c3338;border-color:#4f565c;color:#f0f0f1}
+.rpscan-wrap.rpscan-dark .button-primary{background:#2271b1;border-color:#2271b1;color:#fff}
+.rpscan-wrap.rpscan-dark select,.rpscan-wrap.rpscan-dark input[type=search],.rpscan-wrap.rpscan-dark input[type=text],
+.rpscan-wrap.rpscan-dark input[type=url],.rpscan-wrap.rpscan-dark input[type=number]{background:#2c3338;color:#f0f0f1;border-color:#4f565c}
+[dir=rtl] .rpscan-table th,[dir=rtl] .rpscan-table td{text-align:right}
+[dir=rtl] .rpscan-toast{border-left:0;border-right:4px solid #2271b1}
+@media (prefers-reduced-motion: reduce){.rpscan-bar > span{transition:none}}

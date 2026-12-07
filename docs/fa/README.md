@@ -397,7 +397,7 @@ RPscan را فقط با مجوز اجرا کن. قواعد برنامه، rate l
 
 ### ۱۸.۲ افزونهٔ اتصال وردپرس (اختیاری، فقط‌خواندنی)
 
-افزونهٔ `wordpress-plugin/rpscan-connector` سه مسیر `ping`، `inventory` و `checks` را با احراز هویت و فقط `GET` ارائه می‌دهد.
+افزونهٔ `wordpress-plugin/rezhunting-security-evidence-connector` سه مسیر `ping`، `inventory` و `checks` را با احراز هویت و فقط `GET` ارائه می‌دهد.
 
 ```bash
 bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip

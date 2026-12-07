@@ -89,11 +89,11 @@ Rules the implementation enforces:
 
 ## Optional: WordPress connector plugin
 
-The `wordpress-plugin/rpscan-connector` directory contains a real, standalone plugin. It gives a WordPress administrator a read-only security, health and performance dashboard inside wp-admin (105 registered checks with evidence, remediation and verification per check), and it exposes the same evidence to the CLI through four authenticated routes: `ping`, `inventory`, `checks` and `scan`.
+The `wordpress-plugin/rezhunting-security-evidence-connector` directory contains a real, standalone plugin. It gives a WordPress administrator a read-only security, health and performance dashboard inside wp-admin (105 registered checks with evidence, remediation and verification per check), and it exposes the same evidence to the CLI through four authenticated routes: `ping`, `inventory`, `checks` and `scan`.
 
 ```bash
 ./rpscan connector pair --site https://your-authorized-site.example
-# paste the printed token into Settings → RPscan Connector, then
+# paste the printed token into Settings → RezHunting Security Evidence Connector, then
 ./rpscan connector inventory --site https://your-authorized-site.example
 ./rpscan connector scan --site https://your-authorized-site.example --fail-on warn
 ```
@@ -174,4 +174,4 @@ Use RPscan only against systems you own or are explicitly authorized to test. Th
 - X: [@rezhunting](https://x.com/rezhunting)
 - Security reports: see [`SECURITY.md`](SECURITY.md)
 
-CLI license: MIT. WordPress connector license: GPL-2.0-or-later (see `wordpress-plugin/rpscan-connector/LICENSE`).
+CLI license: MIT. WordPress connector license: GPL-2.0-or-later (see `wordpress-plugin/rezhunting-security-evidence-connector/LICENSE`).

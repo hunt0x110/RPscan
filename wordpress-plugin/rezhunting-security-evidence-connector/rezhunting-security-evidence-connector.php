@@ -1,23 +1,24 @@
 <?php
 /**
- * Plugin Name:       rpscan
+ * Plugin Name:       RezHunting Security Evidence Connector
  * Plugin URI:        https://github.com/hunt0x110/RPscan
- * Description:       WordPress security, health and performance checks with an authenticated, read-only evidence connector. It does not modify site files, posts, users or non-RPscan settings.
- * Version:           0.3.4
+ * Description:       Read-only WordPress security, health and performance checks with an authenticated evidence connector. It does not modify site files, posts, users or settings owned by other plugins.
+ * Version:           0.3.5
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * Author:            hunt0x110
- * Author URI:        https://github.com/hunt0x110
+ * Author:            rezhunting
+ * Author URI:        https://profiles.wordpress.org/rezhunting/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       rpscan
+ * Text Domain:       rezhunting-security-evidence-connector
+ * Domain Path:       /languages
  *
  * @package RPscan_Connector
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RPSCAN_CONNECTOR_VERSION', '0.3.4' );
+define( 'RPSCAN_CONNECTOR_VERSION', '0.3.5' );
 define( 'RPSCAN_CONNECTOR_FILE', __FILE__ );
 define( 'RPSCAN_CONNECTOR_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -46,14 +47,17 @@ require_once RPSCAN_CONNECTOR_DIR . 'includes/class-rpscan-admin.php';
  */
 function rpscan_connector_i18n() {
 	$locale = (string) get_option( 'rpscan_connector_locale', 'en_US' );
-	$file   = RPSCAN_CONNECTOR_DIR . 'languages/rpscan-' . $locale . '.mo';
+	$file   = RPSCAN_CONNECTOR_DIR . 'languages/rezhunting-security-evidence-connector-' . $locale . '.mo';
 	if ( in_array( $locale, array( 'fa_IR', 'ru_RU' ), true ) && is_readable( $file ) ) {
 		// Loading the .mo directly keeps the site language untouched while the
 		// plugin pages use the locale the administrator selected.
-		load_textdomain( 'rpscan', $file );
+		load_textdomain( 'rezhunting-security-evidence-connector', $file );
 		return;
 	}
-	load_plugin_textdomain( 'rpscan', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	// No explicit plugin locale: WordPress loads the catalogue for the site locale
+	// automatically because the header declares Domain Path: /languages. Calling
+	// load_plugin_textdomain() here as well is redundant since WordPress 4.6 and
+	// is reported as discouraged by Plugin Check.
 }
 add_action( 'init', 'rpscan_connector_i18n' );
 
@@ -80,6 +84,7 @@ function rpscan_connector_boot() {
 	if ( is_admin() ) {
 		$admin = new RPscan_Admin();
 		add_action( 'admin_menu', array( $admin, 'register_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $admin, 'enqueue_assets' ) );
 		add_action( 'admin_post_rpscan_connector_save', array( $admin, 'handle_save' ) );
 		add_action( 'admin_post_rpscan_connector_revoke', array( $admin, 'handle_revoke' ) );
 		add_action( 'admin_post_rpscan_scan_run', array( $admin, 'handle_scan' ) );

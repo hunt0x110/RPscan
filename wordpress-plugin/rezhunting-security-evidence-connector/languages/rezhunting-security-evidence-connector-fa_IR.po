@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: RPscan Connector\n"
+"Project-Id-Version: RezHunting Security Evidence Connector\n"
 "Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: rpscan-build-translations\n"
+"X-Generator: rezhunting-security-evidence-connector-build-translations\n"
 
 msgid "RPscan Connector"
 msgstr "کانکتور RPscan"

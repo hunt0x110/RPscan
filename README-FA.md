@@ -85,11 +85,11 @@ ollama pull qwen2.5:7b
 
 ## اختیاری: افزونهٔ اتصال وردپرس
 
-پوشهٔ `wordpress-plugin/rpscan-connector` یک افزونهٔ واقعی و مستقل است: یک داشبورد امنیت/سلامت/عملکرد فقط‌خواندنی داخل wp-admin با ۱۰۵ بررسی ثبت‌شده (هر بررسی با Evidence، راهکار و روش Verification)، و همان شواهد از طریق چهار مسیر احراز‌هویت‌شده برای CLI: `ping`، `inventory`، `checks` و `scan`.
+پوشهٔ `wordpress-plugin/rezhunting-security-evidence-connector` یک افزونهٔ واقعی و مستقل است: یک داشبورد امنیت/سلامت/عملکرد فقط‌خواندنی داخل wp-admin با ۱۰۵ بررسی ثبت‌شده (هر بررسی با Evidence، راهکار و روش Verification)، و همان شواهد از طریق چهار مسیر احراز‌هویت‌شده برای CLI: `ping`، `inventory`، `checks` و `scan`.
 
 ```bash
 ./rpscan connector pair --site https://your-authorized-site.example
-# توکن چاپ‌شده را در Settings → RPscan Connector وارد کنید، سپس
+# توکن چاپ‌شده را در Settings → RezHunting Security Evidence Connector وارد کنید، سپس
 ./rpscan connector inventory --site https://your-authorized-site.example
 ./rpscan connector scan --site https://your-authorized-site.example --fail-on warn
 ```

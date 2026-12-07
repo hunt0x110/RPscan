@@ -48,7 +48,7 @@ func (a *app) connectorUsage() {
 	fmt.Fprintln(w, "  rpscan connector list")
 	fmt.Fprintln(w, "  rpscan connector forget --site https://blog.example")
 	fmt.Fprintln(w)
-	fmt.Fprintln(w, "The plugin lives in wordpress-plugin/rpscan-connector. Pairing prints a token")
+	fmt.Fprintln(w, "The plugin lives in wordpress-plugin/rezhunting-security-evidence-connector. Pairing prints a token")
 	fmt.Fprintln(w, "once; paste it into Settings → RPscan Connector. Tokens are stored with 0600")
 	fmt.Fprintln(w, "permissions and never written into reports. Remote sites must use HTTPS.")
 }

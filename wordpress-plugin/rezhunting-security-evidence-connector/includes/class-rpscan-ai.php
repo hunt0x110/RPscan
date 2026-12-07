@@ -22,6 +22,55 @@ class RPscan_AI {
 	const CIPHER = 'aes-256-gcm';
 
 	/**
+	 * Option that holds the AI master switch (mode) and the non-secret endpoint.
+	 * The name is historical and is kept on purpose: renaming it would silently
+	 * drop the mode an existing installation already saved.
+	 */
+	const MODE_OPTION = 'rpscan_connector_ai';
+
+	/**
+	 * The AI master switch.
+	 *
+	 * `disabled` is the default and the only safe default: every code path that
+	 * could reach a provider checks this first. Anything unrecognised also falls
+	 * back to `disabled`, so a corrupted or hand-edited option can never widen
+	 * behaviour.
+	 *
+	 * @return string disabled|assisted|bounded
+	 */
+	public static function mode() {
+		$raw  = get_option( self::MODE_OPTION, array() );
+		$raw  = is_array( $raw ) ? $raw : array();
+		$mode = isset( $raw['mode'] ) ? (string) $raw['mode'] : 'disabled';
+		return in_array( $mode, array( 'assisted', 'bounded' ), true ) ? $mode : 'disabled';
+	}
+
+	/**
+	 * Whether outbound AI traffic is allowed at all.
+	 *
+	 * This is the server-side gate the review asked for. Hiding a button in the
+	 * admin UI is not enforcement; both the connection test and the triage call
+	 * consult this method before any HTTP request is built.
+	 *
+	 * @return bool
+	 */
+	public static function enabled() {
+		return 'disabled' !== self::mode();
+	}
+
+	/**
+	 * Whether the administrator explicitly confirmed that scan data may be sent
+	 * to the configured provider. Separate from `enabled()`: enabling AI does not
+	 * by itself grant consent to transmit findings and evidence excerpts.
+	 *
+	 * @return bool
+	 */
+	public static function consent() {
+		$s = self::settings();
+		return ! empty( $s['consent'] );
+	}
+
+	/**
 	 * Supported providers and the protocol each one speaks. Model IDs are not
 	 * baked in: the administrator enters the model that the provider documents.
 	 *
@@ -167,6 +216,7 @@ class RPscan_AI {
 				'protocol' => $providers[ $id ]['protocol'],
 				'base_url' => $base,
 				'model'    => $model,
+				'consent'  => ! empty( $in['consent'] ),
 				'timeout'  => max( 5, min( 120, isset( $in['timeout'] ) ? (int) $in['timeout'] : 30 ) ),
 				'requests' => max( 1, min( 25, isset( $in['requests'] ) ? (int) $in['requests'] : 4 ) ),
 				'updated'  => gmdate( 'c' ),
@@ -257,22 +307,28 @@ class RPscan_AI {
 	 * @return array|WP_Error {notes: array, requests: int, limitations: array}
 	 */
 	public static function triage( $scan ) {
+		if ( ! self::enabled() ) {
+			return new WP_Error( 'rpscan_ai_disabled', __( 'AI is disabled, so nothing was sent. Enable a mode first.', 'rezhunting-security-evidence-connector' ) );
+		}
+		if ( ! self::consent() ) {
+			return new WP_Error( 'rpscan_ai_no_consent', __( 'Confirm that scan findings may be sent to the provider before running triage.', 'rezhunting-security-evidence-connector' ) );
+		}
 		$s        = self::settings();
 		$protocol = isset( $s['protocol'] ) ? (string) $s['protocol'] : 'openai';
 		$base     = isset( $s['base_url'] ) ? (string) $s['base_url'] : '';
 		$model    = isset( $s['model'] ) ? (string) $s['model'] : '';
 		$key      = self::read_key();
 		if ( 'none' === $protocol ) {
-			return new WP_Error( 'rpscan_ai_protocol', __( 'This provider has no adapter yet.', 'rpscan' ) );
+			return new WP_Error( 'rpscan_ai_protocol', __( 'This provider has no adapter yet.', 'rezhunting-security-evidence-connector' ) );
 		}
 		if ( '' === $base || '' === $model ) {
-			return new WP_Error( 'rpscan_ai_config', __( 'Configure and test an AI provider first.', 'rpscan' ) );
+			return new WP_Error( 'rpscan_ai_config', __( 'Configure and test an AI provider first.', 'rezhunting-security-evidence-connector' ) );
 		}
 		if ( '' === $key && 'ollama' !== $protocol ) {
 			$host = strtolower( (string) wp_parse_url( $base, PHP_URL_HOST ) );
 			$local = in_array( $host, array( '127.0.0.1', 'localhost', '::1' ), true );
 			if ( ! $local ) {
-				return new WP_Error( 'rpscan_ai_key', __( 'No API key is stored for this provider.', 'rpscan' ) );
+				return new WP_Error( 'rpscan_ai_key', __( 'No API key is stored for this provider.', 'rezhunting-security-evidence-connector' ) );
 			}
 		}
 		$target = self::check_target( $base );
@@ -289,7 +345,7 @@ class RPscan_AI {
 			)
 		);
 		if ( ! $findings ) {
-			return new WP_Error( 'rpscan_ai_empty', __( 'The last scan has no WARN/FAIL/NOT_RUN finding to triage.', 'rpscan' ) );
+			return new WP_Error( 'rpscan_ai_empty', __( 'The last scan has no WARN/FAIL/NOT_RUN finding to triage.', 'rezhunting-security-evidence-connector' ) );
 		}
 		$known = array();
 		foreach ( $findings as $f ) {
@@ -367,12 +423,12 @@ class RPscan_AI {
 				);
 			}
 		}
-		$limitations = array( __( 'AI notes are advisory and never change finding status, severity or confidence.', 'rpscan' ) );
+		$limitations = array( __( 'AI notes are advisory and never change finding status, severity or confidence.', 'rezhunting-security-evidence-connector' ) );
 		if ( $used < ceil( count( $findings ) / $batch ) ) {
-			$limitations[] = sprintf( /* translators: 1: annotated, 2: total */ __( 'Annotated %1$d of %2$d findings within the request budget.', 'rpscan' ), count( $notes ), count( $findings ) );
+			$limitations[] = sprintf( /* translators: 1: annotated, 2: total */ __( 'Annotated %1$d of %2$d findings within the request budget.', 'rezhunting-security-evidence-connector' ), count( $notes ), count( $findings ) );
 		}
 		if ( $bad > 0 ) {
-			$limitations[] = sprintf( /* translators: %d: batches */ __( '%d response(s) were rejected by the parser.', 'rpscan' ), $bad );
+			$limitations[] = sprintf( /* translators: %d: batches */ __( '%d response(s) were rejected by the parser.', 'rezhunting-security-evidence-connector' ), $bad );
 		}
 		return array( 'notes' => array_values( $notes ), 'requests' => $used, 'limitations' => $limitations );
 	}
@@ -428,6 +484,9 @@ class RPscan_AI {
 	 * @return array {ok: bool, message: string, latency_ms: int}
 	 */
 	public static function test_connection() {
+		if ( ! self::enabled() ) {
+			return array( 'ok' => false, 'message' => 'AI is disabled. No request was sent. Set Mode to assisted or bounded first.', 'latency_ms' => 0 );
+		}
 		$s = self::settings();
 		$protocol = isset( $s['protocol'] ) ? (string) $s['protocol'] : 'openai';
 		$base     = isset( $s['base_url'] ) ? (string) $s['base_url'] : '';

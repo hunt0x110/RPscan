@@ -42,9 +42,9 @@ reporting `NOT RUN`.
 docker exec rpscan-mariadb-lab php8.5 /var/www/wp-cli.phar --path=/var/www/wordpress --allow-root \
   core install --url=http://127.0.0.1:18091 --title="RPscan MariaDB Lab" \
   --admin_user=labadmin --admin_password='${LAB_PASS}' --admin_email=labadmin@example.invalid --skip-email
-docker cp ../../wordpress-plugin/rpscan-connector rpscan-mariadb-lab:/var/www/wordpress/wp-content/plugins/
+docker cp ../../wordpress-plugin/rezhunting-security-evidence-connector rpscan-mariadb-lab:/var/www/wordpress/wp-content/plugins/
 docker exec rpscan-mariadb-lab php8.5 /var/www/wp-cli.phar --path=/var/www/wordpress --allow-root \
-  plugin activate rpscan-connector
+  plugin activate rezhunting-security-evidence-connector
 docker cp plugin-selftest.php rpscan-mariadb-lab:/var/www/
 docker exec -e LAB_HOST=127.0.0.1:18091 rpscan-mariadb-lab php8.5 /var/www/plugin-selftest.php /var/www/wordpress
 ```

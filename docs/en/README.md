@@ -398,7 +398,7 @@ The passive scanning, local audit, Semgrep and advisory behaviour described abov
 
 ### 18.2 WordPress connector plugin (optional, read-only)
 
-The plugin in `wordpress-plugin/rpscan-connector` exposes `ping`, `inventory` and `checks` over three authenticated `GET` routes.
+The plugin in `wordpress-plugin/rezhunting-security-evidence-connector` exposes `ping`, `inventory` and `checks` over three authenticated `GET` routes.
 
 ```bash
 bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip

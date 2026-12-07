@@ -24,4 +24,4 @@ python3 scripts/update_manifest.py        # rewrites manifest + checksums
 ```
 
 The connector never downloads this file at runtime. It ships a copy under
-`wordpress-plugin/rpscan-connector/data/advisories.json` for offline matching.
+`wordpress-plugin/rezhunting-security-evidence-connector/data/advisories.json` for offline matching.

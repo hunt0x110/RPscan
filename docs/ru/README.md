@@ -395,7 +395,7 @@ go test -race ./...
 
 ### 18.2 Плагин-коннектор WordPress (опционально, read-only)
 
-Плагин в `wordpress-plugin/rpscan-connector` предоставляет `ping`, `inventory` и `checks` через три аутентифицированных `GET`-маршрута.
+Плагин в `wordpress-plugin/rezhunting-security-evidence-connector` предоставляет `ping`, `inventory` и `checks` через три аутентифицированных `GET`-маршрута.
 
 ```bash
 bash scripts/build_wordpress_plugin.sh          # dist/rpscan-connector-0.2.0.zip

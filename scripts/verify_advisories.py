@@ -31,7 +31,7 @@ for r in rows:
         errors.append(f"{r['id']}: no upper version bound")
     if r["severity"] not in ("critical", "high", "medium", "low", "info", "unknown"):
         errors.append(f"{r['id']}: bad severity")
-bundle = pathlib.Path(__file__).resolve().parent.parent / "wordpress-plugin/rpscan-connector/data/advisories.json"
+bundle = pathlib.Path(__file__).resolve().parent.parent / "wordpress-plugin/rezhunting-security-evidence-connector/data/advisories.json"
 if bundle.exists():
     plugin_rows = json.loads(bundle.read_text())
     plugin_ids = {r.get("id") for r in plugin_rows}

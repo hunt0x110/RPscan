@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile the connector translation table into gettext .mo binaries."""
 import json, struct, pathlib
-d = pathlib.Path("wordpress-plugin/rpscan-connector/languages")
+d = pathlib.Path("wordpress-plugin/rezhunting-security-evidence-connector/languages")
 t = json.loads((d / ".translations.json").read_text())
 
 def build(pairs):
@@ -18,5 +18,5 @@ def build(pairs):
     return out + orig + trans
 
 for locale, table in t.items():
-    (d / f"rpscan-{locale}.mo").write_bytes(build(table))
+    (d / f"rezhunting-security-evidence-connector-{locale}.mo").write_bytes(build(table))
     print(locale, "strings", len(table))

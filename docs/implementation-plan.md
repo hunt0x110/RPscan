@@ -155,7 +155,7 @@ Status values: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`, `WAIVED`.
 | AI triage (additive annotations) | `internal/ai`, `internal/cli/ai.go` | Implemented |
 | Bounded autonomous jobs + audit log | `internal/jobs`, `internal/cli/jobs.go` | Implemented |
 | WordPress connector client | `internal/connector` | Implemented |
-| WordPress connector plugin | `wordpress-plugin/rpscan-connector` | Implemented; runtime WordPress test `NOT_RUN` |
+| WordPress connector plugin | `wordpress-plugin/rezhunting-security-evidence-connector` | Implemented; runtime WordPress test `NOT_RUN` |
 | OWASP Top 10:2025 coverage matrix | `internal/owasp`, `internal/cli/owasp.go` | Implemented as documentation + CLI surface |
 | Reporting | `contracts.Report.AIAssistance` (optional) | Implemented, schema-validated |
 | Task scheduler | `internal/jobs.Runner` | Implemented with hard budgets |

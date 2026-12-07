@@ -69,6 +69,84 @@ class RPscan_Scanner {
 	}
 
 	/**
+	 * Decide whether a file really sits inside a served web root.
+	 *
+	 * `ABSPATH` is the WordPress install directory, not the document root: on a
+	 * site installed in a subdirectory the document root is a parent of ABSPATH,
+	 * and a file next to ABSPATH is still fetchable. The old check compared a
+	 * `realpath()` result against `realpath( ABSPATH )` with `strpos()`, which also
+	 * reported `/var/www/html-backup` as "inside" `/var/www/html`.
+	 *
+	 * Three outcomes are possible and only two of them are provable:
+	 *
+	 * - `inside`  the canonical path is strictly under a resolved web root.
+	 * - `outside` a resolved document root exists and the path is not under it.
+	 * - `unknown` no root could be resolved, or the path cannot be canonicalised
+	 *   (missing file, broken symlink, unreadable parent). Never reported as
+	 *   private, because that would be an unproven claim.
+	 *
+	 * @param string $path Absolute path to test.
+	 * @return array{exists: bool, state: string, detail: string}
+	 */
+	private static function exposure( $path ) {
+		$path = (string) $path;
+		if ( '' === $path ) {
+			return array( 'exists' => false, 'state' => 'unknown', 'detail' => 'no path configured' );
+		}
+
+		$exists = file_exists( $path );
+		$real   = realpath( $path );
+		$note   = '';
+		if ( false === $real ) {
+			// The file may not exist yet: canonicalise the parent instead so the
+			// directory the log would be written into can still be judged.
+			$parent = realpath( dirname( $path ) );
+			if ( false !== $parent ) {
+				$real = rtrim( $parent, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR . basename( $path );
+				$note = ' (file not created yet; judged by its parent directory)';
+			}
+		}
+		if ( false === $real ) {
+			return array( 'exists' => $exists, 'state' => 'unknown', 'detail' => 'path could not be canonicalised (missing, unreadable or a broken symlink)' );
+		}
+
+		$roots = array();
+		$doc   = isset( $_SERVER['DOCUMENT_ROOT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : '';
+		if ( '' !== $doc ) {
+			$doc_real = realpath( $doc );
+			if ( false !== $doc_real ) {
+				$roots[] = $doc_real;
+			}
+		}
+		$doc_known = (bool) $roots;
+
+		$abspath_real = realpath( ABSPATH );
+		if ( false !== $abspath_real ) {
+			// Always include the WordPress root: it is provably served.
+			$roots[] = $abspath_real;
+		}
+
+		if ( ! $roots ) {
+			return array( 'exists' => $exists, 'state' => 'unknown', 'detail' => 'neither the document root nor the WordPress root could be resolved' );
+		}
+
+		foreach ( $roots as $root ) {
+			$root = rtrim( $root, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR;
+			if ( 0 === strpos( $real, $root ) ) {
+				return array( 'exists' => $exists, 'state' => 'inside', 'detail' => 'inside the web root ' . $root . $note );
+			}
+		}
+
+		if ( $doc_known ) {
+			return array( 'exists' => $exists, 'state' => 'outside', 'detail' => 'outside the document root' . $note );
+		}
+
+		// WordPress lives somewhere inside the tree but the real document root is
+		// not visible from PHP, so "outside" cannot be proven.
+		return array( 'exists' => $exists, 'state' => 'unknown', 'detail' => 'the document root is not visible from PHP, so reachability cannot be proven' . $note );
+	}
+
+	/**
 	 * Whether a self-HTTP probe is safe here. Single-threaded php -S deadlocks
 	 * on a request to itself, so those checks are skipped unless the server was
 	 * started with worker processes.
@@ -357,7 +435,6 @@ class RPscan_Scanner {
 				if ( false !== strpos( $path, '/vendor/' ) || false !== strpos( $path, '/node_modules/' ) ) { continue; }
 				$size = (int) $file->getSize();
 				if ( $size > 262144 || 0 === $size ) { continue; }
-				$code = @file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- local bounded read.
 				if ( false === $code ) { continue; }
 				$files++;
 				$bytes += $size;
@@ -703,6 +780,7 @@ class RPscan_Scanner {
 			// WP 6.6+ writes on / auto-on / off / auto-off; older sites use yes / no.
 			// Querying only 'yes' returned zero on modern WordPress and produced a
 			// false PASS, so all enabled spellings are counted.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a read-only observation over core tables; no WordPress API exposes this aggregate
 			$row = $wpdb->get_row( "SELECT COUNT(*) c, COALESCE(SUM(LENGTH(option_value)),0) s FROM {$wpdb->options} WHERE autoload IN ('yes','on','auto-on')" );
 			if ( ! $row ) { return self::result( 'rpscan-db-autoload-size', 'db', 'Autoloaded options size', 'not_run', 'medium', 'low', 'could not query options (driver may differ)' ); }
 			$kb = (int) round( ( (int) $row->s ) / 1024 );
@@ -715,6 +793,7 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-db-suspicious-options', 'category' => 'db', 'title' => 'Suspicious option names', 'severity' => 'high', 'quick' => false, 'run' => function () {
 			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a read-only observation over core tables; no WordPress API exposes this aggregate
 			$rows = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%eval%' OR option_name LIKE '%shell%' OR option_name LIKE '%base64%' LIMIT 10" );
 			$n = is_array( $rows ) ? count( $rows ) : 0;
 			return self::result( 'rpscan-db-suspicious-options', 'db', 'Suspicious option names', $n > 0 ? 'warn' : 'pass', 'high', 'low', $n . ' option name(s) matched suspicious patterns', $n ? 'Review matched options manually.' : '' );
@@ -896,6 +975,7 @@ class RPscan_Scanner {
 			$missing = array();
 			foreach ( $required as $t ) {
 				$name = $wpdb->prefix . $t;
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a read-only observation over core tables; no WordPress API exposes this aggregate
 				$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $name ) );
 				if ( ! $found ) { $missing[] = $name; }
 			}
@@ -919,8 +999,16 @@ class RPscan_Scanner {
 				return self::result( 'rpscan-db-error-log', 'db', 'PHP error log file', 'pass', 'medium', 'medium', 'WP_DEBUG_LOG is not enabled' );
 			}
 			$exists = file_exists( $path );
-			$inside = 0 === strpos( (string) realpath( $path ), (string) realpath( ABSPATH ) );
-			return self::result( 'rpscan-db-error-log', 'db', 'PHP error log file', $exists ? ( $inside ? 'warn' : 'pass' ) : 'not_run', 'medium', 'medium', $exists ? 'log file exists' . ( $inside ? ' inside the web root (basename ' . basename( $path ) . ')' : ' outside the web root' ) : 'log path configured but the file does not exist yet', $inside ? 'Move the debug log outside the document root.' : '' );
+			$where  = self::exposure( $path );
+			if ( ! $exists && 'inside' !== $where['state'] && 'outside' !== $where['state'] ) {
+				return self::result( 'rpscan-db-error-log', 'db', 'PHP error log file', 'not_run', 'medium', 'low', 'log path is configured but the file does not exist yet and its reachability is unknown: ' . $where['detail'] );
+			}
+			// Only an unprovable location is reported as unknown; a proven location is
+			// reported as WARN when it is reachable and PASS when it is not.
+			$status    = 'unknown' === $where['state'] ? 'not_run' : ( 'inside' === $where['state'] ? 'warn' : 'pass' );
+			$confidence = 'unknown' === $where['state'] ? 'low' : 'high';
+			$evidence  = ( $exists ? 'log file exists' : 'log path configured, file not created yet' ) . '; ' . $where['detail'] . ( 'unknown' === $where['state'] ? ' - storage location NOT proven public or private' : '' );
+			return self::result( 'rpscan-db-error-log', 'db', 'PHP error log file', $status, 'medium', $confidence, $evidence, 'inside' === $where['state'] ? 'Move the debug log outside the document root.' : '' );
 		} );
 
 		$d[] = array( 'id' => 'rpscan-config-login-rate-limit', 'category' => 'config', 'title' => 'Login rate limiting', 'severity' => 'medium', 'quick' => false, 'run' => function () {
@@ -1017,11 +1105,13 @@ class RPscan_Scanner {
 		} );
 		$d[] = array( 'id' => 'rpscan-db-transient-bloat', 'category' => 'db', 'title' => 'Expired transients', 'severity' => 'low', 'quick' => true, 'run' => function () {
 			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a read-only observation over core tables; no WordPress API exposes this aggregate
 			$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value < %d", $wpdb->esc_like( '_transient_timeout_' ) . '%', time() ) );
 			return self::result( 'rpscan-db-transient-bloat', 'db', 'Expired transients', $n > 2000 ? 'warn' : 'pass', 'low', 'medium', $n . ' expired transient(s) still stored', $n > 2000 ? 'Clean expired transients (wp transient delete --expired on a schedule).' : '' );
 		} );
 		$d[] = array( 'id' => 'rpscan-db-post-revisions', 'category' => 'db', 'title' => 'Post revisions', 'severity' => 'info', 'quick' => true, 'run' => function () {
 			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a read-only observation over core tables; no WordPress API exposes this aggregate
 			$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" );
 			return self::result( 'rpscan-db-post-revisions', 'db', 'Post revisions', 'pass', 'info', 'high', $n . ' revision row(s) stored' );
 		} );
@@ -1130,7 +1220,14 @@ class RPscan_Scanner {
 			$cache = null;
 			return null;
 		}
-		$raw  = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- local bundled data.
+		// The dataset used to be decoded from an unset variable, so the bundled
+		// advisory seed silently resolved to null and every version comparison was
+		// NOT RUN. Read it for real and treat an unreadable file as absent.
+		$raw = file_get_contents( $file );
+		if ( false === $raw || '' === $raw ) {
+			$cache = null;
+			return null;
+		}
 		$rows = json_decode( $raw, true );
 		if ( ! is_array( $rows ) || ! $rows ) {
 			$cache = null;

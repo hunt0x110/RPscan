@@ -2,6 +2,65 @@
 
 All notable changes to RPscan are documented here. The format follows Keep a Changelog and the project uses semantic versioning for released versions.
 
+## [0.3.5] - 2026-12-07
+
+WordPress.org review fixes for the submission that was under review as `rpscan`
+0.3.4. Nothing internal is renamed: option names, the pairing HMAC option, the AI
+key-derivation salt and the `rpscan/v1` REST namespace are unchanged, so an
+in-place upgrade keeps settings, pairings and encrypted keys.
+
+### Changed
+
+- The plugin is now **RezHunting Security Evidence Connector** with slug and text
+  domain `rezhunting-security-evidence-connector`, matching the plugin header,
+  the readme title, `Domain Path: /languages` and the language file names. The
+  previous name was too close to an existing security scanner project.
+- The plugin author and readme contributor are the WordPress.org account that
+  owns the submission (`rezhunting`).
+
+### Fixed
+
+- **AI is off by default and the off state is enforced server-side.** The mode
+  was previously stored but never read, so Test Connection and AI Triage still
+  built a request. Both now consult `RPscan_AI::enabled()` before any HTTP call,
+  an unrecognised mode falls back to `disabled`, and the admin handlers check the
+  gate too, so a crafted POST is refused as well.
+- AI Triage now needs a separate, explicit data-transfer consent checkbox.
+  Enabling AI no longer implies permission to send findings.
+- File-location checks no longer assume `ABSPATH` is the document root. A new
+  `RPscan_Scanner::exposure()` helper resolves the document root and the
+  WordPress root, requires a real path prefix (so `/var/www/html-backup` is no
+  longer "inside" `/var/www/html`), and returns `unknown` — reported as NOT RUN —
+  when reachability cannot be proven.
+- The bundled advisory dataset was decoded from an unset variable, so the
+  supply-chain version comparison silently resolved to NOT RUN and the dataset
+  check reported FAIL. It is now read and validated, which restores the plugin
+  and theme advisory comparisons.
+
+### Added
+
+- `== External Services ==` in `readme.txt` documents every outbound request with
+  the data sent, the trigger, the consent model and the provider's own terms and
+  privacy links: the two WordPress.org APIs and the optional configured AI
+  endpoint, including the endpoint host of every built-in provider.
+- Behaviour tests in `tests/plugin/` (run with `tests/plugin/run-all.sh`) prove
+  the AI gate sends no request while disabled, that consent is required, that no
+  invented finding id is accepted, that the encrypted key and pairing HMAC round
+  trip, and that file-location answers are correct for a normal install, a
+  subdirectory install, a shared-name-prefix sibling and an unresolvable path —
+  on PHP 7.4 and 8.3.
+- `scripts/verify_plugin_package.sh` checks the identity, text domain, version,
+  contributor, disclosure and archive contents of a built ZIP.
+
+### Security
+
+- Inline `<style>` and `<script>` blocks in the admin were extracted to
+  `assets/css/admin.css` and `assets/js/admin.js`, registered through
+  `admin_enqueue_scripts` / `wp_enqueue_style()` / `wp_enqueue_script()` and
+  loaded only on this plugin's own seven admin screens. The REST nonce and root
+  now reach the script through `wp_localize_script()` instead of a printed
+  inline script.
+
 ## [0.3.4] - 2026-12-06
 
 ### Changed

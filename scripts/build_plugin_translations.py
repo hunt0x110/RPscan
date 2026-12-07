@@ -7,7 +7,7 @@ JSON keys are never translated.
 """
 import json, pathlib, textwrap
 
-OUT = pathlib.Path("wordpress-plugin/rpscan-connector/languages")
+OUT = pathlib.Path("wordpress-plugin/rezhunting-security-evidence-connector/languages")
 OUT.mkdir(parents=True, exist_ok=True)
 
 T = {
@@ -108,21 +108,21 @@ T = {
 
 def po(lang, idx):
     lines = ['msgid ""', 'msgstr ""',
-             '"Project-Id-Version: RPscan Connector\\n"',
+             '"Project-Id-Version: RezHunting Security Evidence Connector\\n"',
              f'"Language: {lang}\\n"',
              '"MIME-Version: 1.0\\n"',
              '"Content-Type: text/plain; charset=UTF-8\\n"',
              '"Content-Transfer-Encoding: 8bit\\n"',
-             '"X-Generator: rpscan-build-translations\\n"', '']
+             '"X-Generator: rezhunting-security-evidence-connector-build-translations\\n"', '']
     for en, tr in T.items():
         dst = tr[idx]
         lines += [f'msgid "{en}"', f'msgstr "{dst}"', '']
-    (OUT / f"rpscan-{lang}.po").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / f"rezhunting-security-evidence-connector-{lang}.po").write_text("\n".join(lines), encoding="utf-8")
 
 pot = ['msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '']
 for en in T:
     pot += [f'#: plugin UI', f'msgid "{en}"', 'msgstr ""', '']
-(OUT / "rpscan.pot").write_text("\n".join(pot), encoding="utf-8")
+(OUT / "rezhunting-security-evidence-connector.pot").write_text("\n".join(pot), encoding="utf-8")
 
 po("fa_IR", 0)
 po("ru_RU", 1)

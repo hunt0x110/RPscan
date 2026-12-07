@@ -2,7 +2,10 @@
 
 ## Supported versions
 
-Security fixes are provided for the current `0.1.x` line until a newer documented support line replaces it.
+Security fixes are provided for the current stable RPscan CLI release line, `0.3.x`.
+Older release lines may not receive security fixes unless an advisory explicitly says
+otherwise. The WordPress connector has its own version in the plugin header and
+`readme.txt`; its version number is independent of the Go CLI release tag.
 
 ## Reporting a vulnerability in RPscan
 

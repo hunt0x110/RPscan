@@ -1,5 +1,7 @@
 # RPscan
 
+[![CI](https://github.com/hunt0x110/RPscan/actions/workflows/ci.yml/badge.svg)](https://github.com/hunt0x110/RPscan/actions/workflows/ci.yml)
+
 **Know Your Attack Surface. Validate Your Findings.**
 
 RPscan is an evidence-first WordPress security scanner for **authorized** penetration testing, bug bounty work and lab audits. It performs bounded passive reconnaissance, audits a local installation, matches observed versions against vulnerability advisories and produces JSON reports where every finding is tied to evidence and an honest status.
@@ -9,6 +11,10 @@ It does not exploit targets, and it does not pretend that a version match is pro
 ![RPscan operations console](docs/images/en/menu.png)
 
 ---
+
+## Versioning and release artifacts
+
+The Go CLI and the WordPress connector are versioned independently. GitHub tags such as `v0.3.2` identify a CLI release; the connector's installable version is defined by the plugin header and `readme.txt`. A connector ZIP attached to an older CLI release is a historical snapshot and may not match the connector source currently in this repository. To build the connector from this checkout, run `bash scripts/build_wordpress_plugin.sh` and verify the resulting archive with `bash scripts/verify_plugin_package.sh`.
 
 ## What it does
 
